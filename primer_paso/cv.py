@@ -33,6 +33,9 @@ def crear(joven: dict, trabajos: list[dict], habilidades: dict, rubro: str, guia
             frase = f"Recibí la aprobación de {', '.join(revisores)}"
             frase += f" y la firma de un {' y un '.join(firmas)}." if firmas else "."
             logros.append({"texto": frase, "nuevo": False})
+            recomendaciones = [t["recomendacion"] for t in trabajos if t["recomendacion"]]
+            if recomendaciones:  # solo la última, para que el CV siga en una página
+                logros.append({"texto": f"La pyme recomendó el trabajo: «{recomendaciones[-1].rstrip('.')}».", "nuevo": False})
         if joven["misiones"]:
             cantidad = joven["misiones"]
             logros.append({"texto": f"Completé {cantidad} {'proyecto' if cantidad == 1 else 'proyectos'} "

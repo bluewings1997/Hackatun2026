@@ -26,7 +26,7 @@ Prototipo para el Desafío Hackathon Samsung 2026, línea 2: "Pymes que generan 
 5. **Cada pedido se vuelve un trabajo pagado** para dos jóvenes. Rosa reserva el pago y ambas partes aceptan un acuerdo de reserva.
 6. **Una guía revisa.** Si el tema es legal, tributario o laboral, firma un profesional titulado.
 7. **Ambos evolucionan:** Camila suma habilidades y su CV Harvard crece. El negocio de Rosa queda más ordenado.
-8. **Quien contrata comprueba el CV:** ve qué hizo Camila, quién lo revisó, a qué cargo se parece y qué le falta por vivir.
+8. **Quien contrata comprueba el CV:** ve qué hizo Camila, quién lo revisó, qué dijo la pyme, a qué cargo se parece y qué le falta por vivir.
 
 ## Cómo ejecutarlo
 
@@ -83,6 +83,7 @@ En 16 casos completos acertó todos los temas. Es una cifra optimista: los escri
 - **Acuerdo de reserva** en palabras simples, con sus leyes y una constancia de quién aceptó, cuándo y qué texto (`primer_paso/acuerdo.py`). Es un **borrador** que debe revisar una persona abogada.
 - **No usa ClaveÚnica.** Una empresa privada necesita una habilitación legal expresa. La verificación de identidad está simulada.
 - **Comprobante por trabajo:** quien recibe el CV escribe el código y ve si el trabajo es real.
+- **Recomendaciones con respaldo:** solo de trabajos terminados y pagados. La app rechaza textos con montos, teléfonos, correos o el nombre del negocio.
 - **Nunca pide claves** del SII ni del banco.
 - Todas las personas, pymes, frases y montos son **ficticios**. Los cinco datos de la portada son públicos y citan su fuente (`datos/evidencia.json`).
 

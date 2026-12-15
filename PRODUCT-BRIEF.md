@@ -67,6 +67,8 @@ Revisamos los sitios el 15-12-2026. Las cifras son las que publica cada uno.
 
 **JobPlace es lo más parecido.** Si el jurado pregunta, la respuesta es: ellos parten de una empresa con un desafío definido. Nosotros partimos de una dueña que solo sabe que algo anda mal.
 
+**¿Y un marketplace con recomendaciones?** Sirve cuando la pyme sabe qué pedir y a quién elegir, y favorece a quien ya tiene reputación. Nosotros dividimos el problema y acompañamos a quien parte sin ella. También usamos recomendaciones, pero solo de trabajos terminados y pagados, y sin nombres ni cifras del negocio. Ellos tienen dos ventajas: son más fáciles de explicar y pueden crecer sin guías.
+
 **"Es solo una pyme, no es lo mismo que una empresa".** Es cierto, y la app lo dice. Quien recibe el CV ve la tarea que hizo, a qué cargo se parece y qué le falta por vivir.
 - 29% de las empresas menciona currículums con datos falsos entre sus barreras para contratar [26]. Nuestro código muestra si el trabajo es real.
 - En un experimento en Sudáfrica, postular con una carta de referencia aumentó 60% los llamados [27]. Falta probarlo en Chile.
@@ -119,6 +121,7 @@ Todas las metas son propuestas por calibrar.
 8. Toda cuenta de ganancia muestra también el caso en que se pierde lo pagado.
 9. Ningún trabajo parte sin el pago reservado ni paga menos de $3.818 por hora.
 10. Si la pyme necesita horario fijo, no se publica: corresponde un contrato.
+11. Solo se puede recomendar un trabajo terminado y pagado.
 
 **Estados de un trabajo:**
 

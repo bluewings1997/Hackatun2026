@@ -82,6 +82,8 @@ def trabajo_comprobado(op: dict, joven_id: str) -> None:
         st.markdown(f"**{persona(joven_id)}** {'lideró' if lidera else 'apoyó'} este trabajo para una pyme de "
                     f"{d['pyme']['rubro'].lower()}, junto a una persona de {otra['especialidad']}.  \n"
                     f"**Demostró:** {nombres(op['demostradas'][joven_id])}.")
+        if confianza.recomendacion(op):
+            comun.cita(confianza.recomendacion(op), "Quien dirige la pyme, después de recibir y pagar este trabajo")
         st.markdown("**Se aprobó porque cumplió esto:**\n" + "\n".join(f"- {md(c)}" for c in pedidos.criterios(pedido)))
         st.markdown(f"**Revisó:** {d['guias'][pedido['area']]['nombre']}, guía."
                     + (f"  \n**Firmó:** {d['validadores'][pedido['area']]['profesion'].lower()}." if pedido["firma"] else "")

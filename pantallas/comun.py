@@ -145,6 +145,10 @@ def clausulas(quien: str) -> None:
     st.caption("Es un borrador para esta demo. Debe revisarlo una persona abogada antes de usarse de verdad.")
 
 
+def cita(texto: str, quien: str) -> None:
+    st.html(f'<div class="cita">«{escape(texto)}»<br><small>{escape(quien)}</small></div>')
+
+
 def constancia(clave: str) -> None:
     """Quién aceptó el acuerdo y cuándo, con una copia para guardar."""
     op, d = S.ops[clave], datos()
@@ -241,5 +245,6 @@ def completar_demo() -> None:
                 firmar(clave)
             if op["estado"] == reglas.APROBADA:
                 pagar(clave)
+                confianza.recomendar(op, confianza.FRASES[:2], "", d["pyme"])
     S.cambios += 1
     S.menu_demo = False

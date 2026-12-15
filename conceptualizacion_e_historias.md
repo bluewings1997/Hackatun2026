@@ -199,6 +199,7 @@ Como dueña de una pyme, quiero saber quién trabaja conmigo y que cuidará mis 
 Como dueña de una pyme, quiero ver qué mejoró y con quién trabajé, para decidir el siguiente paso.
 - Veo el orden de cada área antes y después.
 - Puedo ofrecer al equipo otro trabajo, una práctica o un contrato.
+- Si quiero, dejo una recomendación tocando frases o con mis palabras. La app no guarda textos con nombres, montos o teléfonos.
 
 ### Joven sin experiencia
 
@@ -234,7 +235,7 @@ Como joven que trabaja por primera vez, quiero saber cómo y cuándo me pagan, p
 
 **HU15. Saber si un CV es real y si sirve en mi empresa**
 Como persona que contrata, quiero comprobar un trabajo y entender a qué se parece, para decidir si llamo a alguien sin experiencia formal.
-- Escribo el código y veo qué hizo, qué criterios cumplió y quién lo revisó.
+- Escribo el código y veo qué hizo, qué criterios cumplió, quién lo revisó y qué dijo la pyme.
 - Veo a qué cargo se parece en una empresa más grande y qué le falta por vivir.
 - No veo el nombre de la pyme ni sus cifras.
 

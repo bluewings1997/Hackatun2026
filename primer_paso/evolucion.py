@@ -19,6 +19,7 @@ def trabajos_de(joven_id: str, oportunidades: dict) -> list[dict]:
         "codigo": confianza.codigo(o, joven_id),
         "siguiente": o["siguiente"],
         "mejora": o["mejora"],
+        "recomendacion": confianza.recomendacion(o),
     } for o in sorted(cerradas, key=lambda o: o.get("orden", 0))]
 
 

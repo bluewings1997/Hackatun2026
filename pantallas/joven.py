@@ -4,7 +4,7 @@ from html import escape
 
 import streamlit as st
 
-from pantallas.comun import (S, area, clausulas, constancia, dato, datos, ejemplo, etiquetas, habilidad, ir, md, nombres,
+from pantallas.comun import (S, area, cita, clausulas, constancia, dato, datos, ejemplo, etiquetas, habilidad, ir, md, nombres,
                              persona, pesos, titulo, tomar)
 from pantallas.negocio import html_pedido
 from primer_paso import acuerdo, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, graficos, pago, pedidos, reglas, word
@@ -317,6 +317,13 @@ def mi_avance() -> None:
             st.markdown("- La emites en el sitio del SII, con tu propia clave. Nadie más debe usarla.\n"
                         "- Si todavía no inicias actividades, quien paga puede emitir una **boleta de terceros**.\n"
                         "- Si un negocio te exige horario y te da órdenes cada día, pide un contrato y avísale a tu guía.")
+
+    recomendados = [t for t in trabajos if t["recomendacion"]]
+    if recomendados:
+        with st.container(key="tarjeta_recomendaciones"):
+            st.subheader("Lo que dijeron de tu trabajo")
+            for t in recomendados:
+                cita(t["recomendacion"], f"Quien dirige la pyme, sobre «{t['pedido']['titulo']}»")
 
     ofertas = [t for t in trabajos if t["siguiente"]]
     if ofertas:

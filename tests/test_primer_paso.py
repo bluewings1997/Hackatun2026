@@ -237,6 +237,29 @@ def test_el_comprobante_solo_calza_con_el_trabajo_real():
     assert confianza.buscar(codigo, {"x": {**OPS["respaldos"], "estado": reglas.APROBADA}}) is None
 
 
+def test_solo_se_recomienda_un_trabajo_terminado_y_sin_datos_privados():
+    op = cerrada("respaldos", "J01", "J03", {"J01": ["facturas"], "J03": []}, 1)
+    codigo = confianza.codigo(op, "J01")
+    with pytest.raises(reglas.ReglaIncumplida, match="terminado y pagado"):
+        confianza.recomendar({**op, "estado": reglas.APROBADA}, confianza.FRASES, "", PYME)
+    for texto in ("Dulces Rosa quedó feliz", "Escríbanme al +56 9 1234 5678", "Ahorré $50.000", "Gané 200 mil pesos", "a@b.cl"):
+        with pytest.raises(reglas.ReglaIncumplida, match="nombres ni cifras"):
+            confianza.recomendar(op, [], texto, PYME)
+    confianza.recomendar(op, confianza.FRASES[:1], "Terminaron en 4 días", PYME)
+    assert confianza.recomendacion(op) == "Cumplieron lo que pedí. Terminaron en 4 días."
+    assert confianza.codigo(op, "J01") == codigo, "recomendar después no invalida un CV ya enviado"
+
+
+def test_la_recomendacion_llega_al_cv_sin_contar_como_otro_trabajo():
+    op = cerrada("respaldos", "J01", "J03", {"J01": ["facturas"], "J03": []}, 1)
+    crear = lambda: cv.crear(JOVENES["J01"], evolucion.trabajos_de("J01", {"respaldos": op}), HABILIDADES, "Pastelería",
+                             GUIAS, VALIDADORES)
+    antes = crear()
+    confianza.recomendar(op, confianza.FRASES[:1], "", PYME)
+    assert "recomendó" not in cv.a_html(antes) and "Cumplieron lo que pedí" in cv.a_html(crear())
+    assert cv.indicadores(crear()) == cv.indicadores(antes)
+
+
 def test_la_verificacion_exige_todos_los_pasos():
     assert not confianza.esta_verificada(None)
     assert not confianza.esta_verificada({"identidad": True})
@@ -434,6 +457,10 @@ def test_recorrido_completo():
     assert app.session_state["ops"]["respaldos"]["estado"] == reglas.CERRADA
     assert app.session_state["ops"]["respaldos"]["corregido"]
     assert "mejoró en 2 aspectos" in app.title[0].value
+    app.text_input(key="palabras_respaldos").set_value("Dulces Rosa los recomienda").run()
+    assert app.warning and not app.session_state["ops"]["respaldos"]["recomendacion"]["texto"], "no se guarda nada privado"
+    app.text_input(key="palabras_respaldos").set_value("Me ayudaron a entender mis gastos").run()
+    assert not app.warning
     app.session_state["siguiente_respaldos"] = "Una práctica"
     app.session_state["ops"]["respaldos"]["siguiente"] = "Una práctica"
     app.run()

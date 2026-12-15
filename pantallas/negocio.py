@@ -6,7 +6,7 @@ import streamlit as st
 
 from pantallas.comun import (S, area, clausulas, con_signo, constancia, dato, datos, ejemplo, etiquetas, ir, md, modelo, pagar,
                              pasos, persona, pesos, titulo)
-from primer_paso import acuerdo, agente, cifras, evolucion, pago, pedidos, reglas
+from primer_paso import acuerdo, agente, cifras, confianza, evolucion, pago, pedidos, reglas
 
 EJEMPLOS = {
     "No me prestan plata": "El banco me rechazó el crédito y tengo las facturas desordenadas. "
@@ -375,6 +375,23 @@ def guardar_mejora(clave: str) -> None:
     S.ops[clave]["mejora"] = MEJORAS.get(S.get(f"mejora_{clave}"))
 
 
+def guardar_recomendacion(clave: str) -> None:
+    """Si el texto muestra algo privado, se guardan solo las frases elegidas."""
+    pyme, texto = datos()["pyme"], S.get(f"palabras_{clave}") or ""
+    confianza.recomendar(S.ops[clave], S.get(f"frases_{clave}") or [], "" if confianza.es_privado(texto, pyme) else texto, pyme)
+
+
+def pedir_recomendacion(clave: str) -> None:
+    actual = S.ops[clave]["recomendacion"]
+    st.pills("¿Qué dirías de su trabajo?", confianza.FRASES, selection_mode="multi", key=f"frases_{clave}",
+             default=actual["frases"], on_change=guardar_recomendacion, args=(clave,))
+    texto = st.text_input("¿Algo más, con tus palabras? (opcional)", value=actual["texto"], key=f"palabras_{clave}", max_chars=140,
+                          on_change=guardar_recomendacion, args=(clave,), placeholder="Por ejemplo: me ayudaron a entender mis gastos")
+    if confianza.es_privado(texto, datos()["pyme"]):
+        st.warning("Eso parece información privada. Quita los nombres, montos o teléfonos para poder mostrarlo.")
+    st.caption("Es voluntario. Aparecerá en el CV del equipo, sin tu nombre ni el de tu negocio.")
+
+
 def cuentas_reales() -> None:
     cerradas = {c: o for c, o in S.ops.items() if o["estado"] == reglas.CERRADA}
     parte = lambda o: cifras.parte_que_mejoro(o["mejora"])
@@ -459,6 +476,7 @@ def avance() -> None:
             if op["estado"] == reglas.CERRADA:
                 st.pills("¿Cuánto mejoró esto?", list(MEJORAS), key=f"mejora_{clave}", on_change=guardar_mejora, args=(clave,),
                          default=next((n for n, v in MEJORAS.items() if v == op["mejora"]), None))
+                pedir_recomendacion(clave)
                 st.pills("¿Quieres seguir con este equipo?", list(pago.SIGUIENTE), key=f"siguiente_{clave}", default=op["siguiente"],
                          on_change=guardar_siguiente, args=(clave,))
                 if op["siguiente"]:

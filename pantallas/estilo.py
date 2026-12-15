@@ -72,7 +72,7 @@ label p { font-size:1rem !important; }
 .pedido dt:first-child { margin-top:0 !important; }
 .pedido dd { margin:.1rem 0 0 !important; padding:0 !important; color:#222; }
 .pedido ul { margin:.1rem 0 0; padding-left:1.2rem; }
-.cita { border-left:4px solid var(--azul); padding:.2rem 0 .2rem 1rem; color:#222; font-size:1.05rem; }
+.cita { border-left:4px solid var(--azul); padding:.2rem 0 .2rem 1rem; color:#222; font-size:1.05rem; } .cita small { color:var(--gris); font-size:.9rem; }
 .barra-area { margin:.9rem 0; }
 .barra-area div.texto { display:flex; justify-content:space-between; gap:1rem; }
 .barra-area div.riel { position:relative; height:14px; border-radius:7px; background:#e6e6e6; margin-top:.3rem; overflow:hidden; }

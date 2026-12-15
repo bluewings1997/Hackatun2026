@@ -11,11 +11,16 @@ Identidad
 Comprobantes
     Cada trabajo terminado genera un código. Quien recibe el CV lo escribe y ve si es
     real. El código depende del contenido: si algo cambia, deja de calzar.
+
+Recomendaciones
+    La pyme puede recomendar solo un trabajo terminado y pagado. Así cada recomendación
+    tiene detrás algo que se puede comprobar. No muestra nombres ni cifras del negocio.
 """
 
 import base64
 import hashlib
 import json
+import re
 
 from primer_paso import reglas
 
@@ -24,6 +29,10 @@ REQUISITOS = {
                                 "Nosotros solo recibimos un sí o un no."),
     "estudios": ("Tus estudios", "Tu institución confirma que estudias o estudiaste ahí."),
 }
+
+
+FRASES = ["Cumplieron lo que pedí", "Explicaron todo con claridad", "Volvería a trabajar con este equipo"]
+PRIVADO = re.compile(r"@|\$|\d[\d. ]{2,}\d|\b(mil|millones|pesos|lucas)\b", re.IGNORECASE)
 
 
 def confirmar() -> dict[str, bool]:
@@ -54,3 +63,23 @@ def buscar(texto: str, oportunidades: dict) -> tuple[dict, str] | None:
                 if codigo(op, joven_id) == limpio:
                     return op, joven_id
     return None
+
+
+def es_privado(texto: str, pyme: dict) -> bool:
+    """Busca montos, teléfonos, correos o los nombres del negocio y de quien lo dirige."""
+    nombres = "|".join(re.escape(pyme[c]) for c in ("nombre", "persona"))
+    return bool(PRIVADO.search(texto) or re.search(rf"\b({nombres})\b", texto, re.IGNORECASE))
+
+
+def recomendar(oportunidad: dict, frases: list[str], texto: str, pyme: dict) -> None:
+    if oportunidad["estado"] != reglas.CERRADA:
+        raise reglas.ReglaIncumplida("Solo se puede recomendar un trabajo terminado y pagado")
+    if es_privado(texto, pyme):
+        raise reglas.ReglaIncumplida("La recomendación no puede mostrar nombres ni cifras del negocio")
+    oportunidad["recomendacion"] = {"frases": list(frases), "texto": texto.strip()}
+
+
+def recomendacion(oportunidad: dict) -> str:
+    """La recomendación en una sola línea, o vacío si la pyme no dejó una."""
+    r = oportunidad["recomendacion"]
+    return " ".join(f"{parte.rstrip('.')}." for parte in (*r["frases"], r["texto"]) if parte)

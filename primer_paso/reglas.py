@@ -33,7 +33,7 @@ def publicar(pedido: dict) -> dict:
     return {"pedido": pedido, "estado": PUBLICADA, "lidera": None, "apoya": None,
             "demostradas": {}, "comentario": "", "corregido": False, "firmado": False,
             "verificadas": set(), "acuerdos": {}, "fecha": "", "siguiente": None, "mejora": None,
-            "reservado": False}
+            "reservado": False, "recomendacion": {"frases": [], "texto": ""}}
 
 
 def avanzar(oportunidad: dict, nuevo: str, *, pagado: bool = False) -> None:
