@@ -506,7 +506,8 @@ def test_quien_necesita_horario_puede_preparar_un_contrato():
     assert "trabajador nuevo" in app.title[0].value
 
 
-@pytest.mark.parametrize("texto", ["Me demandaron por una deuda", "asdf qwer zxcv", "Necesito un electricista", "hola"])
+@pytest.mark.parametrize("texto", ["Me demandaron por una deuda", "asdf qwer zxcv", "Necesito un electricista", "hola",
+                                   "Necesito un electricista. Necesito un electricista.", "asdf qwer. asdf qwer."])
 def test_casos_especiales_no_rompen_la_pantalla(texto):
     app = abrir()
     tocar(app, "demo_negocio")

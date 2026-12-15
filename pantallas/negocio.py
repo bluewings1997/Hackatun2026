@@ -150,8 +150,8 @@ def validar() -> None:
                 st.pills("¿Era alguna de estas?", info["parecidas"], key=f"cambia_{tema}",
                          format_func=lambda t: sub[t]["titulo"], on_change=cambiar_tema, args=(tema,))
 
-    for idea in estado.fuera:
-        with st.container(key=f"tarjeta_fuera_{abs(hash(idea))}"):
+    for n, idea in enumerate(estado.fuera):
+        with st.container(key=f"tarjeta_fuera_{n}"):
             etiquetas(("No es para un equipo joven", "gris"))
             st.write(f"«{md(idea)}» necesita a alguien de ese oficio. Aquí no podemos ayudarte con eso.")
 
