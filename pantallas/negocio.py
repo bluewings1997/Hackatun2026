@@ -64,7 +64,7 @@ def hablar(escuchado) -> None:
         return
     S.turno_voz += 1  # limpia el micrófono para el siguiente mensaje
     try:
-        with st.spinner("Te estoy escuchando…"):
+        with st.container(key="procesando"), st.spinner("**Listo, ya te escuché.** Estoy preparando tu respuesta. Tarda unos 10 segundos."):
             escuchado(audio.getvalue())
     except asistente_ia.NoDisponible as error:
         S.leer = S.aviso = f"{error} También puedes escribir."
@@ -76,9 +76,13 @@ def anotar(dicho: str, respuesta: str) -> None:
 
 
 def contar_hablando(audio: bytes) -> None:
-    r = voz.escuchar(audio, S.charla)
+    areas = {c: i["nombre"] for c, i in datos()["pyme"]["areas"].items()}
+    r = voz.escuchar(audio, S.charla, areas)
+    S.linea = areas.get(r["linea"], "")
     dicho = asistente_ia.limpiar(r["transcripcion"], (datos()["pyme"]["nombre"],))
     anotar(dicho, r["respuesta"])
+    if r["linea"] == "otra":
+        return  # lo que está fuera de nuestras líneas no se suma al problema
     S.texto = f"{S.texto.strip()} {dicho}".strip()[-1000:]
     if r["listo"]:
         analizar()
@@ -100,6 +104,12 @@ def microfono(etiqueta: str, escuchado) -> None:
     """Micrófono grande y lo último que se dijeron, también por escrito."""
     with st.container(key="tarjeta-azul_voz"):
         st.subheader(etiqueta)
+        if S.paso_negocio == "contar":
+            lineas = [i["nombre"] for i in datos()["pyme"]["areas"].values()]
+            st.markdown(f"**Estamos viendo:** {S.linea}" if S.linea else f"**Podemos ayudarte en:** {', '.join(lineas[:-1])} y {lineas[-1]}.")
+        else:
+            falta = next((t for t in S.analisis.temas if S.get(f"decide_{t}") is None), None)
+            st.markdown(f"**Estamos viendo:** {md(nombre(falta))}" if falta else "**Ya respondiste todo.** Revisa y toca Confirmar.")
         for turno in S.charla[-2:]:
             st.markdown(f"**{'Tú' if turno['quien'] == 'Persona' else 'Primer Paso'}:** {md(turno['texto'])}")
         st.audio_input("Toca el micrófono, habla y vuelve a tocar para terminar", key=f"voz_{S.turno_voz}",

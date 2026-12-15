@@ -57,6 +57,11 @@ label p { font-size:1rem !important; }
 .st-key-recorrido .stButton button > div { justify-content:flex-start; gap:.8rem; } .st-key-recorrido [data-testid="stIconMaterial"] { font-size:1.7rem; }
 .st-key-recorrido .stButton button p { font-size:.95rem; font-weight:400; line-height:1.35; white-space:normal; } .st-key-recorrido .stButton button strong { display:block; font-size:1.05rem; font-weight:700; }
 .st-key-recorrido_pie .stButton button { border:none; background:transparent; padding:.2rem .6rem; min-height:2.8rem; }
+.st-key-procesando { position:fixed; z-index:999999; left:50%; bottom:1.2rem; transform:translateX(-50%); width:min(34rem,calc(100vw - 2rem)) !important; background:var(--azul); border-radius:20px; padding:1rem 1.2rem; box-shadow:0 8px 30px rgba(0,0,0,.35); }
+.st-key-procesando * { color:#fff !important; }
+.st-key-procesando > :not(:has([data-testid="stSpinner"])) { display:none !important; } .st-key-procesando [data-testid="stSpinner"] i, .st-key-procesando [data-testid="stSpinnerIcon"] { border-color:#ffffff55 !important; border-top-color:#fff !important; }
+.st-key-procesando p { font-size:1.1rem; }
+.reparto { display:flex; gap:3px; margin:.4rem 0 1rem; } .reparto i { height:1.1rem; border-radius:6px; background:#c9d1ee; } .reparto i.propia { background:var(--azul); }
 .marca { font-size:1.35rem; font-weight:800; letter-spacing:-.02em; color:var(--azul); line-height:2.5rem; white-space:nowrap; }
 .st-key-navegacion { max-width:760px; margin:0 auto; background:#fff; border-radius:999px; padding:.35rem; box-shadow:0 2px 14px rgba(0,0,0,.12); }
 .st-key-navegacion .stButton button { border:none; min-height:3rem; padding:.2rem .4rem; background:transparent; }

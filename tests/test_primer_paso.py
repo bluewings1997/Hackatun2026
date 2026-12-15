@@ -630,14 +630,14 @@ def test_gemini_recibe_el_audio_y_responde_con_formato(monkeypatch):
     enviado = {}
     monkeypatch.setenv("GEMINI_API_KEY", "clave-de-prueba")
     monkeypatch.setattr(gemini.requests, "post", lambda url, **k: enviado.update(k) or Falsa(
-        '{"transcripcion": "no me alcanza la plata", "respuesta": "Te entiendo.", "listo": true}'))
+        '{"transcripcion": "no me alcanza la plata", "respuesta": "Te entiendo.", "linea": "ninguna", "listo": true}'))
     r = voz.escuchar(b"RIFF", [])
     assert r["listo"] and r["respuesta"] == "Te entiendo."
     assert [e["type"] for e in enviado["json"]["input"]] == ["text", "audio"]
 
 
 def test_la_conversacion_no_se_alarga(monkeypatch):
-    monkeypatch.setattr(gemini, "consultar", lambda *a: {"transcripcion": "eh", "respuesta": "¿Qué pasa?", "listo": False})
+    monkeypatch.setattr(gemini, "consultar", lambda *a: {"transcripcion": "eh", "respuesta": "¿Qué pasa?", "linea": "ninguna", "listo": False})
     assert not voz.escuchar(b"", [])["listo"]
     assert voz.escuchar(b"", [{"quien": "Persona", "texto": "a"}] * 2)["listo"]
 
@@ -686,3 +686,16 @@ def test_quien_prueba_la_app_ve_cambiar_el_cv_al_instante(joven):
     tocar(app, "ver_ejemplo_cv")
     assert not app.exception
     assert any("Qué cambió en tu CV" in s.value for s in app.subheader)
+
+
+def test_si_habla_de_otro_tema_le_dice_las_lineas(monkeypatch):
+    monkeypatch.setattr(gemini, "consultar", lambda *a: {"transcripcion": "el partido", "respuesta": "x", "linea": "otra", "listo": True})
+    r = voz.escuchar(b"", [{"quien": "Persona", "texto": "a"}] * 5, {"ventas": "Ventas", "legal": "Legal y datos"})
+    assert not r["listo"] and "ventas y legal y datos" in r["respuesta"]
+
+
+def test_la_portada_explica_como_gana_dinero():
+    app = abrir()
+    assert any("¿Cómo gana dinero" in s.value for s in app.subheader)
+    r = reglas.repartir_pago({"pago": 100_000, "firma": True})
+    assert r["plataforma"] == 15_000 and r["por_persona"] * 2 + r["guia"] + r["validador"] + r["plataforma"] == 100_000

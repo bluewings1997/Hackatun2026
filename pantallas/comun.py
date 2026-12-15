@@ -60,7 +60,7 @@ INICIALES = {
     "vista": "inicio", "paso_negocio": "contar", "pestana_joven": "oportunidades", "joven_id": "J01",
     "texto": "", "analisis": None, "pedidos": [], "pedido_n": 0, "ops": {}, "cerradas": 0,
     "trato": 5, "verificacion": {}, "por_tomar": None, "cifras": {}, "topes": {}, "acepta_pyme": False,
-    "modalidad": None, "charla": [], "turno_voz": 0, "presenciales": [], "volver_a": "inicio", "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
+    "modalidad": None, "charla": [], "linea": "", "turno_voz": 0, "presenciales": [], "volver_a": "inicio", "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
 }
 
 

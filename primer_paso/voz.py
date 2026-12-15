@@ -34,8 +34,9 @@ def _consultar(instrucciones: str, formato: dict, audio: bytes) -> dict:
     return r
 
 
-def escuchar(audio: bytes, charla: list[dict]) -> dict:
-    """Entiende lo que contó y responde. «listo» indica que ya se puede dividir el problema."""
+def escuchar(audio: bytes, charla: list[dict], lineas: dict[str, str] | None = None) -> dict:
+    """Entiende lo que contó, ubica la línea de ayuda y responde. «listo» indica que ya se puede dividir el problema."""
+    lineas = lineas or {}
     previo = "\n".join(f"{t['quien']}: {t['texto']}" for t in charla) or "Es el primer mensaje."
     r = _consultar(f"""
 Conversación hasta ahora:
@@ -43,9 +44,18 @@ Conversación hasta ahora:
 
 Escucha el nuevo mensaje de la persona.
 - transcripcion: lo que dijo, fiel a sus palabras. Vacía si no se entiende.
+- linea: de qué habla. Las líneas en que ayudamos son: {"; ".join(f"{c} = {n}" for c, n in lineas.items())}. Elige la más \
+cercana aunque calce solo en parte. Usa "otra" si habla de algo ajeno a esas líneas, como el clima, el fútbol, la salud o \
+reparar una máquina. Usa "ninguna" si solo saluda o todavía no cuenta nada.
 - listo: verdadero apenas mencione una dificultad del negocio, aunque falten detalles. Falso solo si no contó ninguna.
 - respuesta: si está listo, muestra en una frase que entendiste y di que lo vas a dividir en partes. Si no, haz una sola \
-pregunta fácil para entender mejor.""", _objeto(transcripcion=TEXTO, respuesta=TEXTO, listo={"type": "boolean"}), audio)
+pregunta fácil para entender mejor.""", _objeto(
+        transcripcion=TEXTO, respuesta=TEXTO, linea={"type": "string", "enum": [*lineas, "otra", "ninguna"]},
+        listo={"type": "boolean"}), audio)
+    if r["linea"] == "otra":  # se salió del tema: se le dice en qué líneas ayudamos y se vuelve a escuchar
+        nombres = [n.lower() for n in lineas.values()]
+        return {**r, "listo": False, "respuesta": f"Eso no lo podemos ver aquí. Ayudamos en {len(nombres)} líneas: "
+                f"{', '.join(nombres[:-1])} y {nombres[-1]}. ¿Cuál te preocupa más?" if nombres else r["respuesta"]}
     turnos = sum(t["quien"] == "Persona" for t in charla) + 1
     return {**r, "listo": bool(r["listo"]) or turnos >= MAXIMO_TURNOS}
 
@@ -62,6 +72,7 @@ Escucha qué decide.
 - transcripcion: lo que dijo, fiel a sus palabras. Vacía si no se entiende.
 - decisiones: solo las tareas sobre las que se pronunció con claridad. Si dijo que sí a todo, inclúyelas todas. maximo es el \
 monto en pesos que puso para esa tarea; 0 si no dijo un monto.
-- respuesta: confirma lo que entendiste. Si falta decidir algo, pregúntalo. Si no falta nada, pídele que revise y toque \
+- respuesta: confirma lo que entendiste. Si habla de otra cosa, dile con amabilidad que están viendo estas tareas y nombra la que falta. Si falta \
+decidir algo, pregúntalo. Si no falta nada, pídele que revise y toque \
 Confirmar.""", _objeto(transcripcion=TEXTO, respuesta=TEXTO, decisiones={"type": "array", "items": decision}), audio)
     return {**r, "decisiones": [d for d in r["decisiones"] if d.get("id") in tareas]}

@@ -14,7 +14,7 @@ st.set_page_config(page_title="Primer Paso", page_icon=":material/trending_up:",
                    initial_sidebar_state="collapsed")
 
 from pantallas import comun, estilo, guia, joven, negocio  # noqa: E402
-from pantallas.comun import S, completar_demo, datos, etiquetas, ir, md, nombres, persona, reiniciar, titulo  # noqa: E402
+from pantallas.comun import S, completar_demo, dato, datos, etiquetas, ir, md, nombres, persona, pesos, reiniciar, titulo  # noqa: E402
 from primer_paso import confianza, pedidos, reglas  # noqa: E402
 
 ENLACE = "https://hackatun2026-whnpgzbeg5cwzu9gao4uwm.streamlit.app/"  # si cambia, hay que crear de nuevo assets/qr.svg
@@ -57,6 +57,7 @@ def inicio() -> None:
                   key="ir_comprobar")
         st.button("Soy guía", on_click=ir, args=("guia",), icon=":material/rate_review:")
     en_tu_celular()
+    como_ganamos()
     dolores()
 
 
@@ -70,6 +71,38 @@ def en_tu_celular() -> None:
             st.write("Abre la cámara, apunta al código y toca el enlace. No tienes que instalar nada ni crear una cuenta.")
             st.caption("Es una demostración: no escribas ni digas datos personales.")
             st.link_button("Abrir el enlace", ENLACE, icon=":material/open_in_new:")
+
+
+def como_ganamos() -> None:
+    """De dónde sale el ingreso de la plataforma, con el mismo reparto que se usa al pagar."""
+    total = 100_000
+    r = reglas.repartir_pago({"pago": total, "firma": True})
+    partes = ((r["por_persona"] * 2, "para los dos jóvenes"), (r["guia"], "para quien los guía"),
+              (r["validador"], "para el profesional que firma"), (r["plataforma"], "para Primer Paso"))
+    with st.container(key="tarjeta_ingresos"):
+        st.subheader("¿Cómo gana dinero Primer Paso?")
+        st.write(f"Con una comisión del {reglas.REPARTO['plataforma']:.0%} de cada proyecto. "
+                 "Está incluida en el precio que ve la pyme. Si no hay proyecto, no ganamos.")
+        st.markdown(f"**Si una pyme paga {md(pesos(total))}:**")
+        st.html('<div class="reparto" aria-hidden="true">' + "".join(
+            f'<i class="{"propia" if n == 3 else ""}" style="flex:{monto}"></i>' for n, (monto, _) in enumerate(partes)) + "</div>")
+        for columna, (monto, quien) in zip(st.columns(4), partes):
+            with columna:
+                dato(pesos(monto), quien)
+        st.caption("Los montos son antes de impuestos. Si el trabajo no necesita firma, esa parte va para los jóvenes.")
+        with st.expander(f"¿Por qué {reglas.REPARTO['plataforma']:.0%} y no más?"):
+            st.markdown(md("- **Porque saldría del bolsillo de los jóvenes.** En un proyecto de $70.000, subir la comisión a 30% bajaría "
+                           "lo que recibe cada joven de $22.750 a $17.500, antes de impuestos.\n"
+                           "- **O la pyme pagaría más.** Son negocios a los que ya les cuesta contratar ayuda.\n"
+                           "- **Queremos crecer con más proyectos,** no con una parte mayor de cada uno."))
+            st.caption("El 15% es nuestra propuesta inicial. Un piloto debe mostrar si cubre los costos de operar.")
+        with st.expander("Calcula los ingresos de la plataforma"):
+            cantidad = st.slider("Proyectos al mes", 10, 500, 100, 10, key="ingresos_proyectos")
+            precio = st.slider("Precio promedio de cada proyecto ($)", 30_000, 200_000, 70_000, 10_000, key="ingresos_precio")
+            comision = cantidad * reglas.repartir_pago({"pago": precio, "firma": True})["plataforma"]
+            dato(pesos(comision), "al mes para Primer Paso, antes de pagar sus costos")
+            st.caption("Es un ejemplo, no una proyección de ventas. Falta validar cuántos proyectos se harían.")
+        st.write("Los jóvenes no pagan por entrar, postular ni descargar su CV.")
 
 
 def dolores() -> None:
