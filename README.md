@@ -62,7 +62,7 @@ Pruebas y medición del agente:
 | Agente | `primer_paso/agente.py` | Revisa límites, separa ideas, reconoce cada una, agrega pasos previos y ordena. Guarda sus pasos y los muestra |
 | Reconocimiento de temas | `primer_paso/agente.py` | Modelo propio (TF-IDF y regresión logística) con 14 temas. No usa un modelo generativo: no inventa texto |
 | Conversación por voz (opcional) | `primer_paso/voz.py`, `primer_paso/gemini.py` | Gemini escucha a la persona y la app le responde hablando. La voz propone y marca respuestas, pero no publica ni paga |
-| División con IA externa (opcional) | `primer_paso/asistente_ia.py` | Gemini o Claude eligen tareas de nuestro catálogo y estiman las horas, con el mismo formato del agente propio |
+| División con IA externa (opcional) | `primer_paso/asistente_ia.py` | Gemini o Claude escriben las tareas para cada caso (nombre, pasos, resultado y horas) y las ubican en nuestro catálogo, que define límites, pago, guía y firma |
 | Presupuesto máximo | `primer_paso/presupuesto.py` | Valor sugerido y mínimo según las horas. No deja avanzar si no alcanza para el pago mínimo por hora |
 | Buen pedido | `primer_paso/pedidos.py` | Seis preguntas. Detecta frases vagas como "que quede bonito" y no deja publicar hasta aclararlas |
 | Equipos | `primer_paso/equipos.py` | Evalúa todas las duplas: 60% crecimiento joven y 40% cobertura. No usa edad, nombre ni comuna |

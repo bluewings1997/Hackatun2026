@@ -83,14 +83,12 @@ def contar_hablando(audio: bytes) -> None:
     if r["listo"]:
         analizar()
         if S.paso_negocio == "validar" and S.analisis.temas:
-            sub = datos()["subproblemas"]
-            partes = ". ".join(f"{n}, {sub[t]['titulo']}" for n, t in enumerate(S.analisis.temas, 1))
+            partes = ". ".join(f"{n}, {nombre(t)}" for n, t in enumerate(S.analisis.temas, 1))
             S.leer = f"{r['respuesta']} Esto es lo que podemos hacer. {partes}. ¿Te parece bien? Toca el micrófono y dime."
 
 
 def decidir_hablando(audio: bytes) -> None:
-    sub = datos()["subproblemas"]
-    r = voz.decidir(audio, {t: sub[t]["titulo"] for t in S.analisis.temas})
+    r = voz.decidir(audio, {t: nombre(t) for t in S.analisis.temas})
     for d in r["decisiones"]:
         S[f"decide_{d['id']}"] = SI if d["acepta"] else NO
         if d["acepta"] and d["maximo"] > 0:
@@ -158,6 +156,11 @@ def aceptar_todo() -> None:
         S[f"decide_{tema}"] = SI
 
 
+def nombre(tema: str) -> str:
+    """Cómo se llama la tarea: como la escribió la IA para este caso o, si no, como está en el catálogo."""
+    return S.analisis.temas.get(tema, {}).get("titulo") or datos()["subproblemas"][tema]["titulo"]
+
+
 def estimacion(tema: str) -> dict:
     """Horas y valores del proyecto. Las horas las estima el agente; si no, son las del catálogo."""
     return presupuesto.estimar(datos()["subproblemas"][tema], S.analisis.temas[tema].get("horas"))
@@ -175,7 +178,7 @@ def redactar(tema: str) -> dict:
     """El pedido, con lo que adaptó el agente y el presupuesto que puso la persona dueña."""
     info = S.analisis.temas[tema]
     pedido = pedidos.redactar(datos()["subproblemas"][tema], info["motivo"] if info["origen"] == "dicho" else "")
-    pedido["recibiras"] = info.get("recibiras", pedido["recibiras"])
+    pedido.update(titulo=nombre(tema), recibiras=info.get("recibiras", pedido["recibiras"]), pasos=info.get("pasos", []))
     return presupuesto.aplicar(pedido, estimacion(tema), tope(tema))
 
 
@@ -240,15 +243,17 @@ def validar() -> None:
         with st.container(key=f"tarjeta{'-hecha' if decision == SI else ''}_tema_{tema}"):
             izquierda, derecha = st.columns([3, 2], gap="medium", vertical_alignment="center")
             with izquierda:
-                st.subheader(s["titulo"])
+                st.subheader(nombre(tema))
                 if info["origen"] == "dicho":
                     st.write(f"Porque dijiste: «{md(info['motivo'])}»")
                 elif info["origen"] == "sugerido":
                     st.write(f"No lo mencionaste, pero ayuda a «{md(info['motivo'])}».")
                 recibiras = info.get("recibiras", s["recibiras"])
                 st.caption(md(f"Recibirías: {recibiras[0].lower()}{recibiras[1:]}."))
+                if info.get("pasos"):
+                    st.markdown("**Qué hará el equipo**\n" + "\n".join(f"{n}. {md(p)}" for n, p in enumerate(info["pasos"], 1)))
             with derecha:
-                st.segmented_control(s["titulo"], [SI, NO], key=f"decide_{tema}", label_visibility="collapsed",
+                st.segmented_control(nombre(tema), [SI, NO], key=f"decide_{tema}", label_visibility="collapsed",
                                      format_func=lambda o, sugerido=info["origen"] == "sugerido":
                                      "Por ahora no" if sugerido and o == NO else o)
             if decision == SI:
@@ -329,7 +334,7 @@ def aclarar() -> None:
     clave = pedido["id"]
     guardar_respuestas(pedido)
     pasos(3, 3)
-    titulo(pedido["titulo"], f"Pedido {S.pedido_n + 1} de {len(S.pedidos)}. Un pedido claro evita malentendidos.")
+    titulo(md(pedido["titulo"]), f"Pedido {S.pedido_n + 1} de {len(S.pedidos)}. Un pedido claro evita malentendidos.")
 
     izquierda, derecha = st.columns([1, 1], gap="medium")
     with izquierda, st.container(key="tarjeta_preguntas"):

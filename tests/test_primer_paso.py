@@ -653,3 +653,25 @@ def test_la_voz_solo_decide_sobre_tareas_propuestas(monkeypatch):
     monkeypatch.setattr(gemini, "consultar", lambda *a: {"transcripcion": "sí", "respuesta": "Bien", "decisiones": [
         {"id": "respaldos", "acepta": True, "maximo": 0}, {"id": "otra", "acepta": True, "maximo": 0}]})
     assert [d["id"] for d in voz.decidir(b"", {"respaldos": "Ordenar"})["decisiones"]] == ["respaldos"]
+
+
+def test_la_ia_escribe_las_tareas_y_el_catalogo_pone_los_limites():
+    texto = "tengo las facturas desordenadas"
+    tarea = {"id": "respaldos", "titulo": "Ordenar las facturas de tu pastelería", "motivo": texto, "horas": 8,
+             "pasos": ["Reunir las facturas del año", "Pedir la clave del banco", "Marcar las que faltan"],
+             "recibiras": "Una planilla con tus facturas en orden"}
+    info = asistente_ia.a_estado(texto, {"tareas": [tarea], "fuera": []}, MODELO, SUB).temas["respaldos"]
+    assert info["titulo"] == tarea["titulo"]
+    assert info["pasos"] == ["Reunir las facturas del año", "Marcar las que faltan"], "descarta lo que pide algo privado"
+
+
+def test_si_un_modelo_de_gemini_no_contesta_responde_el_otro(monkeypatch):
+    usados = []
+
+    def post(url, **k):
+        usados.append(k["json"]["model"])
+        return Falsa("", 503) if len(usados) == 1 else Falsa('{"a": 1}')
+
+    monkeypatch.setenv("GEMINI_API_KEY", "clave-de-prueba")
+    monkeypatch.setattr(gemini.requests, "post", post)
+    assert gemini.consultar("hola", {}) == {"a": 1} and usados == list(gemini.MODELOS)

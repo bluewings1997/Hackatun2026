@@ -153,6 +153,8 @@ def oportunidades() -> None:
                       f"**Dónde:** en el negocio. Te devuelven el pasaje aparte, hasta {md(pesos(pago.TOPE_PASAJE))}."
                       if pedido.get("presencial") else "**Dónde:** desde tu casa y a tu ritmo, sin horario fijo.",
                       f"**Ya sabes:** {nombres(sabe)}."]
+            if pedido.get("pasos"):
+                lineas.append("**Qué harán:** " + "; ".join(md(p[0].lower() + p[1:]) for p in pedido["pasos"]) + ".")
             if aprende:
                 lineas.append(f"**Vas a aprender:** {nombres(aprende)}.")
             lineas.append(f"**Tu equipo:** {'lideras tú y apoya' if lidera else 'apoyas tú y lidera'} "

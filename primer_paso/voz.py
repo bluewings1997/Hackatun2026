@@ -43,7 +43,7 @@ Conversación hasta ahora:
 
 Escucha el nuevo mensaje de la persona.
 - transcripcion: lo que dijo, fiel a sus palabras. Vacía si no se entiende.
-- listo: verdadero si ya se entiende al menos un problema concreto del negocio.
+- listo: verdadero apenas mencione una dificultad del negocio, aunque falten detalles. Falso solo si no contó ninguna.
 - respuesta: si está listo, muestra en una frase que entendiste y di que lo vas a dividir en partes. Si no, haz una sola \
 pregunta fácil para entender mejor.""", _objeto(transcripcion=TEXTO, respuesta=TEXTO, listo={"type": "boolean"}), audio)
     turnos = sum(t["quien"] == "Persona" for t in charla) + 1
