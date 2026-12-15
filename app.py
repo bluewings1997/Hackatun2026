@@ -93,10 +93,10 @@ def como_ganamos() -> None:
                 dato(pesos(monto), quien)
         st.caption("Los montos son antes de impuestos. Si el trabajo no necesita firma, esa parte va para los jóvenes.")
         with st.expander(f"¿Por qué {reglas.REPARTO['plataforma']:.0%} y no más?"):
-            st.markdown(md("- **Porque saldría del bolsillo de los jóvenes.** En un proyecto de $70.000, subir la comisión a 30% bajaría "
+            st.markdown(("- **Porque saldría del bolsillo de los jóvenes.** En un proyecto de $70.000, subir la comisión a 30% bajaría "
                            "lo que recibe cada joven de $22.750 a $17.500, antes de impuestos.\n"
                            "- **O la pyme pagaría más.** Son negocios a los que ya les cuesta contratar ayuda.\n"
-                           "- **Queremos crecer con más proyectos,** no con una parte mayor de cada uno."))
+                           "- **Queremos crecer con más proyectos,** no con una parte mayor de cada uno.").replace("$", "\\$"))
             st.caption("El 15% es nuestra propuesta inicial. Un piloto debe mostrar si cubre los costos de operar.")
         with st.expander("Calcula los ingresos de la plataforma"):
             cantidad = st.slider("Proyectos al mes", 10, 500, 100, 10, key="ingresos_proyectos")
@@ -125,7 +125,7 @@ def cuanto_cuesta() -> None:
             f'<div><span><b>{escape(p["que"])}</b><small>{escape(p["detalle"])}. '
             + (f'Fuente: <a href="{escape(costos.FUENTES[p["fuente"]])}">{escape(p["fuente"])}</a>' if p["fuente"] else "Supuesto nuestro, falta cotizar")
             + f'</small></span><strong>{pesos(p["monto"])}</strong></div>' for p in partidas) + "</div>")
-        st.markdown(md(f"**De cada proyecto de $70.000 nos quedan {pesos(queda)}:** la comisión menos el cobro con tarjeta, "
+        st.markdown("**" + md(f"De cada proyecto de $70.000 nos quedan {pesos(queda)}:") + "** " + md("la comisión menos el cobro con tarjeta, "
                        "de 2,89% + IVA") + f" ([Flow]({costos.FUENTES['Flow']})).")
         st.caption(f"Recuperar el piloto tomaría cerca de {ceil(total / queda / 100) * 100:,} proyectos".replace(",", ".")
                    + ", sin contar los sueldos de operar después. Por eso partiríamos con un fondo o una empresa aliada. "
