@@ -5,6 +5,7 @@ Aquí solo se elige qué pantalla mostrar. Las pantallas están en pantallas/
 y la lógica en primer_paso/.
 """
 
+import os
 from html import escape
 
 import streamlit as st
@@ -17,6 +18,19 @@ from pantallas.comun import S, completar_demo, datos, etiquetas, ir, md, nombres
 from primer_paso import confianza, pedidos, reglas  # noqa: E402
 
 ENLACE = "https://hackatun2026-whnpgzbeg5cwzu9gao4uwm.streamlit.app/"  # si cambia, hay que crear de nuevo assets/qr.svg
+
+
+
+def leer_secrets() -> None:
+    """En la app publicada, la clave está en Secrets de Streamlit. Se lee siempre, por si se agregó con la app abierta."""
+    try:
+        guardadas = st.secrets.to_dict()
+    except FileNotFoundError:
+        return  # en el computador se usa el archivo .env
+    for grupo in (guardadas, *(v for v in guardadas.values() if isinstance(v, dict))):
+        for nombre, valor in grupo.items():
+            if nombre.upper() in ("GEMINI_API_KEY", "ANTHROPIC_API_KEY") and str(valor).strip():
+                os.environ[nombre.upper()] = str(valor).strip()
 
 
 def inicio() -> None:
@@ -144,6 +158,7 @@ def cambiar_letra() -> None:
 comun.iniciar()
 estilo.aplicar(S.letra_grande)
 barra()
+leer_secrets()
 {"inicio": inicio, "negocio": negocio.pantalla, "joven": joven.pantalla, "guia": guia.pantalla,
  "viabilidad": guia.modelo_sostenible, "comprobar": comprobar}[S.vista]()
 if S.vista == "joven":
