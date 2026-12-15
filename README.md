@@ -44,7 +44,7 @@ python -m venv .venv
 
 Se abre en http://localhost:8501. Después de instalarlo, funciona sin internet y sin claves de API. La conversación por voz sí necesita ambas.
 
-**Para la demo:** el menú "Demo" cambia entre Rosa, Camila y Marta. "Terminar todos los trabajos" muestra el resultado final sin recorrer cada paso.
+**Para la demo:** el menú "Recorrido" guía la historia en 4 pasos: Rosa, Camila, Marta y quien contrata. En "Opciones para presentar", "Terminar todos los trabajos" muestra el resultado final sin recorrer cada paso.
 
 Pruebas y medición del agente:
 

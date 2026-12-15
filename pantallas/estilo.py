@@ -51,6 +51,12 @@ label p { font-size:1rem !important; }
 /* Barra superior y navegación inferior */
 .st-key-barra { border-bottom:1px solid var(--linea); padding-bottom:.6rem; margin-bottom:.8rem; }
 .st-key-barra .stButton button, .st-key-barra .stPopover button { min-height:2.5rem; border:none; background:transparent; padding:.2rem .8rem; }
+[data-testid="stPopoverBody"] { width:25rem; max-width:calc(100vw - 2rem); max-height:calc(100dvh - 6rem) !important; overflow-y:auto; box-sizing:border-box; padding:1.2rem; border-radius:24px; }
+[data-testid="stPopoverBody"] h3 { padding:0; }
+.st-key-recorrido .stButton button { justify-content:flex-start; text-align:left; padding:.7rem 1rem; border-radius:18px; border-color:var(--linea); }
+.st-key-recorrido .stButton button > div { justify-content:flex-start; gap:.8rem; } .st-key-recorrido [data-testid="stIconMaterial"] { font-size:1.7rem; }
+.st-key-recorrido .stButton button p { font-size:.95rem; font-weight:400; line-height:1.35; white-space:normal; } .st-key-recorrido .stButton button strong { display:block; font-size:1.05rem; font-weight:700; }
+.st-key-recorrido_pie .stButton button { border:none; background:transparent; padding:.2rem .6rem; min-height:2.8rem; }
 .marca { font-size:1.35rem; font-weight:800; letter-spacing:-.02em; color:var(--azul); line-height:2.5rem; white-space:nowrap; }
 .st-key-navegacion { max-width:760px; margin:0 auto; background:#fff; border-radius:999px; padding:.35rem; box-shadow:0 2px 14px rgba(0,0,0,.12); }
 .st-key-navegacion .stButton button { border:none; min-height:3rem; padding:.2rem .4rem; background:transparent; }
@@ -111,7 +117,11 @@ label p { font-size:1rem !important; }
 .cuentas { width:100%; border-collapse:collapse; margin:.4rem 0; } .cuentas td { border:0; border-top:1px solid var(--linea); padding:.6rem 0; vertical-align:top; color:var(--gris); }
 .cuentas b { color:#000; font-weight:600; } .cuentas td:last-child { text-align:right; white-space:nowrap; padding-left:1rem; color:#000; }
 @media (prefers-reduced-motion:reduce) { [class*="st-key-tarjeta_entrada"] { transition:none; } }
-@media (max-width:640px) { h1 { font-size:1.8rem !important; } .dolores > div { grid-template-columns:1fr; } .dolores .ayuda { margin-top:.3rem; } .cv { padding:1rem; } .ruta { flex-wrap:wrap; } .ruta div { flex:1 1 40%; }
+@media (max-width:640px) {
+  /* En el celular, el recorrido ocupa el ancho de la pantalla y no se corta */
+  [data-baseweb="popover"]:has([data-testid="stPopoverBody"]) { position:fixed !important; transform:none !important; inset:4.2rem 1rem auto 1rem !important; width:auto !important; }
+  [data-testid="stPopoverBody"] { width:100%; max-width:100%; max-height:calc(100dvh - 5.5rem); overflow-y:auto; }
+  h1 { font-size:1.8rem !important; } .dolores > div { grid-template-columns:1fr; } .dolores .ayuda { margin-top:.3rem; } .cv { padding:1rem; } .ruta { flex-wrap:wrap; } .ruta div { flex:1 1 40%; }
   .st-key-navegacion { border-radius:26px; }
   .st-key-navegacion [data-testid="stHorizontalBlock"] { flex-wrap:nowrap !important; gap:.2rem !important; }
   .st-key-navegacion [data-testid="stColumn"] { flex:1 1 0 !important; min-width:0 !important; width:auto !important; }

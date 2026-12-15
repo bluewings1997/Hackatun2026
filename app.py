@@ -134,21 +134,37 @@ def barra() -> None:
         st.button("Escuchar", on_click=comun.leer_en_voz_alta, icon=":material/volume_up:", key="escuchar")
         st.button("Letra normal" if S.letra_grande else "Letra grande", on_click=cambiar_letra,
                   icon=":material/format_size:", key="letra")
-        with st.popover("Demo", icon=":material/tune:", key="menu_demo", on_change="rerun"):
-            st.caption("Solo para la presentación. Todas las personas y cifras son ficticias.")
-            st.button("Inicio", on_click=ir, args=("inicio",), width="stretch", key="demo_inicio")
-            st.button("Ver como negocio: Rosa", on_click=ir, args=("negocio",), width="stretch", key="demo_negocio")
-            st.button(f"Ver como joven: {datos()['jovenes'][S.joven_id]['nombre']}", on_click=ir, args=("joven",),
-                      width="stretch", key="demo_joven")
-            st.button("Ver como guía: Marta", on_click=ir, args=("guia",), width="stretch", key="demo_guia")
-            st.button("Ver como quien contrata", on_click=ir, args=("comprobar",), kwargs={"volver_a": "inicio"}, width="stretch",
-                      key="demo_comprobar")
-            st.button("¿Se sostiene el modelo?", on_click=ir, args=("viabilidad",), width="stretch", key="demo_viabilidad")
-            st.button("Terminar todos los trabajos", on_click=completar_demo, disabled=not S.ops, width="stretch",
-                      key="demo_completar")
-            st.selectbox("Joven de la demo", list(datos()["jovenes"]), key="joven_id",
-                         format_func=lambda j: f"{datos()['jovenes'][j]['nombre']} · {datos()['jovenes'][j]['especialidad']}")
-            st.button("Reiniciar", on_click=reiniciar, width="stretch", icon=":material/restart_alt:", key="demo_reiniciar")
+        with st.popover("Recorrido", icon=":material/explore:", key="menu_demo", on_change="rerun"):
+            recorrido()
+
+
+def recorrido() -> None:
+    """Guía para quien prueba la app: la historia en cuatro pasos, con el que sigue destacado."""
+    estados = {op["estado"] for op in S.ops.values()}
+    hechos = [bool(S.ops), bool(estados - {reglas.PUBLICADA}), bool(estados & {reglas.REVISADA, reglas.APROBADA, reglas.CERRADA})]
+    sigue = hechos.index(False) if False in hechos else 3
+    joven_demo = datos()["jovenes"][S.joven_id]["nombre"]
+    pasos = (("demo_negocio", "Rosa pide ayuda", "Cuenta su problema y elige qué resolver", "negocio"),
+             ("demo_joven", f"{joven_demo} toma un trabajo", "Ve cuánto recibirá y lo entrega", "joven"),
+             ("demo_guia", "Marta lo revisa", "Aprueba el trabajo o pide cambios", "guia"),
+             ("demo_comprobar", "Una empresa comprueba el CV", "Revisa si la experiencia es real", "comprobar"))
+    st.markdown("### Prueba la app en 4 pasos")
+    st.caption("Ponte en el lugar de cada persona. Son personajes ficticios.")
+    with st.container(key="recorrido", gap="small"):
+        for n, (clave, nombre, detalle, vista) in enumerate(pasos):
+            listo = n < 3 and hechos[n]
+            st.button(f"**{nombre}** {detalle}", key=clave, width="stretch", type="primary" if n == sigue else "secondary",
+                      icon=":material/check_circle:" if listo else f":material/counter_{n + 1}:", on_click=ir, args=(vista,),
+                      kwargs={"volver_a": "inicio"} if vista == "comprobar" else None)
+    with st.container(key="recorrido_pie", horizontal=True, gap="small"):
+        st.button("Inicio", on_click=ir, args=("inicio",), icon=":material/home:", key="demo_inicio")
+        st.button("Empezar de nuevo", on_click=reiniciar, icon=":material/restart_alt:", key="demo_reiniciar")
+    with st.expander("Opciones para presentar"):
+        st.button("Terminar todos los trabajos", on_click=completar_demo, disabled=not S.ops, width="stretch", key="demo_completar",
+                  help=None if S.ops else "Primero publica un pedido como Rosa")
+        st.button("¿Se sostiene el modelo?", on_click=ir, args=("viabilidad",), width="stretch", key="demo_viabilidad")
+        st.selectbox("Joven que protagoniza", list(datos()["jovenes"]), key="joven_id",
+                     format_func=lambda j: f"{datos()['jovenes'][j]['nombre']} · {datos()['jovenes'][j]['especialidad']}")
 
 
 def cambiar_letra() -> None:
