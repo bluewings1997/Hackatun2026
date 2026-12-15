@@ -18,7 +18,7 @@ Aplica los métodos `product-lens`, `plan-prd` y `product-capability` de [affaan
 
 **¿Cuál es el dolor?**
 - Camila: 64% de los jóvenes encuestados menciona la falta de experiencia como dificultad al buscar trabajo.
-- Rosa: el financiamiento es la demanda más mencionada, con 44,6%, en una encuesta a emprendedores.
+- Rosa: rechazaron a 15% de las mipymes que pidieron un crédito, frente a 3% de las grandes [22].
 - *Supuesto:* Rosa no sabe qué profesional necesita. Se valida con entrevistas.
 
 **¿Qué hacen hoy?**
@@ -35,6 +35,10 @@ Cualquier pyme cuenta un problema y en 24 horas tiene un equipo guiado. Quien co
 
 **¿Cuál es el MVP?**
 Un problema completo de principio a fin: **"El banco me rechazó el crédito"**, dividido en cuatro pedidos. El agente reconoce 14 temas.
+
+**¿Por dónde partimos?**
+- **Rubro:** comercio de barrio, el 35% de las empresas formales de la encuesta ELE-7 [22].
+- **Áreas:** cinco. Finanzas es la puerta de entrada. Ventas y operación hacen que la pyme vuelva. Legal tiene plazo hasta octubre de 2027. Personas lleva al empleo.
 
 **¿Qué no estamos construyendo?**
 Un portal de empleo, un marketplace abierto, un reemplazo de profesionales titulados ni un servicio que garantice créditos.
@@ -62,6 +66,11 @@ Revisamos los sitios el 15-12-2026. Las cifras son las que publica cada uno.
 **Nuestra diferencia en una frase:** la pyme no necesita saber qué pedir, y el joven no necesita experiencia previa.
 
 **JobPlace es lo más parecido.** Si el jurado pregunta, la respuesta es: ellos parten de una empresa con un desafío definido. Nosotros partimos de una dueña que solo sabe que algo anda mal.
+
+**"Es solo una pyme, no es lo mismo que una empresa".** Es cierto, y la app lo dice. Quien recibe el CV ve la tarea que hizo, a qué cargo se parece y qué le falta por vivir.
+- 29% de las empresas menciona currículums con datos falsos entre sus barreras para contratar [26]. Nuestro código muestra si el trabajo es real.
+- En un experimento en Sudáfrica, postular con una carta de referencia aumentó 60% los llamados [27]. Falta probarlo en Chile.
+- Las mipymes concentran 48% de los empleos del país [29].
 
 **Aristas que todavía debemos reforzar:**
 1. **Alianza con una institución de educación**, que confirme estudios y aporte guías.
@@ -116,6 +125,8 @@ Todas las metas son propuestas por calibrar.
 `Publicado → En curso → En revisión → Revisado → Aprobado → Cerrado`
 
 Desde *En revisión* puede volver a *En curso* con comentarios. Para partir exige identidad y acuerdo. Para aprobar exige la firma, si corresponde. Para cerrar exige el pago.
+
+**¿Modelo propio o IA generalista?** Un modelo propio para reconocer el problema, porque se mide, se repite igual y no envía datos de la pyme a otros. Una IA generalista podría sumarse después, solo para mejorar la redacción y sin nombres ni cifras. **La IA no elige personas ni decide pagos o temas legales:** eso lo hacen reglas a la vista y personas.
 
 **Agente:** modelo propio que funciona sin internet. Acierta 71% a la primera y tiene el tema correcto entre sus tres opciones 90% de las veces, con 382 frases ficticias. Si duda, pregunta. La dueña siempre decide.
 
@@ -183,7 +194,7 @@ La identidad no prueba antecedentes ni capacidades. Para eso están la guía, la
 | No hay profesionales que firmen | Alta | Alto | Acuerdos con instituciones de educación. Formar guías no resuelve este punto |
 | Se usa como trabajo barato | Media | Alto | Pago mínimo, alcance cerrado y evaluación a la pyme |
 | Error legal o tributario | Media | Alto | Revisión profesional obligatoria y límites claros |
-| El CV comprobable no pesa al contratar | Media | Alto | Mostrarlo hoy a alguien que contrate |
+| El CV comprobable no pesa al contratar | Media | Alto | Mostrar hoy la vista «Recibí un CV» a alguien que contrate y validar las equivalencias |
 | "Esto ya existe" | Alta | Medio | Mostrar cómo se divide el problema y explicar la diferencia con JobPlace |
 | Las cuentas se leen como promesa | Media | Alto | Mostrar siempre el caso en que se pierde lo pagado |
 | Una boleta esconde un empleo | Media | Alto | Pregunta por el horario antes de publicar y revisión laboral |
@@ -223,4 +234,4 @@ Son muy pocas respuestas para probar el modelo, pero sirven para detectar un pro
 - Crecer demasiado rápido lo rompe: con 10% de aumento mensual, no se sostiene en 24 meses.
 - **Punto débil:** con pedidos de $60.000 a $80.000, la guía y el profesional reciben entre $6.000 y $8.000 cada uno por trabajo. Es probable que no alcance. Opciones: subir el precio, agrupar pedidos o que una institución aporte esas horas.
 
-Son supuestos, no predicciones. Se pueden cambiar en el menú Demo, "¿Se sostiene el modelo?". Las fuentes [13] a [21] están en [conceptualizacion_e_historias.md](conceptualizacion_e_historias.md).
+Son supuestos, no predicciones. Se pueden cambiar en el menú Demo, "¿Se sostiene el modelo?". Las fuentes [13] a [29] están en [conceptualizacion_e_historias.md](conceptualizacion_e_historias.md).

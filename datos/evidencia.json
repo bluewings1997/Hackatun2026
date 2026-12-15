@@ -1,0 +1,37 @@
+[
+  {
+    "area": "finanzas", "cifra": "15%",
+    "texto": "de las mipymes que pidieron un crédito recibió un rechazo. En las empresas grandes fue 3%.",
+    "ayuda": "Ordenar facturas, calcular la caja y preparar los papeles",
+    "fuente": "Ministerio de Economía, encuesta ELE-7, datos de 2022",
+    "enlace": "https://www.economia.gob.cl/wp-content/uploads/2024/12/informe-de-resultados-ele7-final.pdf"
+  },
+  {
+    "area": "ventas", "cifra": "32%",
+    "texto": "de las personas encuestadas en pymes dice que su principal desafío es vender más.",
+    "ayuda": "Mostrar el negocio, crear un catálogo y lograr que los clientes vuelvan",
+    "fuente": "Chubb, 202 respuestas, 2025, en La Tercera",
+    "enlace": "https://www.latercera.com/pulso/noticia/pymes-en-chile-la-mitad-tiene-menos-de-10-trabajadores-y-ven-como-principal-desafio-futuro-la-regulacion-del-estado/"
+  },
+  {
+    "area": "operacion", "cifra": "≈40%",
+    "texto": "de las mipymes evaluadas recién empieza a digitalizar cómo trabaja por dentro.",
+    "ayuda": "Saber qué reponer, dejar tareas por escrito y respaldar archivos",
+    "fuente": "Ministerio de Economía, Chequeo Digital 2021–2024",
+    "enlace": "https://www.economia.gob.cl/wp-content/uploads/2026/04/150426-documento-digitaliza-tu-pyme-2026.pdf"
+  },
+  {
+    "area": "legal", "cifra": "90%",
+    "texto": "de las pequeñas empresas encuestadas dice no estar preparada para la nueva ley de datos personales.",
+    "ayuda": "Proteger los datos de los clientes y revisar contratos",
+    "fuente": "LemonTech y ACEC, 127 organizaciones, 2026, en Emol",
+    "enlace": "https://www.emol.com/noticias/Economia/2026/09/23/1212212/pymes-ley-proteccion-datos-personales.html"
+  },
+  {
+    "area": "personas", "cifra": "65,6%",
+    "texto": "de las empresas, de todos los tamaños, dice que le cuesta contratar.",
+    "ayuda": "Definir el cargo, preparar la llegada y conocer a alguien trabajando",
+    "fuente": "ENADEL 2025, 5.576 empresas, en La Tercera",
+    "enlace": "https://www.latercera.com/educacion/noticia/hay-vacantes-este-el-mapa-de-los-trabajadores-que-se-necesitan-en-el-norte-centro-y-sur-del-pais/"
+  }
+]

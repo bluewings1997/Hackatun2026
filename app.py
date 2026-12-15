@@ -5,55 +5,96 @@ Aquí solo se elige qué pantalla mostrar. Las pantallas están en pantallas/
 y la lógica en primer_paso/.
 """
 
+from html import escape
+
 import streamlit as st
 
 st.set_page_config(page_title="Primer Paso", page_icon=":material/trending_up:", layout="wide",
                    initial_sidebar_state="collapsed")
 
 from pantallas import comun, estilo, guia, joven, negocio  # noqa: E402
-from pantallas.comun import S, completar_demo, datos, etiquetas, ir, nombres, persona, reiniciar, titulo  # noqa: E402
-from primer_paso import confianza  # noqa: E402
+from pantallas.comun import S, completar_demo, datos, etiquetas, ir, md, nombres, persona, reiniciar, titulo  # noqa: E402
+from primer_paso import confianza, pedidos, reglas  # noqa: E402
 
 
 def inicio() -> None:
     with st.container(key="tarjeta-azul_inicio"):
-        titulo("El problema de una pyme es la primera experiencia de un joven",
-               "Dividimos problemas grandes en trabajos simples, pagados y con acompañamiento.")
+        texto, dibujo = st.columns([5, 6], gap="large", vertical_alignment="center")
+        with texto:
+            titulo("Donde otros buscan empleo, nosotros creamos oportunidades",
+                   "El problema de una pyme se convierte en la primera experiencia de un joven.")
+        dibujo.image("assets/portada.svg", width="stretch")
     st.header("¿Cómo quieres entrar?")
     a, b = st.columns(2, gap="medium")
     with a, st.container(key="tarjeta_entrada_negocio", height="stretch"):
-        st.markdown("## :material/storefront: Tengo un negocio")
+        st.image("assets/negocio.svg", width="stretch")
+        st.markdown("## Tengo un negocio")
         st.write("Cuenta qué te preocupa. Nosotros lo ordenamos y tú decides.")
         st.button("Entrar como negocio", type="primary", width="stretch", on_click=ir, args=("negocio",))
     with b, st.container(key="tarjeta_entrada_joven", height="stretch"):
-        st.markdown("## :material/school: Busco experiencia")
+        st.image("assets/joven.svg", width="stretch")
+        st.markdown("## Busco experiencia")
         st.write("Encuentra trabajos pagados y haz crecer tu CV, aunque estés partiendo.")
         st.button("Entrar como joven", type="primary", width="stretch", on_click=ir, args=("joven",))
     with st.container(horizontal=True):
+        st.button("Recibí un CV", on_click=ir, args=("comprobar",), kwargs={"volver_a": "inicio"}, icon=":material/verified:",
+                  key="ir_comprobar")
         st.button("Soy guía", on_click=ir, args=("guia",), icon=":material/rate_review:")
-        st.button("Comprobar un CV", on_click=ir, args=("comprobar",), icon=":material/verified:", key="ir_comprobar")
+    dolores()
+
+
+def dolores() -> None:
+    """Los cinco problemas que atendemos, con la cifra y su fuente."""
+    areas = datos()["pyme"]["areas"]
+    with st.container(key="tarjeta_dolores"):
+        st.subheader("Cinco problemas reales de las pymes en Chile")
+        st.html('<div class="dolores">' + "".join(
+            f'<div><b class="cifra">{escape(e["cifra"])}</b><div><b>{escape(areas[e["area"]]["nombre"])}</b>'
+            f'<p>{escape(e["texto"])}</p><a href="{escape(e["enlace"])}">{escape(e["fuente"])}</a></div>'
+            f'<div class="ayuda"><small>En qué ayudamos</small>{escape(e["ayuda"])}</div></div>'
+            for e in datos()["evidencia"]) + "</div>")
+        st.caption("Cada cifra viene de una encuesta distinta, así que no se pueden comparar entre ellas.")
 
 
 def comprobar() -> None:
-    """Para quien recibe un CV y quiere saber si el trabajo es real."""
-    titulo("Comprueba un trabajo", "Escribe el código que aparece en el CV.")
+    """Para quien contrata: si el trabajo es real, a qué se parece en su empresa y qué falta por ver."""
+    titulo("¿Es real lo que dice este CV?", "Escribe el código que aparece junto a cada trabajo.")
     with st.container(key="tarjeta_comprobar"):
-        codigo = st.text_input("Código", key="codigo", placeholder="PP-XXXX-XXXX")
-        if codigo:
-            encontrado = confianza.buscar(codigo, S.ops)
-            if not encontrado:
-                st.error("No encontramos ese código. Revisa que esté bien escrito.")
-                return
-            op, joven_id = encontrado
-            pedido, d = op["pedido"], datos()
-            etiquetas(("Trabajo comprobado", "verde"))
-            st.subheader(pedido["titulo"])
-            rol = "lideró" if op["lidera"] == joven_id else "apoyó"
-            st.markdown(f"**{persona(joven_id)}** {rol} este trabajo para una pyme de {d['pyme']['rubro'].lower()}.  \n"
-                        f"**Demostró:** {nombres(op['demostradas'][joven_id])}.  \n"
-                        f"**Revisó:** {d['guias'][pedido['area']]['nombre']}, guía."
-                        + (f"  \n**Firmó:** {d['validadores'][pedido['area']]['profesion'].lower()}." if pedido["firma"] else ""))
-            st.caption("No mostramos el nombre de la pyme ni sus cifras.")
+        texto = st.text_input("Código", key="codigo", placeholder="PP-XXXX-XXXX")
+        terminado = next((op for op in S.ops.values() if op["estado"] == reglas.CERRADA), None)
+        if not texto and terminado:
+            st.button("Usar un código de ejemplo", on_click=ir, args=("comprobar",), key="codigo_ejemplo",
+                      kwargs={"codigo": confianza.codigo(terminado, terminado["lidera"])})
+    encontrado = confianza.buscar(texto, S.ops) if texto else None
+    if encontrado:
+        trabajo_comprobado(*encontrado)
+    elif texto:
+        st.error("No encontramos ese código. Revisa que esté bien escrito.")
+    st.button("Volver", on_click=ir, args=(S.volver_a,), key="volver_comprobar", icon=":material/arrow_back:")
+
+
+def trabajo_comprobado(op: dict, joven_id: str) -> None:
+    pedido, d, lidera = op["pedido"], datos(), op["lidera"] == joven_id
+    otra = d["jovenes"][op["apoya"] if lidera else op["lidera"]]
+    with st.container(key="tarjeta-hecha_trabajo"):
+        etiquetas(("Trabajo comprobado", "verde"))
+        st.subheader(pedido["titulo"])
+        st.markdown(f"**{persona(joven_id)}** {'lideró' if lidera else 'apoyó'} este trabajo para una pyme de "
+                    f"{d['pyme']['rubro'].lower()}, junto a una persona de {otra['especialidad']}.  \n"
+                    f"**Demostró:** {nombres(op['demostradas'][joven_id])}.")
+        st.markdown("**Se aprobó porque cumplió esto:**\n" + "\n".join(f"- {md(c)}" for c in pedidos.criterios(pedido)))
+        st.markdown(f"**Revisó:** {d['guias'][pedido['area']]['nombre']}, guía."
+                    + (f"  \n**Firmó:** {d['validadores'][pedido['area']]['profesion'].lower()}." if pedido["firma"] else "")
+                    + ("  \n**Recibió un comentario y lo corrigió** antes de entregar." if op["corregido"] else ""))
+        st.caption("No mostramos el nombre de la pyme ni sus cifras.")
+    igual = d["equivalencias"][pedido["id"]]
+    with st.container(key="tarjeta_equivale"):
+        st.subheader("¿Y esto sirve en una empresa más grande?")
+        a, b = st.columns(2, gap="large")
+        a.markdown(f"**Ya hizo algo parecido a esto**  \n{igual['parecido']}.  \nEs una tarea de: {igual['cargo'].lower()}.")
+        b.markdown(f"**Todavía no ha vivido esto**  \n{igual['falta']}.  \nSe aprende en la inducción.")
+        st.markdown("**Pregúntale en la entrevista:** ¿qué fue lo más difícil y cómo lo resolviste?")
+        st.caption("La equivalencia es una propuesta nuestra. Falta validarla con personas que contratan.")
 
 
 def barra() -> None:
@@ -69,7 +110,8 @@ def barra() -> None:
             st.button(f"Ver como joven: {datos()['jovenes'][S.joven_id]['nombre']}", on_click=ir, args=("joven",),
                       width="stretch", key="demo_joven")
             st.button("Ver como guía: Marta", on_click=ir, args=("guia",), width="stretch", key="demo_guia")
-            st.button("Comprobar un CV", on_click=ir, args=("comprobar",), width="stretch", key="demo_comprobar")
+            st.button("Ver como quien contrata", on_click=ir, args=("comprobar",), kwargs={"volver_a": "inicio"}, width="stretch",
+                      key="demo_comprobar")
             st.button("¿Se sostiene el modelo?", on_click=ir, args=("viabilidad",), width="stretch", key="demo_viabilidad")
             st.button("Terminar todos los trabajos", on_click=completar_demo, disabled=not S.ops, width="stretch",
                       key="demo_completar")

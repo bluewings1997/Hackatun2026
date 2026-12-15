@@ -26,9 +26,19 @@ La pyme mejora su negocio. Cada joven recibe pago, aprendizaje y experiencia com
 - 79% considera fundamental que su primer trabajo le permita aprender [3].
 
 **Pymes: "Tengo un problema, pero no sé a quién acudir ni puedo pagar una consultora".**
-- 44,6% pide acceso a financiamiento, 27,1% menos impuestos y 18,8% menos burocracia, en una encuesta a más de 250 emprendedores [4].
-- 90% de las pequeñas empresas encuestadas declara no estar preparada para la nueva ley de datos personales. La muestra total fue de 127 organizaciones [5].
-- 81% de los almacenes lleva inventario y ventas con lápiz y papel [6].
+Nos enfocamos en cinco dolores, uno por área:
+
+| Área | Dato en Chile | Fuente |
+|---|---|---|
+| Finanzas | Rechazaron a 15% de las mipymes que pidieron un crédito. En las grandes, 3% | [22] |
+| Ventas | 32% dice que su principal desafío es vender más | [23], 202 respuestas |
+| Operación | Cerca de 40% de las mipymes evaluadas está en el nivel inicial de digitalización en gestión y producción | [24] |
+| Legal | 90% de las pequeñas encuestadas no está preparada para la nueva ley de datos | [5], 127 organizaciones |
+| Personas | 65,6% de las empresas, de todos los tamaños, dice que le cuesta contratar | [25], 5.576 empresas |
+
+Cada cifra viene de una encuesta distinta, así que no se pueden comparar entre ellas ni aplicar a todas las pymes del país.
+
+**Rubro para partir: comercio de barrio.** Es el grupo más grande, con 143.759 de 409.300 empresas (35%) [22]. Además, 81% de los almacenes lleva inventario y ventas con lápiz y papel [6]. En otra encuesta, a más de 250 emprendedores, lo más pedido fue financiamiento, con 44,6% [4].
 
 La frase de cada grupo es nuestra interpretación y debe validarse con entrevistas.
 
@@ -151,7 +161,7 @@ Otros ingresos posibles: instituciones de educación que buscan prácticas con c
 
 ## 9. Historias de usuario
 
-Las HU1 a HU10 y la HU14 están en el prototipo.
+Las HU1 a HU10, la HU14 y la HU15 están en el prototipo.
 
 ### Pyme
 
@@ -220,6 +230,14 @@ Como joven que trabaja por primera vez, quiero saber cómo y cuándo me pagan, p
 - Si debo ir al negocio, me devuelven el pasaje aparte.
 - Si la pyme necesita horario fijo, la app le indica que corresponde un contrato.
 
+### Persona que contrata
+
+**HU15. Saber si un CV es real y si sirve en mi empresa**
+Como persona que contrata, quiero comprobar un trabajo y entender a qué se parece, para decidir si llamo a alguien sin experiencia formal.
+- Escribo el código y veo qué hizo, qué criterios cumplió y quién lo revisó.
+- Veo a qué cargo se parece en una empresa más grande y qué le falta por vivir.
+- No veo el nombre de la pyme ni sus cifras.
+
 ### Persona con poca costumbre de usar tecnología
 
 **HU11. Usar la app sin ayuda** (por validar con personas reales)
@@ -268,5 +286,13 @@ Rosa toca "No me prestan plata" → el agente divide el problema en cuatro → R
 19. [ChileAtiende: boleta de prestación de servicios de terceros](https://www.chileatiende.gob.cl/fichas/12101-boleta-de-prestacion-de-servicios-de-terceros-electronica-bte)
 20. [Dirección del Trabajo: dictamen 594/37, 1 de diciembre de 2026](https://www.dt.gob.cl/legislacion/1624/w3-article-129983.html)
 21. [24horas: sueldo mínimo vigente, octubre 2026](https://www.24horas.cl/actualidad/economia/sueldo-minimo-salario-monto-reajuste). Falta confirmarlo en la Ley 21.830
+22. [Ministerio de Economía: informe ELE-7, datos de 2022](https://www.economia.gob.cl/wp-content/uploads/2024/12/informe-de-resultados-ele7-final.pdf). Empresas formales con ventas sobre 800 UF al año
+23. [La Tercera: estudio de Chubb a pymes, 2025](https://www.latercera.com/pulso/noticia/pymes-en-chile-la-mitad-tiene-menos-de-10-trabajadores-y-ven-como-principal-desafio-futuro-la-regulacion-del-estado/)
+24. [Ministerio de Economía: Digitaliza tu Pyme 2026](https://www.economia.gob.cl/wp-content/uploads/2026/04/150426-documento-digitaliza-tu-pyme-2026.pdf), p. 14. Chequeo Digital 2021–2024, respondido por las propias empresas
+25. [La Tercera: ENADEL 2025](https://www.latercera.com/educacion/noticia/hay-vacantes-este-el-mapa-de-los-trabajadores-que-se-necesitan-en-el-norte-centro-y-sur-del-pais/)
+26. [G5 Noticias: encuesta de ManpowerGroup, octubre 2026](https://g5noticias.cl/2026/10/02/contratacion-de-talento-joven-muestra-senales-de-avance-38-de-las-empresas-en-chile-esta-incorporando-mas-profesionales-en-etapa-inicial/). La nota no informa la muestra
+27. [Abel, Burger y Piraino, 2020: The Value of Reference Letters](https://www.aeaweb.org/articles?id=10.1257/app.20180666). El efecto se concentró en mujeres
+28. [UNAB: Panel Laboral N°36, agosto 2026](https://ipp.unab.cl/publicacion/panel-laboral-unab-encuesta-n36/). 30 profesionales que reclutan
+29. [Ministerio de Economía: MiPymes y Emprendimiento, 2026](https://www.economia.gob.cl/wp-content/uploads/2026/02/10-03-26-mipymes-y-emprendimiento.pdf)
 
 *Consultada solo a través de los resultados del buscador.

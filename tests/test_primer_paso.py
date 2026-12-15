@@ -487,6 +487,14 @@ def test_casos_especiales_no_rompen_la_pantalla(texto):
     tocar(app, "continuar_contar")
 
 
+def test_evidencia_y_equivalencias_completas():
+    evidencia, equivalencias = carga.cargar_evidencia(), carga.cargar_equivalencias()
+    assert {e["area"] for e in evidencia} == set(PYME["areas"]) and len(evidencia) == 5
+    assert all(e["enlace"].startswith("https://") and e["fuente"] for e in evidencia)
+    assert set(equivalencias) == set(SUB)
+    assert all(set(e) == {"cargo", "parecido", "falta"} for e in equivalencias.values())
+
+
 def test_vistas_restantes_y_reinicio():
     app = abrir()
     for clave in ("demo_guia", "demo_viabilidad", "demo_joven", "letra", "escuchar", "demo_reiniciar"):

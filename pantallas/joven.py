@@ -253,6 +253,9 @@ def mi_cv() -> None:
         st.download_button("Descargar en Word", data=cv.a_word(actual), icon=":material/download:", type="primary",
                            file_name=f"CV_{joven['nombre']}_{joven['apellido']}.docx",
                            mime=word.TIPO)
+        if trabajos:
+            st.button("Ver lo que ve quien contrata", on_click=ir, args=("comprobar",), icon=":material/visibility:",
+                      kwargs={"codigo": trabajos[-1]["codigo"], "volver_a": "joven"}, key="ver_comprobar")
     if not trabajos:
         st.info("Termina tu primer trabajo y verás aquí cómo cambia tu CV.")
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" font-family="Arial, sans-serif">
+  <!-- 1. Un problema enredado -->
+  <circle cx="92" cy="110" r="82" fill="#ffffff" fill-opacity=".12"/>
+  <path d="M38 112c-4-52 74-66 88-18s-62 62-70 20 58-52 82-12-40 66-62 34 34-70 62-38-8 76-46 66" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 110h28m-10-10 10 10-10 10" fill="none" stroke="#9db8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 2. Cuatro trabajos simples -->
+  <g fill="#ffffff">
+    <rect x="228" y="36" width="70" height="66" rx="14"/><rect x="310" y="36" width="70" height="66" rx="14"/>
+    <rect x="228" y="114" width="70" height="66" rx="14"/><rect x="310" y="114" width="70" height="66" rx="14"/>
+  </g>
+  <g fill="none" stroke="#1428a0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M249 56h28M249 69h28M249 82h16"/>
+    <path d="M328 84V72M345 84V62M362 84V53"/>
+    <path d="m249 147 10 10 19-21"/>
+    <path d="M330 158v-14l30-14v42l-30-14zM330 158v8"/>
+  </g>
+  <path d="M396 110h28m-10-10 10 10-10 10" fill="none" stroke="#9db8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 3. Un CV comprobado -->
+  <rect x="444" y="24" width="122" height="164" rx="14" fill="#ffffff"/>
+  <rect x="472" y="44" width="66" height="10" rx="5" fill="#1428a0"/>
+  <path d="M462 74h86M462 92h70M462 110h86M462 128h54M462 146h40" stroke="#c9d3ee" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="552" cy="168" r="30" fill="#12a05c" stroke="#1428a0" stroke-width="6"/>
+  <path d="m539 168 9 10 18-20" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffffff" font-size="22" font-weight="700" text-anchor="middle">
+    <text x="92" y="228">Un problema</text><text x="304" y="228">Trabajos simples</text><text x="506" y="228">Experiencia</text>
+  </g>
+</svg>

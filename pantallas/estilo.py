@@ -100,12 +100,18 @@ label p { font-size:1rem !important; }
 .cv-seccion { text-decoration:underline; font-weight:700; margin-top:.9rem !important; }
 .cv-seccion:nth-of-type(odd) { font-style:italic; }
 .cv-foto { float:right; width:4.2rem; height:5rem; border:1px solid #999; background:#e9e9e9; color:#555; display:grid; place-items:center; font-size:.8rem; }
+/* Portada */
+[class*="st-key-tarjeta_entrada"] { transition:box-shadow .2s, transform .2s; } [class*="st-key-tarjeta_entrada"]:hover { box-shadow:0 8px 28px rgba(20,40,160,.14); transform:translateY(-2px); }
+.dolores > div { display:grid; grid-template-columns:6.2rem 5fr 4fr; gap:.2rem 1.2rem; padding:1rem 0; border-top:1px solid var(--linea); } .dolores > div:first-child { border-top:0; }
+.dolores .cifra { font-size:1.9rem; line-height:1.1; color:var(--azul); letter-spacing:-.02em; } .dolores p { margin:.1rem 0 .2rem; }
+.dolores a { color:var(--gris); font-size:.9rem; } .dolores small { display:block; color:var(--gris); font-size:.9rem; }
 /* Acuerdo y cuentas */
 .promesas { margin:.2rem 0; padding-left:1.4rem; } .promesas li { margin:.55rem 0; } .promesas li::marker { color:var(--azul); font-weight:700; }
 .promesas span { display:block; color:var(--gris); }
 .cuentas { width:100%; border-collapse:collapse; margin:.4rem 0; } .cuentas td { border:0; border-top:1px solid var(--linea); padding:.6rem 0; vertical-align:top; color:var(--gris); }
 .cuentas b { color:#000; font-weight:600; } .cuentas td:last-child { text-align:right; white-space:nowrap; padding-left:1rem; color:#000; }
-@media (max-width:640px) { h1 { font-size:1.8rem !important; } .cv { padding:1rem; } .ruta { flex-wrap:wrap; } .ruta div { flex:1 1 40%; }
+@media (prefers-reduced-motion:reduce) { [class*="st-key-tarjeta_entrada"] { transition:none; } }
+@media (max-width:640px) { h1 { font-size:1.8rem !important; } .dolores > div { grid-template-columns:1fr; } .dolores .ayuda { margin-top:.3rem; } .cv { padding:1rem; } .ruta { flex-wrap:wrap; } .ruta div { flex:1 1 40%; }
   .st-key-navegacion { border-radius:26px; } }
 </style>
 """

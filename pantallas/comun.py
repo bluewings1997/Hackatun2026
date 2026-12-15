@@ -24,6 +24,8 @@ def datos() -> dict:
         "guias": carga.cargar_guias(),
         "validadores": carga.cargar_validadores(),
         "pyme": carga.cargar_pyme(),
+        "evidencia": carga.cargar_evidencia(),
+        "equivalencias": carga.cargar_equivalencias(),
     }
 
 
@@ -35,7 +37,8 @@ def modelo():
 INICIALES = {
     "vista": "inicio", "paso_negocio": "contar", "pestana_joven": "oportunidades", "joven_id": "J01",
     "texto": "", "analisis": None, "pedidos": [], "pedido_n": 0, "ops": {}, "cerradas": 0,
-    "trato": 5, "verificacion": {}, "por_tomar": None, "cifras": {}, "acepta_pyme": False, "modalidad": None, "presenciales": [], "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
+    "trato": 5, "verificacion": {}, "por_tomar": None, "cifras": {}, "acepta_pyme": False,
+    "modalidad": None, "presenciales": [], "volver_a": "inicio", "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
 }
 
 

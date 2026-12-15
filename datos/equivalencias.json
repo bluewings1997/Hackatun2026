@@ -1,0 +1,16 @@
+{
+  "respaldos": {"cargo": "Asistente contable", "parecido": "Revisar documentos de proveedores y detectar los que no tienen respaldo", "falta": "Más volumen y un sistema contable"},
+  "flujo": {"cargo": "Asistente de tesorería", "parecido": "Proyectar la caja y comparar escenarios", "falta": "Varias cuentas, bancos y sucursales"},
+  "credito": {"cargo": "Asistente de finanzas", "parecido": "Reunir antecedentes y detectar lo que falta antes de una evaluación", "falta": "Estados financieros auditados"},
+  "costos": {"cargo": "Asistente de costos", "parecido": "Calcular cuánto deja cada producto", "falta": "Miles de productos y costos compartidos entre áreas"},
+  "contratos": {"cargo": "Asistente legal", "parecido": "Llevar el inventario de contratos y sus pendientes", "falta": "Más contratos y un sistema para gestionarlos"},
+  "datos": {"cargo": "Asistente de cumplimiento", "parecido": "Identificar qué datos personales se guardan y dónde", "falta": "Varias áreas y sistemas conectados"},
+  "claves": {"cargo": "Asistente de soporte informático", "parecido": "Ordenar accesos y respaldos", "falta": "Muchos usuarios y reglas internas de seguridad"},
+  "redes": {"cargo": "Asistente de marketing digital", "parecido": "Planificar contenido y medir su resultado", "falta": "Presupuesto de publicidad y varias marcas"},
+  "imagen": {"cargo": "Asistente de diseño", "parecido": "Crear piezas que respetan una misma identidad", "falta": "Un manual de marca ya definido y más revisiones"},
+  "catalogo": {"cargo": "Asistente de comercio electrónico", "parecido": "Mantener productos con su foto y precio al día", "falta": "Miles de productos y una tienda con pago en línea"},
+  "fidelizar": {"cargo": "Asistente de clientes", "parecido": "Probar una acción y medir cuántos clientes vuelven", "falta": "Bases más grandes y un sistema de clientes"},
+  "inventario": {"cargo": "Asistente de abastecimiento", "parecido": "Controlar existencias y avisar qué reponer", "falta": "Varias bodegas y un sistema de inventario"},
+  "procesos": {"cargo": "Asistente de procesos", "parecido": "Escribir una tarea para que otra persona la pueda repetir", "falta": "Normas internas y auditorías"},
+  "contratar": {"cargo": "Asistente de recursos humanos", "parecido": "Describir un cargo y preparar la llegada de alguien", "falta": "Muchas contrataciones a la vez y pago de sueldos"}
+}

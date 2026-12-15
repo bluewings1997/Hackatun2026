@@ -1,18 +1,21 @@
 # Primer Paso
 
-**El problema de una pyme es la primera experiencia laboral de un joven.**
+**Donde otros buscan empleo, nosotros creamos oportunidades:** el problema de una pyme es la primera experiencia laboral de un joven.
+
+![Un problema se divide en trabajos simples que dan experiencia](assets/portada-readme.svg)
 
 Prototipo para el Desafío Hackathon Samsung 2026, línea 2: "Pymes que generan empleo".
 
 ## El problema
 
 - **Jóvenes:** 24,4% de desocupación entre 15 y 24 años (INE, julio–septiembre 2026). 64% menciona la falta de experiencia como dificultad al buscar trabajo (Cadem, 2026, 300 casos).
-- **Pymes:** tienen problemas de plata, papeles o ventas, pero muchas veces no saben qué pedir ni a quién.
+- **Pymes:** tienen problemas, pero muchas veces no saben qué pedir ni a quién. Atendemos cinco áreas: finanzas, ventas, operación, legal y personas. Por ejemplo, rechazaron a 15% de las mipymes que pidieron un crédito, frente a 3% de las grandes (Ministerio de Economía, ELE-7, datos de 2022).
 
 ## Para quién
 
 - **Camila (usuaria principal):** 22 años, estudió contabilidad y no tiene referencias laborales.
-- **Rosa (clienta):** dueña de una pastelería, con poca costumbre de usar tecnología.
+- **Rosa (clienta):** dueña de una pastelería, con poca costumbre de usar tecnología. Partimos por el comercio de barrio, el rubro con más empresas.
+- **Quien contrata:** recibe el CV de Camila y quiere saber si es real.
 
 ## Qué hace
 
@@ -23,6 +26,7 @@ Prototipo para el Desafío Hackathon Samsung 2026, línea 2: "Pymes que generan 
 5. **Cada pedido se vuelve un trabajo pagado** para dos jóvenes. Rosa reserva el pago y ambas partes aceptan un acuerdo de reserva.
 6. **Una guía revisa.** Si el tema es legal, tributario o laboral, firma un profesional titulado.
 7. **Ambos evolucionan:** Camila suma habilidades y su CV Harvard crece. El negocio de Rosa queda más ordenado.
+8. **Quien contrata comprueba el CV:** ve qué hizo Camila, quién lo revisó, a qué cargo se parece y qué le falta por vivir.
 
 ## Cómo ejecutarlo
 
@@ -80,7 +84,7 @@ En 16 casos completos acertó todos los temas. Es una cifra optimista: los escri
 - **No usa ClaveÚnica.** Una empresa privada necesita una habilitación legal expresa. La verificación de identidad está simulada.
 - **Comprobante por trabajo:** quien recibe el CV escribe el código y ve si el trabajo es real.
 - **Nunca pide claves** del SII ni del banco.
-- Todas las personas, pymes, frases y cifras son **ficticias**.
+- Todas las personas, pymes, frases y montos son **ficticios**. Los cinco datos de la portada son públicos y citan su fuente (`datos/evidencia.json`).
 
 Las fuentes están en [conceptualizacion_e_historias.md](conceptualizacion_e_historias.md).
 
@@ -89,15 +93,16 @@ Las fuentes están en [conceptualizacion_e_historias.md](conceptualizacion_e_his
 - Las cuentas de ganancia y pérdida son ejemplos con supuestos nuestros, no promesas. Rosa puede cambiarlos.
 - El pago, la firma y la identidad están simulados. La información se borra al recargar la página.
 - El análisis automático del trabajo funciona para facturas, caja y crédito. En los demás temas, el equipo escribe su resultado.
-- Los niveles, porcentajes y precios son propuestas sin validar.
+- Los niveles, porcentajes, precios y equivalencias con cargos son propuestas sin validar.
 
 ## Estructura
 
 ```
-app.py                  Portada, menú y comprobación de CV
+app.py                  Portada, menú y vista para quien contrata
 pantallas/              Pantallas de negocio, joven y guía, con el estilo visual
 primer_paso/            Lógica, separada de las pantallas
-datos/                  Datos ficticios
+datos/                  Datos ficticios y evidencia pública con sus fuentes
+assets/                 Ilustraciones propias
 tests/                  Pruebas de reglas, cálculos y recorrido completo
 evaluar_agente.py       Mide el acierto del agente
 PRODUCT-BRIEF.md        Decisiones de producto, competencia, métricas y riesgos

@@ -1,4 +1,4 @@
-"""Lee los archivos de la carpeta datos/. Todos los datos son ficticios."""
+"""Lee los archivos de la carpeta datos/. Todo es ficticio, salvo evidencia.json, que cita fuentes públicas."""
 
 import csv
 import json
@@ -38,6 +38,16 @@ def cargar_subproblemas() -> dict[str, dict]:
 
 def cargar_cifras() -> dict[str, dict]:
     return _leer_json("cifras.json")
+
+
+def cargar_evidencia() -> list[dict]:
+    """Los cinco dolores de las pymes, cada uno con su fuente."""
+    return _leer_json("evidencia.json")
+
+
+def cargar_equivalencias() -> dict[str, dict]:
+    """A qué se parece cada trabajo en una empresa más grande. Es una propuesta nuestra."""
+    return _leer_json("equivalencias.json")
 
 
 def cargar_frases() -> list[dict]:
