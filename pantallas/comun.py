@@ -1,0 +1,242 @@
+"""Lo que comparten todas las pantallas: datos, memoria de la sesión y piezas visuales."""
+
+import json
+from datetime import date
+from html import escape
+
+import streamlit as st
+
+from primer_paso import acuerdo, agente, carga, cifras, confianza, equipos, finanzas, reglas, word
+
+S = st.session_state
+
+
+@st.cache_data
+def datos() -> dict:
+    ejemplos = carga.cargar_cifras()
+    mov = finanzas.preparar(carga.cargar_movimientos())
+    ejemplos["respaldos"].update(cifras.desde_movimientos(finanzas.respaldos(mov), len(finanzas.flujo_mensual(mov))))
+    return {
+        "cifras": ejemplos,
+        "jovenes": carga.cargar_jovenes(),
+        "habilidades": carga.cargar_habilidades(),
+        "subproblemas": carga.cargar_subproblemas(),
+        "guias": carga.cargar_guias(),
+        "validadores": carga.cargar_validadores(),
+        "pyme": carga.cargar_pyme(),
+    }
+
+
+@st.cache_resource
+def modelo():
+    return agente.entrenar(carga.cargar_frases())
+
+
+INICIALES = {
+    "vista": "inicio", "paso_negocio": "contar", "pestana_joven": "oportunidades", "joven_id": "J01",
+    "texto": "", "analisis": None, "pedidos": [], "pedido_n": 0, "ops": {}, "cerradas": 0,
+    "trato": 5, "verificacion": {}, "por_tomar": None, "cifras": {}, "acepta_pyme": False, "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
+}
+
+
+def iniciar() -> None:
+    for clave, valor in INICIALES.items():
+        if clave not in S:
+            S[clave] = valor.copy() if isinstance(valor, (dict, list)) else valor
+    S.texto = S.texto  # Streamlit olvida los campos que no se muestran; así se conserva
+
+
+def reiniciar() -> None:
+    letra = S.letra_grande
+    for clave in list(S.keys()):
+        del S[clave]
+    iniciar()
+    S.letra_grande = letra
+
+
+def ir(vista: str, **cambios) -> None:
+    S.vista = vista
+    for clave, valor in cambios.items():
+        S[clave] = valor
+    S.cambios += 1  # hace que la pantalla nueva parta desde arriba
+    S.menu_demo = False  # cierra el menú de la presentación
+
+
+# ---------------------------------------------------------------- Textos
+def pesos(monto: float) -> str:
+    signo = "-" if monto < 0 else ""
+    return f"{signo}${abs(monto):,.0f}".replace(",", ".")
+
+
+def con_signo(monto: float) -> str:
+    return f"+{pesos(monto)}" if monto > 0 else pesos(monto)
+
+
+def ejemplo(clave: str) -> dict:
+    """Cuentas de un pedido: los números de la persona dueña, o el ejemplo si no los cambió."""
+    return {**datos()["cifras"][clave], **S.cifras.get(clave, {})}
+
+
+def md(texto: str) -> str:
+    """Evita que un signo $ o un * escrito por la persona cambie el formato."""
+    for simbolo in "\\*_$[]`":
+        texto = texto.replace(simbolo, f"\\{simbolo}")
+    return texto
+
+
+def habilidad(clave: str) -> str:
+    return datos()["habilidades"][clave]["nombre"]
+
+
+def nombres(claves) -> str:
+    return ", ".join(habilidad(h) for h in claves)
+
+
+def persona(joven_id: str) -> str:
+    return datos()["jovenes"][joven_id]["nombre"]
+
+
+def area(clave: str) -> str:
+    return datos()["pyme"]["areas"][clave]["nombre"]
+
+
+# ---------------------------------------------------------------- Piezas visuales
+def titulo(texto: str, bajada: str = "") -> None:
+    st.title(texto)
+    if bajada:
+        st.write(bajada)
+    S.leer_pantalla = f"{texto}. {bajada}"  # lo que dirá el botón Escuchar
+
+
+def etiquetas(*pares) -> None:
+    """Pares (texto, estilo). Estilos: '', 'gris', 'verde'."""
+    st.html("".join(f'<span class="etiqueta {estilo}">{escape(texto)}</span>' for texto, estilo in pares))
+
+
+def pasos(actual: int, total: int) -> None:
+    barras = "".join(f'<i class="{"listo" if n < actual else ""}"></i>' for n in range(total))
+    st.html(f'<div class="pasos" role="img" aria-label="Paso {actual} de {total}">{barras}</div>')
+
+
+def dato(valor, texto: str) -> None:
+    st.html(f'<div class="dato">{escape(str(valor))}<small>{escape(texto)}</small></div>')
+
+
+def clausulas(quien: str) -> None:
+    """Lo que promete cada parte, en palabras simples, con la ley al alcance de un toque."""
+    propias, otras = ("pyme", "equipo") if quien == "pyme" else ("equipo", "pyme")
+    st.html('<ol class="promesas">' + "".join(
+        f"<li><b>{escape(corto)}</b><span>{escape(detalle)}</span></li>" for corto, detalle, _ in acuerdo.CLAUSULAS[propias]) + "</ol>")
+    with st.expander("Qué te prometen a ti" if quien != "pyme" else "Qué promete el equipo"):
+        for corto, detalle, _ in acuerdo.CLAUSULAS[otras]:
+            st.markdown(f"- **{corto}.** {detalle}")
+        if quien == "pyme":
+            st.markdown("**El equipo sí puede:**\n" + "\n".join(f"- {p}" for p in acuerdo.PERMITIDO))
+    if quien != "pyme":
+        with st.expander("Qué sí puedes hacer"):
+            st.markdown("\n".join(f"- {p}" for p in acuerdo.PERMITIDO))
+    with st.expander("Qué leyes lo respaldan"):
+        for norma, explica, enlace in acuerdo.leyes_de(quien):
+            st.markdown(f"- [{norma}]({enlace}): {explica}")
+    st.markdown(f"**Cuánto dura.** {acuerdo.DURACION}  \n**Si no se cumple.** {acuerdo.SI_NO_CUMPLE}")
+    st.caption("Es un borrador para esta demo. Debe revisarlo una persona abogada antes de usarse de verdad.")
+
+
+def constancia(clave: str) -> None:
+    """Quién aceptó el acuerdo y cuándo, con una copia para guardar."""
+    op, d = S.ops[clave], datos()
+    nombres_partes = {"pyme": d["pyme"]["nombre"], "guia": f"{d['guias'][op['pedido']['area']]['nombre']} (guía)",
+                      "profesional": "Profesional que firma"}
+    nombres_partes |= {j: f"{d['jovenes'][j]['nombre']} {d['jovenes'][j]['apellido']}" for j in (op["lidera"], op["apoya"])}
+    with st.expander("Acuerdo de reserva", icon=":material/verified_user:"):
+        for quien in acuerdo.partes(op):
+            c = op["acuerdos"][quien]
+            st.markdown(f"- **{nombres_partes[quien]}** aceptó el {c['fecha']}. Constancia {c['huella']}.")
+        st.download_button("Descargar copia", data=acuerdo.a_word(op, nombres_partes), file_name="Acuerdo_de_reserva.docx",
+                           mime=word.TIPO, key=f"copia_{S.vista}_{clave}", icon=":material/download:")
+
+
+def leer_en_voz_alta() -> None:
+    S.leer = S.get("leer_pantalla", "")
+
+
+def ejecutar_scripts() -> None:
+    """Sube al inicio al cambiar de pantalla y lee en voz alta si se pidió."""
+    st.html(f"""<script>/* {S.cambios} */
+        for (const espera of [0, 150, 400])
+            setTimeout(() => document.querySelector('[data-testid=stMain]')?.scrollTo(0, 0), espera);</script>""",
+            unsafe_allow_javascript=True)
+    if S.leer:
+        texto = json.dumps(S.leer).replace("<", "\\u003c")
+        S.leer, S.lecturas = "", S.get("lecturas", 0) + 1
+        st.html(f"""<script>/* {S.lecturas} */
+            const frase = new SpeechSynthesisUtterance({texto});
+            frase.lang = 'es-MX'; frase.rate = 0.95;
+            frase.voice = speechSynthesis.getVoices().find(v => v.lang.startsWith('es')) || null;
+            speechSynthesis.cancel(); speechSynthesis.speak(frase);</script>""", unsafe_allow_javascript=True)
+
+
+# ---------------------------------------------------------------- Acciones sobre oportunidades
+def tomar(clave: str, equipo: dict) -> None:
+    op = S.ops[clave]
+    op.update(lidera=equipo["lidera"], apoya=equipo["apoya"])
+    for j in (equipo["lidera"], equipo["apoya"]):
+        if j != S.joven_id:  # en la demo, la otra persona ya confirmó quién es
+            S.verificacion.setdefault(j, confianza.confirmar())
+        if confianza.esta_verificada(S.verificacion.get(j)):
+            op["verificadas"].add(j)
+    for quien in acuerdo.partes(op):
+        if quien not in ("pyme", S.joven_id):  # y ya aceptó el acuerdo, igual que la guía
+            acuerdo.aceptar(op, quien)
+    reglas.avanzar(op, reglas.EN_CURSO)
+
+
+def aprobar(clave: str, demostradas: dict[str, list[str]]) -> None:
+    """La guía confirma qué demostró cada persona. Si no se requiere firma, queda aprobada."""
+    op = S.ops[clave]
+    op["demostradas"] = demostradas
+    reglas.avanzar(op, reglas.REVISADA)
+    if not op["pedido"]["firma"]:
+        reglas.avanzar(op, reglas.APROBADA)
+
+
+def firmar(clave: str) -> None:
+    S.ops[clave]["firmado"] = True
+    reglas.avanzar(S.ops[clave], reglas.APROBADA)
+
+
+def pagar(clave: str) -> None:
+    reglas.avanzar(S.ops[clave], reglas.CERRADA, pagado=True)
+    S.cerradas += 1
+    S.ops[clave]["orden"] = S.cerradas
+    S.ops[clave]["fecha"] = date.today().isoformat()
+
+
+def demostradas_sugeridas(op: dict) -> dict[str, list[str]]:
+    """Punto de partida para la guía: quien lidera mostró todo; quien apoya, lo que ya sabía."""
+    pide = op["pedido"]["habilidades"]
+    conoce = datos()["jovenes"][op["apoya"]]["conocidas"]
+    return {op["lidera"]: list(pide), op["apoya"]: [h for h in pide if h in conoce]}
+
+
+def completar_demo() -> None:
+    """Solo para la demostración: termina todos los trabajos siguiendo las mismas reglas."""
+    d = datos()
+    S.verificacion.setdefault(S.joven_id, confianza.confirmar())
+    for _ in range(len(S.ops) * 2):
+        for clave, op in S.ops.items():
+            if op["estado"] == reglas.PUBLICADA and not reglas.pasos_previos(op, S.ops):
+                lista = equipos.armar_equipos(d["jovenes"], op["pedido"], d["habilidades"], con=S.joven_id) \
+                    or equipos.armar_equipos(d["jovenes"], op["pedido"], d["habilidades"])
+                acuerdo.aceptar(op, S.joven_id)
+                tomar(clave, lista[0])
+            if op["estado"] == reglas.EN_CURSO:
+                reglas.avanzar(op, reglas.EN_REVISION)
+            if op["estado"] == reglas.EN_REVISION:
+                aprobar(clave, demostradas_sugeridas(op))
+            if op["estado"] == reglas.REVISADA:
+                firmar(clave)
+            if op["estado"] == reglas.APROBADA:
+                pagar(clave)
+    S.cambios += 1
+    S.menu_demo = False

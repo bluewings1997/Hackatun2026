@@ -19,7 +19,7 @@ def _pesos(valor: float) -> str:
 
 
 def _estilo(grafico):
-    return (grafico.properties(height=ALTO)
+    return (grafico.properties(height=ALTO, background="#ffffff")
             .configure_view(stroke=None)
             .configure_axis(labelColor=GRIS, titleColor=GRIS, gridColor=LINEA,
                             domainColor=BASE, tickColor=BASE, labelFontSize=12)

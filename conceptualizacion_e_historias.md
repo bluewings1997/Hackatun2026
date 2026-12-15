@@ -4,7 +4,7 @@ Desafío Hackathon Samsung 2026, línea 2: "Pymes que generan empleo". El nombre
 
 ## 1. La idea
 
-> **La pyme cuenta su problema. La plataforma lo convierte en una misión y arma un equipo de jóvenes de distintas áreas, acompañado por alguien que también partió sin experiencia.**
+> **La pyme cuenta su problema. Un agente lo divide en partes simples, la dueña valida y cada parte se vuelve un trabajo pagado para jóvenes sin experiencia, acompañados por alguien que también partió así.**
 
 La pyme mejora su negocio. Cada joven recibe pago, aprendizaje y experiencia comprobable.
 
@@ -46,7 +46,7 @@ La frase de cada grupo es nuestra interpretación y debe validarse con entrevist
 
 **Por qué un equipo mixto:** "me rechazaron el crédito" puede venir de impuestos desordenados, poca caja o un contrato mal hecho. Una sola especialidad ve solo una parte.
 
-**Oportunidad cercana:** el Congreso aprobó postergar la Ley 21.719 de datos personales al 15 de octubre de 2027 [7]. Abre una ventana para que las pymes se preparen. Las fuentes no coincidían sobre su publicación, así que hay que confirmarla en el Diario Oficial antes del pitch.
+**Oportunidad cercana:** la nueva ley de datos personales (21.719) rige desde el 15 de octubre de 2027. La Ley 21.855, publicada el 23 de noviembre de 2026, postergó la fecha [7]. Las pymes tienen tiempo para prepararse. Mientras tanto rige la Ley 19.628.
 
 ## 4. ¿Qué jóvenes?
 
@@ -70,7 +70,7 @@ Personas de 18 a 29 años con conocimientos, pero poca experiencia comprobable. 
 
 Cada misión actualiza dos perfiles:
 
-| Pasaporte joven | Salud pyme |
+| CV y avance joven | Orden del negocio |
 |---|---|
 | Misiones realizadas y aprobadas | Finanzas e impuestos |
 | Habilidades demostradas con evidencia | Legal y contratos |
@@ -84,18 +84,35 @@ Cada misión actualiza dos perfiles:
 
 ## 6. Dónde están los datos y la IA
 
-1. **Traductor de dolores (IA):** clasifica el texto libre de la pyme en áreas y propone una misión.
-2. **Diagnóstico:** puntúa de 0 a 100 las cinco áreas de salud pyme con un cuestionario corto.
-3. **Armador de equipos (datos):** elige la combinación que cubre las habilidades necesarias y ofrece más crecimiento. Pondera 60% crecimiento joven y 40% aporte a la pyme, y exige que el equipo cubra al menos 70% de la misión. La guía apoya el resto.
-4. **Evidencia:** compara el antes y el después y actualiza ambos perfiles.
+1. **Agente:** separa el texto en ideas, reconoce cada una entre 14 temas y agrega pasos previos. Si duda, pregunta.
+2. **Buen pedido:** seis preguntas y un detector de frases vagas.
+3. **Equipos:** 60% crecimiento joven y 40% cobertura.
+4. **Cuentas:** cuánto se pierde, cuánto se paga y qué queda en un año.
+5. **Evolución:** compara el antes y el después de ambos, solo con trabajos aprobados y pagados.
 
-**Ejemplo:** "El banco me rechazó el crédito y tengo las facturas desordenadas"
-→ Áreas: finanzas, impuestos
-→ Misión: "Prepárate para pedir financiamiento"
-→ Equipo: Camila (contabilidad) y Matías (finanzas), con Marta como guía y Ricardo como validador
-→ Entrega: antecedentes ordenados, flujo de caja de 6 meses y lista de brechas. **No garantiza el crédito.**
+**Ejemplo:** "El banco me rechazó el crédito y tengo las facturas desordenadas. Además, casi no llegan clientes nuevos."
+→ Ordenar facturas, calcular la caja, preparar los papeles del crédito y mostrar el negocio en redes
+→ La caja no la mencionó: el agente la sugiere porque el banco la necesitará
+→ Cuatro pedidos, $280.000 en total. **No garantiza el crédito.**
 
-Los porcentajes son decisiones nuestras, por calibrar. La demo usa solo datos ficticios.
+### Cómo se ve en cifras (ejemplo ficticio)
+
+| Rosa | Monto |
+|---|---|
+| Pierde hoy cada mes | $173.000 |
+| Paga una sola vez | $280.000 |
+| En un año, si nada mejora | pierde $280.000 |
+| En un año, si mejora la mitad | +$678.000 |
+| En un año, si mejora todo | +$1.636.000 |
+
+De los $173.000, unos $99.000 son IVA que no puede descontar por comprar sin factura, calculado con sus movimientos ficticios. El resto son supuestos que ella puede cambiar.
+
+| Camila, con 3 trabajos | Monto |
+|---|---|
+| Gana | $71.500 |
+| Se descuenta por boleta de honorarios (15,25% en 2026 [15]) | $10.905 |
+| Llega a su cuenta | $60.595 |
+| Por hora, antes del descuento | $5.720 |
 
 ## 7. ¿Puede funcionar?
 
@@ -104,17 +121,18 @@ Los porcentajes son decisiones nuestras, por calibrar. La demo usa solo datos fi
 **Competencia:**
 - **Tasky** conecta a estudiantes con personas y pymes para tareas específicas. Reportaba 30.000 estudiantes en enero de 2025 [9].
 - **Finhelp** conecta a pymes con profesionales y retiene el pago hasta que se cumple lo acordado [10].
+- **JobPlace** reúne equipos de distintas carreras en torno a desafíos de empresas. Es lo más parecido.
 
-Nuestra diferencia es la suma de problema traducido, equipo mixto, revisión experta y evidencia para ambos.
+La comparación completa está en [PRODUCT-BRIEF.md](PRODUCT-BRIEF.md). Nuestra diferencia: la pyme no necesita saber qué pedir, y el joven no necesita experiencia previa.
 
 **Modelo de ingresos (cifras ilustrativas, por validar):**
 
-| Misión de $150.000 | Parte | Monto |
+| Pedido de $70.000 con firma | Parte | Monto |
 |---|---|---|
-| Equipo joven (2 personas, unas 10 horas cada una) | 65% | $97.500 |
-| Guía | 10% | $15.000 |
-| Validación profesional | 10% | $15.000 |
-| Plataforma | 15% | $22.500 |
+| Equipo joven (2 personas, 4 horas cada una) | 65% | $45.500 |
+| Guía | 10% | $7.000 |
+| Firma profesional (si no se necesita, va al equipo) | 10% | $7.000 |
+| Plataforma | 15% | $10.500 |
 
 Otros ingresos posibles: instituciones de educación que buscan prácticas con casos reales, y municipios o programas públicos que financian la primera misión. **El joven nunca paga.**
 
@@ -124,70 +142,100 @@ Otros ingresos posibles: instituciones de educación que buscan prácticas con c
 - **Sin claves:** nadie pide la clave del SII ni claves bancarias.
 - **Con revisión:** lo legal, tributario y contable no se entrega sin aprobación profesional.
 - **Sin representación judicial:** la Ley 18.120 permite a estudiantes desde tercer año y egresados comparecer solo en ciertos casos, y sanciona el ejercicio ilegal [11]. La plataforma se limita a ordenar, diagnosticar y preparar borradores.
-- **Confidencialidad:** acceso mínimo a documentos y solo durante la misión.
+- **Acuerdo de reserva:** lo aceptan el equipo, la guía, quien firma y la pyme. Dice en simple qué promete cada parte, qué ley lo respalda y qué sí puede hacer el joven, como denunciar un abuso. Es un borrador por revisar con una persona abogada.
+- **Identidad:** se confirma antes del primer trabajo. No se usa ClaveÚnica, porque exige una habilitación legal que no tenemos [13].
 - **Evaluación mutua:** cada joven también evalúa a la pyme.
 
 **Tensión por resolver:** 82% de los jóvenes encuestados prefiere un contrato indefinido, aunque gane menos que en un trabajo informal [3]. Por eso la misión es un **puente hacia el empleo**, no el destino. Antes de un piloto hay que definir con asesoría laboral si corresponde contrato u honorarios, y revisar la ley sobre trabajadores de plataformas digitales.
 
 ## 9. Historias de usuario
 
-### MVP
+Las HU1 a HU10 están en el prototipo.
 
-**HU1. Contar mi problema con mis palabras** (pyme)
-Como dueña de una pyme, quiero describir lo que me pasa, para recibir una solución sin saber qué profesional necesito.
-- Escribo un texto libre y veo las áreas detectadas, que puedo corregir.
-- Recibo una misión con entregables, plazo, precio y límites.
-- Si el caso es urgente o judicial, se me indica buscar a un profesional.
+### Pyme
 
-**HU2. Recibir un equipo que se complemente** (pyme)
-Como dueña de una pyme, quiero un equipo con distintas habilidades, para resolver el problema completo.
-- Veo qué aporta cada integrante y quién revisará el trabajo.
-- Si nadie cubre una habilidad crítica, la misión no comienza.
+**HU1. Contar mi problema con mis palabras**
+Como dueña de una pyme, quiero describir lo que me pasa, para no tener que saber qué profesional necesito.
+- Escribo libremente, toco un ejemplo o elijo de una lista.
+- Las faltas de ortografía no importan.
+- Si el caso es judicial, se me indica buscar a un profesional.
 
-**HU3. Entrar a una misión aunque no tenga experiencia** (joven)
-Como joven con conocimientos y sin referencias, quiero que se valore lo que puedo aportar y aprender, para obtener una primera oportunidad.
-- Veo por qué me recomendaron, qué haré, qué aprenderé y cuánto recibiré.
-- No haber realizado misiones antes no me descarta.
+**HU2. Ver mi problema dividido y validarlo**
+Como dueña de una pyme, quiero que un asistente separe mi problema en partes simples y yo decida, para atacar lo importante.
+- Cada parte muestra la frase mía que la originó y qué recibiría.
+- Puedo aceptar, rechazar o cambiar cada una. Nada avanza sin mi respuesta.
+- Si el asistente duda, pregunta en vez de adivinar, y puedo ver cómo llegó a su propuesta.
 
-**HU4. Trabajar con respaldo** (joven y guía)
-Como joven en mi primera misión, quiero que alguien con experiencia revise mi trabajo, para aprender y entregar con confianza.
-- La guía aprueba cada entregable o lo devuelve con comentarios.
-- Un profesional titulado firma antes de la entrega.
-- La pyme solo recibe entregables aprobados.
+**HU3. Hacer un buen pedido**
+Como dueña de una pyme, quiero ayuda para pedir bien, para recibir lo que espero.
+- El pedido responde seis preguntas: qué necesito, para qué, cómo sabremos que está listo, qué entrego yo, qué no incluye, cuándo y cuánto.
+- Si escribo algo vago, como "que quede bonito", me ayuda a hacerlo concreto.
+- No se publica hasta que todo esté claro.
 
-**HU5. Demostrar lo que logré** (joven, historia central)
-Como joven que terminó una misión, quiero un pasaporte con evidencia, para usarlo en mi próxima postulación.
-- Muestra mi aporte, el resultado y las habilidades que confirmó la guía.
-- No expone información confidencial de la pyme, y yo decido con quién se comparte.
+**HU4. Saber si me conviene**
+Como dueña de una pyme, quiero ver cuánto pierdo hoy y cuánto podría ganar, para decidir con calma.
+- Veo el resultado a un año si mejora nada, la mitad o todo.
+- Puedo cambiar los números por los míos.
+- Al terminar, digo cuánto mejoró y las cuentas se actualizan.
 
-**HU6. Evolucionar hasta guiar a otros** (joven)
-Como joven que partió sin experiencia, quiero saber qué me falta para ser guía, para transformar lo que aprendí en un trabajo pagado.
-- Veo mi nivel y qué me falta para el siguiente.
-- Para ser guía necesito 6 misiones, 6 habilidades demostradas, 2 equipos acompañados y una evaluación de 4 o más sobre 5.
-- Ningún nivel se compra ni se obtiene solo con puntos.
+**HU5. Confiar en quién ve mi información**
+Como dueña de una pyme, quiero saber quién trabaja conmigo y que cuidará mis datos, para entregarlos con tranquilidad.
+- Solo empiezan personas con identidad confirmada que aceptaron el acuerdo de reserva.
+- Puedo leer las leyes que lo respaldan y descargar una copia con la constancia.
+- Nunca me piden claves.
 
-### Deseables
+**HU6. Ver cómo evoluciona mi negocio**
+Como dueña de una pyme, quiero ver qué mejoró y con quién trabajé, para decidir el siguiente paso.
+- Veo el orden de cada área antes y después.
+- Puedo ofrecer al equipo otro trabajo, una práctica o un contrato.
 
-**HU7. Crecer con mi pyme** (pyme)
-Como dueña de una pyme, quiero ver cómo cambia mi salud pyme, para elegir la siguiente misión o contratar a alguien del equipo.
+### Joven sin experiencia
 
-**HU8. Conectar las aulas con casos reales** (institución de educación)
-Como responsable de prácticas, quiero proponer misiones a mis estudiantes, para que ganen experiencia con supervisión.
+**HU7. Encontrar un trabajo que pueda hacer**
+Como joven sin referencias, quiero ver trabajos según lo que sé y lo que puedo aprender, para obtener mi primera oportunidad.
+- Veo qué haré, con quién, qué aprenderé, cuántas horas y cuánto llega a mi cuenta después del descuento.
+- No tener experiencia nunca me descarta, y puedo saber por qué me muestran cada trabajo.
 
-## 10. Alcance de hoy
+**HU8. Saber qué prometo antes de empezar**
+Como joven en mi primer trabajo, quiero entender el acuerdo de reserva, para cuidar a la pyme y cuidarme a mí.
+- Son cinco promesas cortas, con su explicación.
+- También veo qué me promete la pyme y qué sí puedo hacer.
 
-**Cuatro pantallas con datos ficticios:** contar el problema → ver la misión y el equipo → aprobar la entrega → ver ambos perfiles actualizados.
+**HU9. Tener un CV que crece conmigo** (historia central)
+Como joven que termina un trabajo, quiero que mi CV se actualice solo, para usarlo en mi próxima postulación.
+- Veo cómo llegué, con los errores típicos, y cómo queda en formato Harvard.
+- Cada logro viene de un trabajo aprobado y tiene un código que cualquiera puede comprobar.
+- No incluye foto, edad, RUT ni datos de la pyme. Lo descargo en Word.
 
-Dejar **una misión completa**, financiamiento (contabilidad y finanzas), y **dos que lleguen hasta mostrar el equipo**: datos personales (derecho e informática) y ventas (marketing y datos). Así se demuestra que no es un solo caso. La priorización está en [PRODUCT-BRIEF.md](PRODUCT-BRIEF.md).
+**HU10. Ver mi evolución y llegar a guiar a otros**
+Como joven que partió sin experiencia, quiero ver qué mejoré y con qué áreas colaboré, para saber cuál es mi siguiente paso.
+- Distingue lo que ya sabía y ahora demuestro de lo que aprendí trabajando.
+- Para ser guía necesito 6 trabajos, 6 habilidades demostradas, 2 equipos acompañados y una evaluación de 4 o más sobre 5.
 
-**Demo de 1 minuto:** Rosa escribe "el banco me rechazó" → aparece la misión → se arma el equipo de Camila → Marta, que partió igual que ella, revisa → Ricardo firma → sube la salud pyme y Camila obtiene su primera experiencia comprobable.
+### Persona con poca costumbre de usar tecnología
 
-**Métricas de un piloto:** jóvenes que consiguen entrevista o empleo en 90 días, pymes que piden una segunda misión y misiones pagadas a tiempo.
+**HU11. Usar la app sin ayuda** (por validar con personas reales)
+Como persona que usa poco el computador, quiero pantallas simples, para no sentir que me voy a equivocar.
+- Una decisión por pantalla, botones grandes y palabras de todos los días.
+- Puedo agrandar la letra y escuchar el título de cada pantalla.
+
+### Más adelante
+
+**HU12. Conectar las aulas con casos reales.** Como responsable de prácticas, quiero proponer trabajos a mis estudiantes, para que ganen experiencia con supervisión.
+
+**HU13. Hablar en vez de escribir.** Como dueña de una pyme, quiero contar mi problema con mi voz, para no tener que escribir.
+
+## 10. Demo de 1 minuto
+
+Rosa toca "No me prestan plata" → el agente divide el problema en cuatro → Rosa dice que sí y ve sus cuentas → Camila acepta el acuerdo y toma su primer trabajo → Marta, que partió igual que ella, revisa → el CV de Camila pasa de la plantilla con errores al formato Harvard con logros comprobables.
+
+**Métricas de un piloto:** jóvenes que consiguen entrevista o empleo en 90 días, pymes que piden otro trabajo y trabajos pagados a tiempo.
 
 **Lo primero por validar:**
-1. ¿Una pyme pagaría por un equipo joven con revisión experta? ¿Cuánto?
-2. ¿Quienes ya hicieron varias misiones aceptarían ser guías por ese monto? ¿Y un profesional firmar?
-3. ¿Quien contrata valoraría este pasaporte como experiencia?
+1. ¿Una pyme pagaría entre $60.000 y $80.000 por un pedido? ¿Las cuentas le parecen reales?
+2. ¿Alguien que no usa mucho la tecnología termina el recorrido sin ayuda?
+3. ¿Quien contrata valora un CV con trabajos comprobables?
+4. ¿Una persona profesional firmaría por ese monto?
 
 ## Fuentes
 
@@ -197,11 +245,15 @@ Dejar **una misión completa**, financiamiento (contabilidad y finanzas), y **do
 4. [Portal Innova: encuesta ChileConverge 2025–2026](https://portalinnova.cl/?p=187621). La pregunta era sobre demandas urgentes al próximo gobierno
 5. [Emol: estudio LemonTech y ACEC sobre datos personales](https://www.emol.com/noticias/Economia/2026/09/23/1212212/pymes-ley-proteccion-datos-personales.html)
 6. [Diario Estrategia: estudio Provokers sobre almacenes, 2024](https://www.diarioestrategia.cl/texto-diario/mostrar/5019381/estudio-revela-81-almacenes-sigue-llevando-inventario-control-ventas-lapiz-papel). No informa la muestra
-7. [La Tercera: Congreso aprueba postergación de la ley de datos](https://www.latercera.com/pulso/noticia/congreso-aprueba-postergacion-de-la-ley-de-proteccion-de-datos/)*
+7. [Ley 21.855, que modifica la Ley 21.719](https://www.bcn.cl/leychile/navegar?idLey=21855), Ley Chile
 8. [SII: Núcleos de Apoyo Fiscal, abril 2026](https://www.sii.cl/noticias/2026/270426noti01smn.htm)
 9. [Chócale: Tasky, enero 2025](https://chocale.cl/2025/01/tasky-la-app-que-conecta-a-universitarios-con-trabajos-temporales/)
 10. [Emol: Finhelp, abril 2023](https://www.emol.com/noticias/Economia/2023/04/12/1092038/marketplace-para-pymes-buscan-profesionales.html)
 11. [Ley 18.120, sobre comparecencia en juicio](https://www.bcn.cl/leychile/navegar?idLey=18120). Texto leído en [Derechopedia](https://derechopedia.cl/Ley_de_comparecencia_en_juicio)
 12. [SII: para qué sirve la carpeta tributaria electrónica](https://www.sii.cl/preguntas_frecuentes/sit_tributaria/001_052_5776.htm)
+13. [Resolución exenta 733 de 2025, términos de uso de ClaveÚnica](https://wikiguias.digital.gob.cl/documentos/rex._733_e6606_2025_aprueba_t%C3%A9rminos_de_uso_de_clave%C3%BAnica.pdf)
+14. [Ministerio de Hacienda: correcto uso de ClaveÚnica, agosto 2025](https://www.hacienda.cl/noticias-y-eventos/noticias/gobierno-digital-entrega-recomendaciones-para-un-correcto-uso-de-claveunica)
+15. [SII: retención de boletas de honorarios](https://www.sii.cl/destacados/boletas_honorarios/index.html). 15,25% en 2026, 16% en 2027 y 17% en 2028
+16. Textos leídos en Ley Chile: [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986), [Código Penal](https://www.bcn.cl/leychile/navegar?idNorma=1984), [Ley 19.628](https://www.bcn.cl/leychile/navegar?idNorma=141599), [Ley 19.799](https://www.bcn.cl/leychile/navegar?idNorma=196640), [Ley 21.719](https://www.bcn.cl/leychile/navegar?idNorma=1209272) y [Ley de Propiedad Industrial](https://www.bcn.cl/leychile/navegar?idNorma=1179684)
 
 *Consultada solo a través de los resultados del buscador.

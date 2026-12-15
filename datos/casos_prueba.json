@@ -1,0 +1,18 @@
+[
+  {"texto": "El banco no me quiso prestar, tengo todas las boletas tiradas en un cajón", "esperado": ["credito", "respaldos"]},
+  {"texto": "Se me vence la mercadería y no sé cuánto tengo en la bodega", "esperado": ["inventario"]},
+  {"texto": "Mis clientes no regresan. Además mi logo es muy viejo", "esperado": ["fidelizar", "imagen"]},
+  {"texto": "Subo fotos a Instagram y no pasa nada, quiero que me hagan pedidos por el celular", "esperado": ["redes", "catalogo"]},
+  {"texto": "Necesito contratar un ayudante pero no hay instrucciones de cómo se hacen las cosas", "esperado": ["contratar", "procesos"]},
+  {"texto": "Anoto los teléfonos de las clientas en una libreta y todos usamos la misma clave", "esperado": ["datos", "claves"]},
+  {"texto": "No sé si cobro bien mis tortas, el azúcar subió mucho", "esperado": ["costos"]},
+  {"texto": "Tengo un acuerdo de palabra con el dueño del local y me da miedo", "esperado": ["contratos"]},
+  {"texto": "Nunca me queda plata a fin de mes y no sé en qué se va", "esperado": ["flujo"]},
+  {"texto": "Quiero un préstamo para una máquina nueva y vender por internet", "esperado": ["credito", "catalogo"]},
+  {"texto": "Todo depende de mí, si me enfermo el negocio no funciona", "esperado": ["procesos"]},
+  {"texto": "Me piden productos que se me acabaron, y los clientes se van a otro lado", "esperado": ["inventario", "fidelizar"]},
+  {"texto": "Perdí las fotos y documentos cuando se quemó el computador", "esperado": ["claves"]},
+  {"texto": "Una señora me exigió eliminar sus datos y no supe qué hacer", "esperado": ["datos"]},
+  {"texto": "Se rompió la puerta del local", "esperado": []},
+  {"texto": "Necesito un gásfiter", "esperado": []}
+]

@@ -9,8 +9,11 @@ toolbarMode = "minimal"
 
 [theme]
 base = "light"
-primaryColor = "#257de0"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f4f7fb"
-textColor = "#191919"
-baseRadius = "0.6rem"
+primaryColor = "#1428a0"
+backgroundColor = "#f7f7f7"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#000000"
+borderColor = "#d5d5d5"
+baseRadius = "0.9rem"
+buttonRadius = "full"
+showWidgetBorder = true

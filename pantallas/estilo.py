@@ -1,0 +1,115 @@
+"""Estilo visual inspirado en Samsung One UI. No usa su logo ni sus tipografías.
+
+Ideas que aplicamos:
+- Título grande arriba para mirar; botones grandes abajo para tocar.
+- Una decisión por pantalla.
+- Tarjetas blancas, muy redondeadas, sobre fondo gris claro.
+- Azul Samsung (#1428A0) solo para lo que se puede tocar o lo que más importa.
+"""
+
+import streamlit as st
+
+CSS = """
+<style>
+:root { --azul:#1428a0; --azul-suave:#e9ecf8; --tinta:#000; --gris:#555; --linea:#dedede; --verde:#0b6b3a; --verde-suave:#e6f3ec; }
+html { font-size: LETRA !important; }
+header[data-testid="stHeader"] { display:none; }
+[data-testid="stMain"]:focus { outline:none; }
+[data-testid="stMainBlockContainer"] { max-width:1060px; padding:1.2rem 1.5rem 3rem; }
+h1 { font-size:2.3rem !important; font-weight:700 !important; letter-spacing:-.025em; line-height:1.15 !important; padding:.2rem 0 .3rem !important; }
+h2 { font-size:1.55rem !important; font-weight:700 !important; letter-spacing:-.015em; }
+h3 { font-size:1.25rem !important; font-weight:700 !important; }
+h1 a, h2 a, h3 a { display:none !important; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color:var(--gris) !important; font-size:.95rem !important; opacity:1 !important; }
+
+/* Botones grandes, fáciles de tocar */
+.stButton button, .stDownloadButton button, .stPopover button { min-height:3.1rem; padding:.4rem 1.6rem; font-weight:600; }
+.stButton button p, .stDownloadButton button p, .stPopover button p { font-size:1.05rem; font-weight:600; }
+.stButton button[kind="secondary"], .stDownloadButton button[kind="secondary"] { background:#fff; border:1.5px solid #000; color:#000; }
+.stButton button[kind="secondary"]:hover { border-color:var(--azul); color:var(--azul); }
+.stButton button:disabled { border-color:var(--linea) !important; color:#767676 !important; background:#eee !important; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline:3px solid #2189ff !important; outline-offset:2px; }
+[data-testid="stButtonGroup"] button { min-height:2.9rem; padding:.3rem 1.2rem; }
+[data-testid="stButtonGroup"] button p { font-size:1rem; }
+[data-testid="stButtonGroup"] button[aria-checked="true"] { background:var(--azul) !important; border-color:var(--azul) !important; }
+[data-testid="stButtonGroup"] button[aria-pressed="true"] { background:var(--azul-suave) !important; border:2px solid var(--azul) !important; }
+[data-testid="stButtonGroup"] button[aria-pressed="true"] :is(p,span) { color:var(--azul) !important; font-weight:600; }
+[data-testid="stButtonGroup"] button[aria-checked="true"] :is(p,span) { color:#fff !important; font-weight:600; }
+textarea { font-size:1.15rem !important; line-height:1.5 !important; }
+label p { font-size:1rem !important; }
+[data-testid="stCheckbox"] label { padding:.45rem 0; align-items:center; }
+[data-testid="stCheckbox"] label > div:first-of-type { width:1.6rem; height:1.6rem; min-width:1.6rem; border-radius:.45rem; border-color:#555; }
+
+/* Tarjetas */
+[class*="st-key-tarjeta"] { background:#fff; border-radius:26px; padding:1.5rem 1.7rem; }
+[class*="st-key-tarjeta-hecha"] { box-shadow:inset 0 0 0 2px var(--verde); }
+[class*="st-key-tarjeta-azul"] { background:var(--azul); }
+[class*="st-key-tarjeta-azul"] :is(h1,h2,h3,p,span) { color:#fff !important; }
+[class*="st-key-tarjeta-azul"] .stButton button { background:#fff; border-color:#fff; }
+[class*="st-key-tarjeta-azul"] .stButton button :is(p,span) { color:var(--azul) !important; }
+
+/* Barra superior y navegación inferior */
+.st-key-barra { border-bottom:1px solid var(--linea); padding-bottom:.6rem; margin-bottom:.8rem; }
+.st-key-barra .stButton button, .st-key-barra .stPopover button { min-height:2.5rem; border:none; background:transparent; padding:.2rem .8rem; }
+.marca { font-size:1.35rem; font-weight:800; letter-spacing:-.02em; color:var(--azul); line-height:2.5rem; }
+.st-key-navegacion { max-width:760px; margin:0 auto; background:#fff; border-radius:999px; padding:.35rem; box-shadow:0 2px 14px rgba(0,0,0,.12); }
+.st-key-navegacion .stButton button { border:none; min-height:3rem; padding:.2rem .4rem; background:transparent; }
+.st-key-navegacion .stButton button[kind="primary"] { background:var(--azul); }
+[data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] { background:transparent !important; }
+[data-testid="stBottomBlockContainer"] { padding-top:.5rem !important; padding-bottom:1rem !important; max-width:1060px; }
+
+/* Piezas pequeñas */
+.etiqueta { display:inline-block; border-radius:999px; padding:.15rem .8rem; font-size:.9rem; font-weight:600; background:var(--azul-suave); color:var(--azul); margin:0 .35rem .35rem 0; }
+.etiqueta.gris { background:#efefef; color:#333; }
+.etiqueta.verde { background:var(--verde-suave); color:var(--verde); }
+.pasos { display:flex; gap:.4rem; margin:.2rem 0 .6rem; max-width:340px; }
+.pasos i { flex:1; height:6px; border-radius:3px; background:#d5d5d5; }
+.pasos i.listo { background:var(--azul); }
+.dato { font-size:1.9rem; font-weight:700; letter-spacing:-.02em; line-height:1.2; }
+.dato small { display:block; font-size:.95rem; font-weight:400; letter-spacing:0; color:var(--gris); }
+.pedido { margin:0 !important; padding:0 !important; }
+.pedido dt { font-weight:700; margin:.75rem 0 0 !important; padding:0 !important; }
+.pedido dt:first-child { margin-top:0 !important; }
+.pedido dd { margin:.1rem 0 0 !important; padding:0 !important; color:#222; }
+.pedido ul { margin:.1rem 0 0; padding-left:1.2rem; }
+.cita { border-left:4px solid var(--azul); padding:.2rem 0 .2rem 1rem; color:#222; font-size:1.05rem; }
+.barra-area { margin:.9rem 0; }
+.barra-area div.texto { display:flex; justify-content:space-between; gap:1rem; }
+.barra-area div.riel { position:relative; height:14px; border-radius:7px; background:#e6e6e6; margin-top:.3rem; overflow:hidden; }
+.barra-area div.riel b { position:absolute; inset:0 auto 0 0; background:#8fb6f2; }
+.barra-area div.riel i { position:absolute; inset:0 auto 0 0; background:#7d88c4; border-right:2px solid #fff; }
+.barra-area div.riel b { background:var(--azul); }
+.ruta { display:flex; gap:.5rem; margin:.4rem 0 1rem; }
+.ruta div { flex:1; text-align:center; border-radius:16px; padding:.7rem .3rem; background:#efefef; color:#444; font-weight:600; }
+.ruta div.pasado { background:var(--azul-suave); color:var(--azul); }
+.ruta div.actual { background:var(--azul); color:#fff; }
+.ruta small { display:block; font-weight:400; }
+
+/* CV */
+.cv { background:#fff; border:1px solid var(--linea); border-radius:8px; padding:1.8rem 2rem; font-family:"Times New Roman",Times,serif; font-size:1rem; line-height:1.4; color:#000; }
+.cv p { margin:.3rem 0; } .cv ul { margin:.2rem 0 .6rem; padding-left:1.3rem; }
+.cv h4 { font-family:inherit; font-size:1.05rem; border-bottom:1px solid #000; margin:.9rem 0 .4rem; padding:0 0 .1rem; }
+.cv-nombre { text-align:center; font-size:1.5rem; font-weight:700; margin:0 !important; }
+.cv-contacto { text-align:center; font-size:.9rem; }
+.cv-fila { display:flex; justify-content:space-between; gap:1rem; }
+.cv-nuevo { font-family:"Source Sans",sans-serif; background:var(--azul); color:#fff; border-radius:999px; font-size:.72rem; font-weight:600; padding:.05rem .5rem; }
+.cv-antes { padding:1.4rem 1.2rem; font-family:Calibri,Arial,sans-serif; font-size:.92rem; line-height:1.35; color:#222; }
+.cv-antes table { border:0; border-collapse:collapse; margin:0; } .cv-antes td { border:0; padding:0 .4rem 0 0; vertical-align:top; } .cv-antes td:first-child { white-space:nowrap; }
+.cv-codigo { white-space:nowrap; }
+.cv-titulo { text-align:center; text-decoration:underline; font-size:1.25rem; font-weight:700; padding-right:4.5rem; }
+.cv-seccion { text-decoration:underline; font-weight:700; margin-top:.9rem !important; }
+.cv-seccion:nth-of-type(odd) { font-style:italic; }
+.cv-foto { float:right; width:4.2rem; height:5rem; border:1px solid #999; background:#e9e9e9; color:#555; display:grid; place-items:center; font-size:.8rem; }
+/* Acuerdo y cuentas */
+.promesas { margin:.2rem 0; padding-left:1.4rem; } .promesas li { margin:.55rem 0; } .promesas li::marker { color:var(--azul); font-weight:700; }
+.promesas span { display:block; color:var(--gris); }
+.cuentas { width:100%; border-collapse:collapse; margin:.4rem 0; } .cuentas td { border:0; border-top:1px solid var(--linea); padding:.6rem 0; vertical-align:top; color:var(--gris); }
+.cuentas b { color:#000; font-weight:600; } .cuentas td:last-child { text-align:right; white-space:nowrap; padding-left:1rem; color:#000; }
+@media (max-width:640px) { h1 { font-size:1.8rem !important; } .cv { padding:1rem; } .ruta { flex-wrap:wrap; } .ruta div { flex:1 1 40%; }
+  .st-key-navegacion { border-radius:26px; } }
+</style>
+"""
+
+
+def aplicar(letra_grande: bool) -> None:
+    st.html(CSS.replace("LETRA", "21px" if letra_grande else "17px"))

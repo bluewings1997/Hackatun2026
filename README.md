@@ -7,22 +7,22 @@ Prototipo para el Desafío Hackathon Samsung 2026, línea 2: "Pymes que generan 
 ## El problema
 
 - **Jóvenes:** 24,4% de desocupación entre 15 y 24 años (INE, julio–septiembre 2026). 64% menciona la falta de experiencia como dificultad al buscar trabajo (Cadem, 2026, 300 casos).
-- **Pymes:** tienen problemas tributarios, legales o de ventas, y muchas veces no saben a quién acudir.
+- **Pymes:** tienen problemas de plata, papeles o ventas, pero muchas veces no saben qué pedir ni a quién.
 
 ## Para quién
 
-- **Camila (usuaria principal):** joven con estudios, sin referencias laborales.
-- **Rosa (clienta):** dueña de una pyme a la que le rechazaron un crédito.
+- **Camila (usuaria principal):** 22 años, estudió contabilidad y no tiene referencias laborales.
+- **Rosa (clienta):** dueña de una pastelería, con poca costumbre de usar tecnología.
 
 ## Qué hace
 
-1. **Problema:** la pyme lo cuenta con sus palabras y recibe una misión con pago, plazo y límites.
-2. **Equipo:** se arma una dupla de especialidades distintas que cumple la misión y crece con ella.
-3. **Trabajo:** los jóvenes entregan, una guía revisa y un profesional titulado firma.
-4. **Resultados:** el joven obtiene un pasaporte de experiencia y la pyme ve su avance.
-5. **Evolución:** muestra el camino de Aprendiz a Guía y simula si el modelo se sostiene.
-
-La misión de financiamiento recorre todo el proceso. Las de datos personales y ventas llegan hasta el equipo.
+1. **Rosa cuenta su problema** con sus palabras.
+2. **Un agente lo divide** en partes simples. Si duda, pregunta.
+3. **Rosa valida** cada parte y aclara su pedido con seis preguntas.
+4. **Ve sus cuentas:** cuánto pierde hoy, cuánto paga y qué le queda si mejora nada, la mitad o todo.
+5. **Cada pedido se vuelve un trabajo pagado** para dos jóvenes. Ambas partes aceptan un acuerdo de reserva.
+6. **Una guía revisa.** Si el tema es legal, tributario o laboral, firma un profesional titulado.
+7. **Ambos evolucionan:** Camila suma habilidades y su CV Harvard crece. El negocio de Rosa queda más ordenado.
 
 ## Cómo ejecutarlo
 
@@ -30,63 +30,77 @@ Requiere Python 3.13. En Windows, desde la carpeta del proyecto:
 
 ```powershell
 python -m venv .venv
+```
+```powershell
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+```powershell
 .venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Se abre en http://localhost:8501. Después de instalarlo, funciona sin internet.
+Se abre en http://localhost:8501. Después de instalarlo, funciona sin internet y sin claves de API.
+
+**Para la demo:** el menú "Demo" cambia entre Rosa, Camila y Marta. "Terminar todos los trabajos" muestra el resultado final sin recorrer cada paso.
+
+Pruebas y medición del agente:
 
 ```powershell
 .venv\Scripts\python.exe -m pytest
-.venv\Scripts\python.exe evaluar_traductor.py
+```
+```powershell
+.venv\Scripts\python.exe evaluar_agente.py
 ```
 
 ## IA y análisis de datos
 
 | Componente | Archivo | Cómo funciona |
 |---|---|---|
-| Traductor de problemas | `primer_paso/traductor.py` | TF-IDF y regresión logística. Si no está seguro, pide ayuda. Los casos judiciales se derivan |
-| Armador de equipos | `primer_paso/equipos.py` | Evalúa todas las duplas: 60% crecimiento joven y 40% cobertura |
-| Análisis financiero | `primer_paso/finanzas.py` | Gastos sin respaldo, flujo mensual y caja proyectada en dos escenarios |
-| Simulación de guías | `primer_paso/evolucion.py` | Proyecta 24 meses de formación de guías |
+| Agente | `primer_paso/agente.py` | Revisa límites, separa ideas, reconoce cada una, agrega pasos previos y ordena. Guarda sus pasos y los muestra |
+| Reconocimiento de temas | `primer_paso/agente.py` | Modelo propio (TF-IDF y regresión logística) con 14 temas. No usa un modelo generativo: no inventa texto |
+| Buen pedido | `primer_paso/pedidos.py` | Seis preguntas. Detecta frases vagas como "que quede bonito" y no deja publicar hasta aclararlas |
+| Equipos | `primer_paso/equipos.py` | Evalúa todas las duplas: 60% crecimiento joven y 40% cobertura. No usa edad, nombre ni comuna |
+| Finanzas | `primer_paso/finanzas.py` | Gastos sin respaldo, flujo mensual y caja a 6 meses en dos escenarios |
+| Cuentas | `primer_paso/cifras.py` | Pérdida mensual, resultado a un año y pago líquido de cada joven |
+| Simulación | `primer_paso/viabilidad.py` | Proyecta 24 meses de formación de guías |
 
-**Resultado del traductor:** 79% de acierto en validación cruzada con 148 frases ficticias. Cuando responde sin pedir ayuda (82% de las veces), acierta 83%. Elegir al azar entre cuatro opciones daría 25%. Con frases reales de pymes, el resultado podría ser distinto.
+**Resultado del agente**, con 382 frases ficticias y validación cruzada:
 
-## Gamificación
+| Medida | Resultado |
+|---|---|
+| Acierta el tema a la primera | 71% (al azar: 7%) |
+| El tema correcto está entre las 3 opciones que ofrece | 90% |
+| Responde sin preguntar | 71% de las veces, con 84% de acierto |
 
-Aprendiz → Junior → Referente → **Guía**. Quien hoy enseña partió sin experiencia.
+En 16 casos completos acertó todos los temas. Es una cifra optimista: los escribimos nosotros. Falta probarlo con pymes reales.
 
-- Se sube con trabajo aprobado, no con puntos.
-- Corregir después de un comentario suma.
-- No hay ranking, y los puntos no influyen en qué misiones se recomiendan.
-- Los puntos nunca reemplazan el pago.
+## Seguridad y bases legales
 
-## Datos y privacidad
+- **Acuerdo de reserva** en palabras simples, con sus leyes y una constancia de quién aceptó, cuándo y qué texto (`primer_paso/acuerdo.py`). Es un **borrador** que debe revisar una persona abogada.
+- **No usa ClaveÚnica.** Una empresa privada necesita una habilitación legal expresa. La verificación de identidad está simulada.
+- **Comprobante por trabajo:** quien recibe el CV escribe el código y ve si el trabajo es real.
+- **Nunca pide claves** del SII ni del banco.
+- Todas las personas, pymes, frases y cifras son **ficticias**.
 
-Todas las personas, pymes, cifras y frases son **ficticias**. No hay datos personales reales.
-
-Con personas reales, el sistema:
-- pediría consentimiento y guardaría solo lo necesario;
-- nunca pediría claves del SII ni del banco;
-- daría acceso a los documentos solo durante la misión;
-- dejaría que cada joven decida con quién comparte su pasaporte, que no incluye el nombre ni las cifras de la pyme.
+Las fuentes están en [conceptualizacion_e_historias.md](conceptualizacion_e_historias.md).
 
 ## Límites
 
-- Los porcentajes, niveles, precios y supuestos de la simulación son propuestas sin validar.
-- La proyección de caja es una estimación simple, no una recomendación financiera.
-- El pago, la firma y la entrega están simulados, y la información se borra al recargar la página.
+- Las cuentas de ganancia y pérdida son ejemplos con supuestos nuestros, no promesas. Rosa puede cambiarlos.
+- El pago, la firma y la identidad están simulados. La información se borra al recargar la página.
+- El análisis automático del trabajo funciona para facturas, caja y crédito. En los demás temas, el equipo escribe su resultado.
+- Los niveles, porcentajes y precios son propuestas sin validar.
 
 ## Estructura
 
 ```
-app.py                  Pantallas
+app.py                  Portada, menú y comprobación de CV
+pantallas/              Pantallas de negocio, joven y guía, con el estilo visual
 primer_paso/            Lógica, separada de las pantallas
 datos/                  Datos ficticios
-tests/                  Pruebas de reglas, cálculos y demo completa
-evaluar_traductor.py    Mide el acierto del traductor
-PRODUCT-BRIEF.md        Decisiones de producto, métricas y riesgos
-conceptualizacion_e_historias.md   Investigación, fuentes e historias
+tests/                  Pruebas de reglas, cálculos y recorrido completo
+evaluar_agente.py       Mide el acierto del agente
+PRODUCT-BRIEF.md        Decisiones de producto, competencia, métricas y riesgos
+conceptualizacion_e_historias.md   Investigación, historias de usuario y fuentes
 ```
 
-El brief aplica métodos de [affaan-m/ECC](https://github.com/affaan-m/ECC) (licencia MIT).
+El diseño se inspira en los principios de Samsung One UI. No usa su logo ni sus tipografías. El brief aplica métodos de [affaan-m/ECC](https://github.com/affaan-m/ECC) (licencia MIT).

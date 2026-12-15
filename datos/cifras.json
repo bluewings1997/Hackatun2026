@@ -1,0 +1,16 @@
+{
+  "respaldos": {"pierdes": "IVA que no puedes descontar, por comprar sin factura", "veces": 3, "que": "Compras sin factura al mes", "monto": 206000, "cada": "Valor de cada compra", "factor": 0.1597, "meses": 12},
+  "flujo": {"pierdes": "Recargos por pagar tarde", "veces": 2, "que": "Pagos atrasados al mes", "monto": 12000, "cada": "Recargo por cada atraso", "factor": 1, "meses": 12},
+  "credito": {"pierdes": "Tiempo en trámites que se repiten", "veces": 4, "que": "Horas al mes en trámites", "monto": 5000, "cada": "Cuánto vale tu hora", "factor": 1, "meses": 4},
+  "costos": {"pierdes": "Ventas en que ganas menos de lo que crees", "veces": 40, "que": "Ventas al mes con mal precio", "monto": 1000, "cada": "Lo que dejas de ganar en cada una", "factor": 1, "meses": 12},
+  "contratos": {"pierdes": "Cobros que se pierden por no tener acuerdo escrito", "veces": 1, "que": "Cobros perdidos al mes", "monto": 25000, "cada": "Valor de cada cobro", "factor": 1, "meses": 12},
+  "datos": {"pierdes": "Tiempo buscando y corrigiendo datos de clientes", "veces": 3, "que": "Horas al mes", "monto": 5000, "cada": "Cuánto vale tu hora", "factor": 1, "meses": 12},
+  "claves": {"pierdes": "Tiempo buscando archivos o recuperando claves", "veces": 4, "que": "Horas al mes", "monto": 5000, "cada": "Cuánto vale tu hora", "factor": 1, "meses": 12},
+  "redes": {"pierdes": "Ventas que no llegan porque no te conocen", "veces": 6, "que": "Ventas perdidas al mes", "monto": 5000, "cada": "Ganancia de cada venta", "factor": 1, "meses": 12},
+  "imagen": {"pierdes": "Ventas que no llegan porque no te reconocen", "veces": 4, "que": "Ventas perdidas al mes", "monto": 5000, "cada": "Ganancia de cada venta", "factor": 1, "meses": 12},
+  "catalogo": {"pierdes": "Pedidos que no llegan porque no hay catálogo", "veces": 5, "que": "Pedidos perdidos al mes", "monto": 5000, "cada": "Ganancia de cada pedido", "factor": 1, "meses": 12},
+  "fidelizar": {"pierdes": "Compras de clientes que no volvieron", "veces": 6, "que": "Clientes que no vuelven al mes", "monto": 5000, "cada": "Ganancia de cada compra", "factor": 1, "meses": 12},
+  "inventario": {"pierdes": "Productos que se vencen o que faltan", "veces": 10, "que": "Productos al mes", "monto": 3000, "cada": "Pérdida por cada uno", "factor": 1, "meses": 12},
+  "procesos": {"pierdes": "Tiempo explicando lo mismo o rehaciendo tareas", "veces": 6, "que": "Horas al mes", "monto": 5000, "cada": "Cuánto vale tu hora", "factor": 1, "meses": 12},
+  "contratar": {"pierdes": "Tiempo enseñando sin un plan", "veces": 10, "que": "Horas al mes", "monto": 5000, "cada": "Cuánto vale tu hora", "factor": 1, "meses": 3}
+}

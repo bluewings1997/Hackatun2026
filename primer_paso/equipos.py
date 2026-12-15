@@ -1,6 +1,9 @@
-"""Armador de equipos: elige la dupla que cumple la misión y más crece con ella.
+"""Armador de equipos: elige la dupla que cumple el pedido y más crece con él.
 
-Puntaje = 60% crecimiento joven + 40% cobertura de la misión.
+Puntaje = 60% crecimiento joven + 40% cobertura del pedido.
+
+Cada dupla junta dos especialidades distintas: una persona lidera porque conoce
+la habilidad principal y la otra apoya y aprende de un área nueva.
 
 No usa edad, nombre, comuna, puntos ni nivel: si los usara, volvería a ganar
 quien ya tiene más oportunidades.
@@ -10,13 +13,11 @@ from itertools import combinations
 
 PESO_CRECIMIENTO = 0.6
 PESO_COBERTURA = 0.4
-COBERTURA_MINIMA = 0.7
-APORTE_MINIMO = 2  # habilidades que cada integrante ya debe conocer
-TAMANO_EQUIPO = 2
+COBERTURA_MINIMA = 0.6  # parte de las habilidades del pedido que el equipo ya conoce
 
 
 def avance(joven: dict, habilidad: str) -> float:
-    """Cuánto avanza la persona en una habilidad al hacer la misión."""
+    """Cuánto avanza la persona en una habilidad al hacer el trabajo."""
     if habilidad in joven["demostradas"]:
         return 0.0  # ya tiene evidencia
     if habilidad in joven["conocidas"]:
@@ -24,57 +25,40 @@ def avance(joven: dict, habilidad: str) -> float:
     return 1.0  # es nueva
 
 
-def crecimiento(joven: dict, mision: dict, habilidades: dict) -> float:
+def crecimiento(joven: dict, pedido: dict, habilidades: dict) -> float:
     """Avance promedio, dando más peso a las habilidades más demandadas."""
-    total = sum(habilidades[h]["demanda"] for h in mision["habilidades"])
-    ganado = sum(habilidades[h]["demanda"] * avance(joven, h) for h in mision["habilidades"])
+    total = sum(habilidades[h]["demanda"] for h in pedido["habilidades"])
+    ganado = sum(habilidades[h]["demanda"] * avance(joven, h) for h in pedido["habilidades"])
     return ganado / total
 
 
-def evaluar_equipo(integrantes, mision: dict, habilidades: dict) -> dict:
-    """Calcula el puntaje y explica si el equipo cumple las reglas."""
-    necesarias = set(mision["habilidades"])
-    cubiertas = set().union(*(j["conocidas"] for j in integrantes)) & necesarias
-    cobertura = len(cubiertas) / len(necesarias)
-    crece = sum(crecimiento(j, mision, habilidades) for j in integrantes) / len(integrantes)
+def puede_liderar(joven: dict, pedido: dict) -> bool:
+    return joven["especialidad"] in pedido["especialidades"] and pedido["critica"] in joven["conocidas"]
 
-    motivos = []
-    faltan_criticas = set(mision["criticas"]) - cubiertas
-    if faltan_criticas:
-        nombres = ", ".join(sorted(habilidades[h]["nombre"] for h in faltan_criticas))
-        motivos.append(f"Falta una habilidad crítica: {nombres}")
+
+def evaluar_dupla(a: dict, b: dict, pedido: dict, habilidades: dict) -> dict | None:
+    """Puntaje de la dupla, o None si no cumple las reglas."""
+    necesarias = set(pedido["habilidades"])
+    lideres = [j for j in (a, b) if puede_liderar(j, pedido)]
+    if not lideres or a["especialidad"] == b["especialidad"]:
+        return None
+    if any(not j["conocidas"] & necesarias for j in (a, b)):
+        return None  # cada integrante debe poder aportar algo desde el primer día
+    cobertura = len((a["conocidas"] | b["conocidas"]) & necesarias) / len(necesarias)
     if cobertura < COBERTURA_MINIMA:
-        motivos.append(f"Cubre {cobertura:.0%} y el mínimo es {COBERTURA_MINIMA:.0%}")
-    if any(len(j["conocidas"] & necesarias) < APORTE_MINIMO for j in integrantes):
-        motivos.append("Alguien no alcanza a aportar lo mínimo")
+        return None
 
+    lidera = min(lideres, key=lambda j: (-len(j["conocidas"] & necesarias), j["id"]))
+    apoya = b if lidera is a else a
+    crece = (crecimiento(a, pedido, habilidades) + crecimiento(b, pedido, habilidades)) / 2
     return {
-        "integrantes": list(integrantes),
-        "cobertura": cobertura,
-        "crecimiento": crece,
+        "lidera": lidera["id"], "apoya": apoya["id"], "cobertura": cobertura, "crecimiento": crece,
         "puntaje": PESO_CRECIMIENTO * crece + PESO_COBERTURA * cobertura,
-        "valido": not motivos,
-        "motivos": motivos,
     }
 
 
-def armar_equipos(jovenes: list[dict], mision: dict, habilidades: dict) -> list[dict]:
-    """Prueba todas las duplas de especialidades distintas, de mayor a menor puntaje."""
-    candidatos = [j for j in jovenes if j["especialidad"] in mision["especialidades"]]
-    equipos = [
-        evaluar_equipo(dupla, mision, habilidades)
-        for dupla in combinations(candidatos, TAMANO_EQUIPO)
-        if dupla[0]["especialidad"] != dupla[1]["especialidad"]
-    ]
-    validos = [e for e in equipos if e["valido"]]
-    return sorted(validos, key=lambda e: (-e["puntaje"], [j["id"] for j in e["integrantes"]]))
-
-
-def asignar_entregables(equipo: dict, mision: dict) -> dict[str, dict]:
-    """En cada entregable lidera quien más sabe; la otra persona apoya y aprende."""
-    asignacion = {}
-    for entregable in mision["entregables"]:
-        pide = set(entregable["habilidades"])
-        orden = sorted(equipo["integrantes"], key=lambda j: (-len(j["conocidas"] & pide), j["id"]))
-        asignacion[entregable["id"]] = {"lidera": orden[0]["id"], "apoya": [j["id"] for j in orden[1:]]}
-    return asignacion
+def armar_equipos(jovenes: dict, pedido: dict, habilidades: dict, con: str | None = None) -> list[dict]:
+    """Prueba todas las duplas, de mayor a menor puntaje. Con `con`, solo las que incluyen a esa persona."""
+    duplas = (evaluar_dupla(a, b, pedido, habilidades) for a, b in combinations(jovenes.values(), 2)
+              if con is None or con in (a["id"], b["id"]))
+    return sorted((d for d in duplas if d), key=lambda d: (-d["puntaje"], d["lidera"], d["apoya"]))

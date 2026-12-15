@@ -1,0 +1,14 @@
+{
+  "finanzas": {
+    "nombre": "Ricardo",
+    "profesion": "Contador titulado"
+  },
+  "legal": {
+    "nombre": "Andrés",
+    "profesion": "Abogado titulado"
+  },
+  "personas": {
+    "nombre": "Andrés",
+    "profesion": "Abogado titulado"
+  }
+}

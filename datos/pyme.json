@@ -4,6 +4,7 @@
   "persona": "Rosa",
   "rubro": "Pastelería",
   "caja_actual": 620000,
+  "verificada": "Inicio de actividades confirmado",
   "cumple": [
     "gastos_separados",
     "contratos_escritos",
@@ -41,7 +42,8 @@
         "canal_digital": "Usa al menos un canal digital",
         "contenido_regular": "Publica de forma regular",
         "mide_resultados": "Mide qué canal trae ventas",
-        "oferta_clara": "Tiene un catálogo actualizado"
+        "oferta_clara": "Tiene un catálogo actualizado",
+        "imagen_clara": "Tiene una imagen fácil de reconocer"
       }
     },
     "operacion": {

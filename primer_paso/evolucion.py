@@ -1,68 +1,69 @@
-"""Simula si la comunidad alcanza a formar a sus propios guías.
+"""Evolución: qué cambió en cada joven y en la pyme gracias a los trabajos terminados.
 
-Pregunta: si cada guía partió como aprendiz, ¿en qué mes los guías formados
-dentro de la plataforma bastan para todas las misiones?
-
-Todos los valores son SUPUESTOS. Sirve para saber qué variable importa más,
-no para predecir lo que pasará.
+Nada se escribe a mano: todo se calcula desde las oportunidades cerradas.
 """
 
-import pandas as pd
-
-MISIONES_PARA_GUIA = 6
-JOVENES_POR_MISION = 2
-CUPO_PRIMERIZOS = 0.4        # parte de los cupos reservada a quienes recién llegan
-PERMANENCIA_GUIA = 0.95      # guías que continúan de un mes al siguiente
+from primer_paso import confianza, gamificacion, reglas
 
 
-def simular(misiones_mes: int = 10, aumento: float = 0.05, continua: float = 0.80,
-            acepta: float = 0.50, misiones_por_guia: int = 4, meses: int = 24) -> pd.DataFrame:
-    """Avanza mes a mes. Cada joven activo hace como máximo una misión al mes.
-
-    continua: jóvenes que siguen de un mes al otro (el resto encontró empleo o se fue)
-    acepta:   jóvenes que, al cumplir los requisitos, deciden ser guías
-    """
-    # avance[k] = jóvenes activos que ya completaron k misiones
-    avance = [0.0] * (MISIONES_PARA_GUIA + 1)
-    guias = 0.0
-    filas = []
-
-    for mes in range(1, meses + 1):
-        misiones = misiones_mes * (1 + aumento) ** (mes - 1)
-        cupos = misiones * JOVENES_POR_MISION
-
-        # Primero se sabe cuántos guías hay disponibles al comenzar el mes
-        necesarios = misiones / misiones_por_guia
-        filas.append({
-            "mes": mes,
-            "misiones": misiones,
-            "necesarios": necesarios,
-            "formados": guias,
-            "externos": max(0.0, necesarios - guias),
-        })
-
-        siguen = [jovenes * continua for jovenes in avance]
-        total = sum(siguen)
-        factor = min(1.0, cupos * (1 - CUPO_PRIMERIZOS) / total) if total else 0.0
-        avanzan = [jovenes * factor for jovenes in siguen]
-        primerizos = cupos - sum(avanzan)
-
-        nuevo = [jovenes - a for jovenes, a in zip(siguen, avanzan)]  # quienes esperan cupo
-        nuevo[1] += primerizos
-        for k in range(1, MISIONES_PARA_GUIA):
-            nuevo[k + 1] += avanzan[k]
-
-        listos, nuevo[MISIONES_PARA_GUIA] = nuevo[MISIONES_PARA_GUIA], 0.0
-        guias = guias * PERMANENCIA_GUIA + listos * acepta
-        avance = nuevo
-
-    return pd.DataFrame(filas)
+def trabajos_de(joven_id: str, oportunidades: dict) -> list[dict]:
+    """Trabajos cerrados en que participó, en el orden en que se terminaron."""
+    cerradas = [o for o in oportunidades.values()
+                if o["estado"] == reglas.CERRADA and joven_id in (o["lidera"], o["apoya"])]
+    return [{
+        "pedido": o["pedido"],
+        "rol": "Lidera" if o["lidera"] == joven_id else "Apoya",
+        "companero": o["apoya"] if o["lidera"] == joven_id else o["lidera"],
+        "habilidades": set(o["demostradas"].get(joven_id, [])),
+        "corregido": o["corregido"],
+        "codigo": confianza.codigo(o, joven_id),
+        "siguiente": o["siguiente"],
+        "mejora": o["mejora"],
+    } for o in sorted(cerradas, key=lambda o: o.get("orden", 0))]
 
 
-def mes_autonomo(resultado: pd.DataFrame) -> int | None:
-    """Primer mes desde el cual ya no se necesitan guías externos."""
-    con_externos = resultado.loc[resultado["externos"] > 0, "mes"]
-    if con_externos.empty:
-        return 1
-    ultimo = int(con_externos.max())
-    return None if ultimo == int(resultado["mes"].max()) else ultimo + 1
+def avance_joven(joven: dict, trabajos: list[dict]) -> dict:
+    """Compara cómo llegó y cómo está ahora."""
+    logradas = {h for t in trabajos for h in t["habilidades"]}
+    total = joven["demostradas"] | logradas
+    misiones = joven["misiones"] + len(trabajos)
+    nuevas = logradas - joven["demostradas"]
+    aportes = [{"rol": t["rol"], "titulo": t["pedido"]["titulo"], "corregido": t["corregido"]} for t in trabajos]
+    return {
+        "misiones": misiones,
+        "nivel_antes": gamificacion.nivel_joven(joven["misiones"], len(joven["demostradas"])),
+        "nivel_ahora": gamificacion.nivel_joven(misiones, len(total)),
+        "siguiente": gamificacion.siguiente_nivel(misiones, len(total)),
+        "demostradas": total,
+        "sabia": nuevas & joven["conocidas"],      # lo sabía, pero no podía demostrarlo
+        "aprendidas": nuevas - joven["conocidas"],  # no lo sabía antes
+        "areas": sorted({t["pedido"]["area"] for t in trabajos}),
+        "companeros": list(dict.fromkeys(t["companero"] for t in trabajos)),
+        "puntos": gamificacion.calcular_puntos(aportes, nuevas) if trabajos else [],
+        "insignias": gamificacion.insignias_joven(misiones, aportes, nuevas - joven["conocidas"]) if trabajos else [],
+        "horas": sum(t["pedido"]["horas"] / 2 for t in trabajos),
+        "ganado": sum(reglas.repartir_pago(t["pedido"])["por_persona"] for t in trabajos),
+    }
+
+
+def avance_pyme(pyme: dict, jovenes: dict, oportunidades: dict, trato: int | None = None) -> dict:
+    """Compara el orden del negocio antes y después de los trabajos cerrados."""
+    cerradas = [o for o in oportunidades.values() if o["estado"] == reglas.CERRADA]
+    antes = set(pyme["cumple"])
+    ahora = antes | {o["pedido"]["mejora"] for o in cerradas}
+    equipo = list(dict.fromkeys(j for o in cerradas for j in (o["lidera"], o["apoya"])))
+    primer_empleo = any(jovenes[j]["misiones"] == 0 for j in equipo)
+    if primer_empleo:
+        ahora.add("primer_empleo")
+
+    salud_antes, salud_ahora = reglas.salud(pyme, antes), reglas.salud(pyme, ahora)
+    mejoras = [{"area": area, "texto": texto}
+               for area, info in pyme["areas"].items()
+               for clave, texto in info["revisiones"].items() if clave in ahora - antes]
+    return {
+        "salud_antes": salud_antes, "salud_ahora": salud_ahora,
+        "nivel_antes": gamificacion.nivel_pyme(salud_antes), "nivel_ahora": gamificacion.nivel_pyme(salud_ahora),
+        "mejoras": mejoras, "equipo": equipo,
+        "insignias": gamificacion.insignias_pyme(bool(cerradas), trato, primer_empleo) if cerradas else [],
+        "invertido": sum(o["pedido"]["pago"] for o in cerradas),
+    }

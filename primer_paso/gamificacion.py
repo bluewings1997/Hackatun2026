@@ -57,7 +57,7 @@ def siguiente_nivel(misiones: int, habilidades: int, acompanadas: int = 0, evalu
     actual = nivel_joven(misiones, habilidades, acompanadas, evaluacion)
     posicion = [n["nombre"] for n in NIVELES].index(actual)
     if posicion == len(NIVELES) - 1:
-        return "Llegó al último nivel: ya guía a otros jóvenes."
+        return "Último nivel: ya guía a otros jóvenes."
     meta = NIVELES[posicion + 1]
     faltan = []
     for cantidad, singular, plural in (
@@ -69,7 +69,7 @@ def siguiente_nivel(misiones: int, habilidades: int, acompanadas: int = 0, evalu
             faltan.append(f"{cantidad} {singular if cantidad == 1 else plural}")
     if meta["nombre"] == "Guía" and evaluacion < EVALUACION_MINIMA:
         faltan.append(f"evaluación de {EVALUACION_MINIMA:.0f} o más")
-    return f"Le falta para ser {meta['nombre']}: {', '.join(faltan)}."
+    return f"Para ser {meta['nombre']} falta: {', '.join(faltan)}."
 
 
 def calcular_puntos(aportes: list[dict], nuevas: set[str]) -> list[dict]:

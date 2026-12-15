@@ -28,6 +28,9 @@
         "misiones": 6,
         "hito": "Acompañó dos misiones junto a otra guía y fue bien evaluada por los equipos."
       }
+    ],
+    "areas": [
+      "finanzas"
     ]
   },
   "daniela": {
@@ -59,6 +62,10 @@
         "misiones": 6,
         "hito": "Acompañó dos equipos y hoy revisa sus entregables."
       }
+    ],
+    "areas": [
+      "legal",
+      "personas"
     ]
   },
   "felipe": {
@@ -89,6 +96,43 @@
         "nivel": "Guía",
         "misiones": 6,
         "hito": "Acompañó dos equipos de principio a fin."
+      }
+    ],
+    "areas": [
+      "ventas"
+    ]
+  },
+  "paz": {
+    "nombre": "Paz",
+    "edad": 26,
+    "especialidad": "Administración",
+    "misiones": 7,
+    "habilidades": 6,
+    "acompanadas": 2,
+    "evaluacion": 4.4,
+    "areas": [
+      "operacion"
+    ],
+    "historia": [
+      {
+        "nivel": "Aprendiz",
+        "misiones": 0,
+        "hito": "Llegó después de terminar el liceo técnico, sin experiencia formal."
+      },
+      {
+        "nivel": "Junior",
+        "misiones": 1,
+        "hito": "Ordenó el inventario de un bazar."
+      },
+      {
+        "nivel": "Referente",
+        "misiones": 4,
+        "hito": "Lideró el orden de las tareas de un taller."
+      },
+      {
+        "nivel": "Guía",
+        "misiones": 6,
+        "hito": "Acompañó a dos equipos nuevos."
       }
     ]
   }

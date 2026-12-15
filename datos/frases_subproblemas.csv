@@ -1,0 +1,383 @@
+subproblema,texto
+respaldos,Tengo las facturas desordenadas
+respaldos,Tengo boletas y facturas guardadas en una caja de zapatos
+respaldos,No encuentro los comprobantes de mis gastos
+respaldos,Mezclo los gastos de la casa con los del negocio
+respaldos,No llevo contabilidad
+respaldos,Anoto los gastos en un cuaderno y no me cuadran
+respaldos,Pierdo las boletas de las compras
+respaldos,Necesito ordenar mis cuentas y documentos
+respaldos,El contador me pide facturas que no tengo
+respaldos,Compro sin pedir boleta
+respaldos,Mis papeles de impuestos son un desorden
+respaldos,No sé qué gastos puedo justificar
+flujo,No sé cuánta plata voy a tener el próximo mes
+flujo,A fin de mes no me alcanza para pagar
+flujo,Vendo harto pero nunca tengo dinero
+flujo,Me quedo sin efectivo
+flujo,Los clientes me pagan tarde y me quedo sin liquidez
+flujo,No sé si me alcanza para pagar los sueldos
+flujo,Quiero saber si podré pagar las cuentas de los próximos meses
+flujo,Ando corto de plata todas las semanas
+flujo,La plata entra y sale y no sé en qué se va
+flujo,Pago a los proveedores antes de que me paguen a mí
+flujo,Algunos meses la caja queda en cero
+flujo,Debo plata y no sé cómo voy a pagar
+credito,El banco me rechazó el crédito
+credito,Quiero pedir un préstamo
+credito,Necesito financiamiento para comprar una máquina
+credito,Me piden la carpeta tributaria
+credito,Ningún banco me presta
+credito,No me aprueban el crédito
+credito,Quiero postular a un fondo y me piden papeles
+credito,Necesito capital para agrandar el local
+credito,El ejecutivo del banco me pidió documentos
+credito,Fui al banco y me negaron el préstamo
+credito,Busco un crédito para la temporada alta
+credito,Me rechazaron el financiamiento
+costos,No sé qué precio poner a mis productos
+costos,No sé si gano o pierdo con cada producto
+costos,Subieron los costos y ya no me queda ganancia
+costos,Creo que estoy cobrando muy barato
+costos,No sé cuánto me cuesta hacer cada producto
+costos,Quiero saber qué producto me deja más ganancia
+costos,Cobro lo mismo que la competencia sin saber si me conviene
+costos,Los ingredientes subieron y no he cambiado los precios
+costos,Trabajo mucho y no sé si gano
+costos,No sé cómo calcular mi margen
+costos,Necesito saber si mi negocio es rentable
+contratos,No sé si mis contratos están bien hechos
+contratos,Trabajo con proveedores solo de palabra
+contratos,Un cliente no respetó lo que acordamos
+contratos,Necesito un contrato para mis servicios
+contratos,Firmé un contrato de arriendo sin entenderlo
+contratos,No tengo nada por escrito con mi socio
+contratos,Quiero revisar el contrato del local
+contratos,Hago acuerdos por WhatsApp y después hay problemas
+contratos,No sé qué cláusulas poner
+contratos,Me cambiaron las condiciones del acuerdo
+datos,Guardo los RUT y teléfonos de mis clientes en un cuaderno
+datos,Escuché que viene una ley de datos personales
+datos,Un cliente me pidió que borrara su información
+datos,No sé si puedo mandar correos a mi lista de clientes
+datos,Necesito una política de privacidad
+datos,Cualquiera puede ver las fichas de los clientes
+datos,Me preocupa que se filtre la información de las personas
+datos,Guardo copias de cédulas de identidad en el celular
+datos,No sé qué datos puedo pedir
+datos,Mandé por error un correo con los datos de todos
+datos,Tengo información privada de clientes sin protección
+datos,Quiero cumplir con la ley de protección de datos
+claves,Todos usan la misma contraseña
+claves,Perdí los archivos del computador
+claves,No tengo copia de mis documentos
+claves,La clave está pegada en un papel
+claves,Me hackearon la cuenta
+claves,Un extrabajador todavía entra al sistema
+claves,Se me echó a perder el computador y perdí todo
+claves,Se me olvidan las claves
+claves,Tengo los archivos repartidos en varios celulares
+claves,No sé cómo respaldar mis fotos y archivos
+claves,Compartimos las claves por WhatsApp
+redes,Tengo Instagram pero nadie me compra por ahí
+redes,Publico en redes sociales y no tengo resultados
+redes,No sé qué publicar
+redes,Casi no llegan clientes nuevos
+redes,Nadie conoce mi negocio
+redes,Quiero vender más por Instagram
+redes,Quiero hacer videos para mostrar mis productos
+redes,La competencia vende más que yo por redes
+redes,Gasté en publicidad y no sé si sirvió
+redes,Cada vez entra menos gente
+redes,No aparezco cuando buscan mi negocio en Google
+redes,Bajaron mucho las ventas
+redes,No tengo tiempo de subir fotos a Facebook
+imagen,Mi logo se ve antiguo
+imagen,Mis afiches se ven anticuados
+imagen,Necesito un logo para mi negocio
+imagen,Quiero mejorar la imagen de mi marca
+imagen,El letrero del local no se entiende
+imagen,Mis envases no tienen diseño
+imagen,Quiero una marca más moderna
+imagen,Cada afiche lo hago distinto
+imagen,Necesito tarjetas de presentación
+imagen,Mi negocio se ve poco profesional
+catalogo,Necesito un catálogo para mostrar lo que vendo
+catalogo,Quiero vender por internet y no sé cómo empezar
+catalogo,Mando las fotos una por una por WhatsApp
+catalogo,Me preguntan los precios a cada rato
+catalogo,Quiero abrir una tienda en línea
+catalogo,No tengo una lista de productos con fotos
+catalogo,Los clientes no saben todo lo que vendo
+catalogo,Quiero mostrar mi carta en el celular
+catalogo,Necesito una página con mis productos
+catalogo,Quiero que hagan pedidos por WhatsApp
+fidelizar,Los clientes compran una vez y no vuelven
+fidelizar,Perdí clientes antiguos y no los recupero
+fidelizar,Quiero premiar a mis clientes frecuentes
+fidelizar,Se me fueron los clientes a la competencia
+fidelizar,No sé si mis clientes quedan contentos
+fidelizar,Quiero que la gente vuelva
+fidelizar,Los clientes de siempre ya no vienen
+fidelizar,Quiero hacer una promoción para mis clientes
+fidelizar,Me reclaman y no sé cómo responder
+fidelizar,Nadie vuelve a comprar después de la primera vez
+inventario,Se me acaban los productos y no me doy cuenta
+inventario,No sé cuánta mercadería tengo
+inventario,Compro de más y se me vence
+inventario,Se me pierden productos de la bodega
+inventario,Llevo el inventario en un cuaderno
+inventario,Me piden algo y no me queda
+inventario,No sé qué productos reponer
+inventario,Tengo productos guardados que no se venden
+inventario,El stock nunca cuadra
+inventario,Se me echa a perder la mercadería
+inventario,Siempre me falta lo que más se vende
+procesos,Si yo no estoy nadie sabe qué hacer
+procesos,Cada uno hace las cosas a su manera
+procesos,Se repiten siempre los mismos errores
+procesos,Todo está en mi cabeza y no por escrito
+procesos,Explico lo mismo todos los días
+procesos,No puedo tomar vacaciones porque todo depende de mí
+procesos,Las tareas se hacen distinto según quién esté
+procesos,Mi equipo se olvida de los pasos
+procesos,Quiero ordenar la forma de trabajar
+procesos,No hay instrucciones para abrir y cerrar el local
+contratar,Quiero contratar a alguien y no sé cómo
+contratar,Necesito un ayudante
+contratar,Los trabajadores nuevos se van al poco tiempo
+contratar,No sé qué preguntar en una entrevista
+contratar,Necesito contratar a mi primer trabajador
+contratar,No sé qué sueldo ofrecer
+contratar,Quiero dar trabajo a un joven
+contratar,Nadie le enseña al que llega nuevo
+contratar,Busco personal y no sé cómo elegir
+contratar,Necesito más manos en el negocio
+otra,Se me rompió una cañería en el local
+otra,El refrigerador dejó de enfriar
+otra,Necesito un electricista
+otra,Busco un local más grande para arrendar
+otra,Tengo una plaga de ratones
+otra,Se echó a perder la camioneta
+otra,Quiero aprender inglés
+otra,Necesito uniformes
+otra,Hay mucho ruido en la calle
+otra,Quiero instalar aire acondicionado
+otra,Me falta espacio para estacionar
+otra,Se cortó la luz en la cuadra
+otra,Se llueve el techo
+otra,Quiero pintar la fachada
+otra,Se rompió el vidrio de la entrada
+otra,El baño está tapado
+otra,Necesito comprar sillas y mesas
+otra,Quiero cambiar el piso
+otra,Necesito alguien que haga el aseo
+otra,Hay una fuga de gas en la cocina
+respaldos,Me faltan las boletas de varios gastos
+respaldos,Guardo las facturas en bolsas y nunca las reviso
+respaldos,Tengo las cuentas del negocio revueltas con las de mi casa
+respaldos,Quiero ordenar las facturas antes de que llegue el contador
+respaldos,No tengo respaldo de lo que he comprado
+respaldos,Las facturas de los proveedores se me traspapelan
+respaldos,Pago con mi tarjeta personal las cosas del negocio
+respaldos,No tengo registro de lo que gasto
+respaldos,Mi cuaderno de gastos está incompleto
+respaldos,Se me juntaron los papeles del año y no los he ordenado
+respaldos,Nunca sé dónde dejé una factura
+respaldos,Me cuesta llevar las cuentas ordenadas
+flujo,No me alcanza la plata para llegar a fin de mes
+flujo,Me falta dinero para pagar el arriendo del local
+flujo,Quiero calcular cuánto dinero tendré en los próximos meses
+flujo,Vendo bastante pero la caja siempre está vacía
+flujo,No sé si podré pagarle a los proveedores este mes
+flujo,Hay meses buenos y meses en que no tengo ni para las cuentas
+flujo,No sé en qué se me va el dinero
+flujo,Me atraso en los pagos porque no tengo efectivo
+flujo,Quiero saber cuánto puedo gastar sin quedarme sin plata
+flujo,Los pagos se me juntan todos en la misma semana
+flujo,Me da miedo quedarme sin dinero en el verano
+flujo,Debo varias cuotas y no sé si alcanzo a pagarlas
+credito,Quiero pedir plata al banco
+credito,En el banco me dijeron que no
+credito,Necesito un préstamo para comprar un horno
+credito,Me piden balances para darme un crédito
+credito,Quiero postular a Sercotec y no sé qué documentos llevar
+credito,Me negaron el crédito porque me faltaban papeles
+credito,Quiero financiar una ampliación del negocio
+credito,No sé qué me falta para que el banco me apruebe
+credito,Necesito capital de trabajo
+credito,Quiero juntar los documentos para pedir un préstamo
+credito,Postulé a un fondo concursable y quedé fuera
+credito,El banco me pide la carpeta del SII
+costos,Quiero poner bien mis precios
+costos,Cobro al ojo
+costos,No sé si debería subir los precios
+costos,Vendo harto pero gano muy poco por cada cosa
+costos,El azúcar y la harina subieron y sigo cobrando igual
+costos,No he calculado cuánto me sale cada torta
+costos,Quiero saber cuánto gano por producto
+costos,Mis precios son más bajos que los del resto y no sé si pierdo
+costos,Me cuesta cobrar lo que vale mi trabajo
+costos,No sé cuánto cobrar por un servicio
+costos,Hago descuentos sin saber si pierdo plata
+costos,Quiero saber qué producto conviene dejar de vender
+contratos,Quiero dejar por escrito un acuerdo con un proveedor
+contratos,El dueño del local quiere cambiar el arriendo
+contratos,Me hicieron firmar un papel que no entendí
+contratos,Trabajo sin contrato con mis clientes
+contratos,Un proveedor no cumplió y no tengo nada firmado
+contratos,Necesito que alguien revise un contrato antes de firmarlo
+contratos,Tengo una sociedad de palabra con mi hermana
+contratos,No sé qué pasa si un cliente no me paga lo acordado
+contratos,Quiero un modelo de contrato para mis pedidos grandes
+contratos,Mis contratos son copiados de internet
+contratos,Se me vence el contrato de arriendo
+contratos,Hicimos un trato y ahora no lo quieren respetar
+datos,"Tengo una libreta con nombres, direcciones y teléfonos de clientes"
+datos,Me pidieron autorización para guardar datos personales
+datos,No sé si puedo guardar la información de mis clientes
+datos,Las fichas de los pacientes están a la vista
+datos,Un cliente reclamó porque usamos su teléfono sin permiso
+datos,Quiero saber qué dice la ley sobre los datos de clientes
+datos,Pido el RUT a todos y no sé si corresponde
+datos,Tengo fotos de clientes publicadas sin permiso
+datos,Guardo datos de niños en mi taller
+datos,Alguien vio la lista con los datos de mis clientas
+datos,Quiero proteger la información privada de las personas
+datos,Me exigieron borrar datos personales
+claves,Mi computador se apagó y no pude recuperar nada
+claves,Uso la misma clave para todo
+claves,Un exempleado sabe la contraseña del correo
+claves,No tengo respaldo de la información del negocio
+claves,Alguien entró a mi cuenta de correo
+claves,Tengo todo guardado en un solo computador
+claves,Me robaron el celular con toda la información del negocio
+claves,No sé cómo hacer una copia de seguridad
+claves,Se borraron mis archivos
+claves,Varias personas usan el mismo usuario
+claves,Me llegó un virus al computador
+claves,Quiero guardar mis archivos en la nube
+redes,Subo fotos a Facebook y nadie comenta
+redes,No sé usar Instagram para mi negocio
+redes,Quiero que más gente conozca mi local
+redes,No llega gente nueva
+redes,Las ventas están muy bajas
+redes,Necesito publicidad para mi negocio
+redes,No sé cómo promocionarme
+redes,Quiero aparecer en TikTok
+redes,Mi página de Facebook está abandonada
+redes,Tengo pocos seguidores
+redes,La gente del barrio no sabe que existo
+redes,Necesito atraer clientes
+imagen,Mi marca no tiene un diseño propio
+imagen,Quiero cambiar los colores y el logo
+imagen,El logo lo hizo un sobrino hace años
+imagen,Mis etiquetas se ven feas
+imagen,Necesito un diseño para mis bolsas y cajas
+imagen,No tengo logo
+imagen,Quiero que mi negocio se vea más elegante
+imagen,Los volantes me quedan mal hechos
+imagen,El diseño de mi menú es muy antiguo
+imagen,Necesito un letrero nuevo con mi marca
+imagen,Nadie reconoce mi marca
+imagen,Quiero renovar la imagen del local
+catalogo,Quiero una lista de precios con fotos para mandar por el celular
+catalogo,Me gustaría vender en línea
+catalogo,Los clientes piden fotos de los productos todo el día
+catalogo,No tengo dónde mostrar mis productos
+catalogo,Necesito un menú digital con código QR
+catalogo,Quiero tener una página web para vender
+catalogo,Mis clientes quieren comprar desde la casa
+catalogo,Quiero que me encarguen productos por internet
+catalogo,Paso mucho rato respondiendo precios
+catalogo,Quiero ordenar mis productos en un catálogo
+catalogo,Vendo muchas cosas y la gente solo conoce una
+catalogo,Necesito fotos y precios de todo lo que vendo
+fidelizar,Mis clientes no regresan después de comprar
+fidelizar,Antes tenía clientes fijos y ya no
+fidelizar,Quiero hacer una tarjeta de cliente frecuente
+fidelizar,Me gustaría saber qué opinan mis clientes
+fidelizar,Los clientes se van a otra tienda
+fidelizar,Tengo reclamos y no sé cómo manejarlos
+fidelizar,Quiero mantener contentos a los clientes que ya tengo
+fidelizar,Vienen una vez y no los veo más
+fidelizar,Cómo hago para que vuelvan a comprarme
+fidelizar,Quiero saludar a mis clientes y ofrecerles algo especial
+fidelizar,La atención a los clientes es mala
+fidelizar,Perdí a mis mejores clientes
+inventario,Boto productos vencidos todas las semanas
+inventario,No llevo control de la bodega
+inventario,Me quedo sin productos los fines de semana
+inventario,Compro cosas que ya tenía
+inventario,No sé qué tengo guardado
+inventario,La bodega es un desorden
+inventario,Me faltan ingredientes a mitad del día
+inventario,Quiero llevar el control de mis productos
+inventario,Cuento los productos a mano y siempre me equivoco
+inventario,Tengo mucha mercadería parada
+inventario,Los clientes piden cosas que se agotaron
+inventario,No sé cuándo volver a comprar mercadería
+procesos,Nadie sabe cómo hacer las cosas cuando falto
+procesos,Tengo que repetir las instrucciones a cada rato
+procesos,Todo el negocio pasa por mí
+procesos,Quiero un manual para las tareas del local
+procesos,Se olvidan de cerrar bien la caja
+procesos,Mi ayudante hace las cosas distinto cada vez
+procesos,Cada turno trabaja de una forma diferente
+procesos,Los pedidos salen mal porque no hay un orden para prepararlos
+procesos,Me enfermé y el negocio tuvo que cerrar
+procesos,Quiero que otra persona pueda hacer lo que yo hago
+procesos,No tenemos una lista de pasos
+procesos,Perdemos tiempo porque nadie sabe qué le toca
+contratar,Voy a contratar por primera vez
+contratar,Necesito una persona que me ayude en la tienda
+contratar,Quiero tomar un practicante
+contratar,No sé cómo hacer una entrevista de trabajo
+contratar,Contraté a alguien y no resultó
+contratar,Se me van los empleados
+contratar,Busco un vendedor
+contratar,No sé cómo recibir a un trabajador nuevo
+contratar,Quiero publicar un aviso de trabajo
+contratar,No doy abasto y necesito un trabajador
+contratar,Quiero sumar a alguien al equipo
+contratar,No sé qué tareas darle a la persona nueva
+otra,Necesito un maestro para arreglar la puerta
+otra,Se quemó el horno
+otra,Busco un mecánico
+otra,Necesito una grúa
+otra,Se rompió la cortina metálica
+otra,Quiero arreglar el techo del local
+otra,Busco a alguien que pinte las paredes
+otra,La máquina dejó de funcionar
+otra,Hay ratones en la cocina
+otra,Quiero cambiarme de local
+otra,Necesito un técnico para el refrigerador
+otra,Se me pinchó un neumático
+otra,Me falta un chofer para los repartos
+otra,El vecino pone música muy fuerte
+otra,Se inundó el local con la lluvia
+otra,Necesito comprar un mueble
+otra,Quiero hacer una ampliación del baño
+otra,Se tapó el lavaplatos
+flujo,Ando mal con las lucas
+flujo,No tengo ni un peso en la caja
+flujo,Estoy pato a fin de mes
+flujo,Me deben plata y no tengo para pagar yo
+credito,Necesito lucas prestadas para el negocio
+credito,El banco no me pescó con el préstamo
+costos,Creo que estoy regalando mi trabajo
+costos,La harina está carísima y no he subido el pan
+fidelizar,La gente viene una vez y no vuelve más
+fidelizar,Las caseras ya no me compran
+redes,No viene nadie a comprar
+redes,No cacho cómo usar Instagram
+contratar,Busco a alguien que me ayude con la pega
+contratar,No doy abasto con tanta pega
+inventario,Nunca sé qué me queda en el almacén
+procesos,Cada uno hace la pega como quiere
+respaldos,Tengo un cerro de boletas sin ordenar
+claves,Se me olvidó la clave del correo
+datos,Anoto los datos de las caseras en un cuaderno
+contratos,Cerramos el trato de palabra nomás
+imagen,El logo lo veo muy pasado de moda
+catalogo,Me preguntan por WhatsApp qué vendo y a cuánto

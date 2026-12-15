@@ -14,22 +14,15 @@ def _leer_csv(nombre: str) -> list[dict]:
         return list(csv.DictReader(archivo))
 
 
-def _a_conjunto(texto: str) -> set[str]:
-    """Convierte 'facturas|planillas' en {'facturas', 'planillas'}."""
-    return {parte for parte in texto.split("|") if parte}
+def _leer_json(nombre: str):
+    return json.loads((DATOS / nombre).read_text(encoding="utf-8"))
 
 
-def cargar_jovenes() -> list[dict]:
-    jovenes = []
-    for fila in _leer_csv("jovenes.csv"):
-        jovenes.append({
-            **fila,
-            "edad": int(fila["edad"]),
-            "misiones": int(fila["misiones"]),
-            "conocidas": _a_conjunto(fila["conocidas"]),
-            "demostradas": _a_conjunto(fila["demostradas"]),
-        })
-    return jovenes
+def cargar_jovenes() -> dict[str, dict]:
+    return {
+        j["id"]: {**j, "conocidas": set(j["conocidas"]), "demostradas": set(j["demostradas"])}
+        for j in _leer_json("jovenes.json")
+    }
 
 
 def cargar_habilidades() -> dict[str, dict]:
@@ -39,21 +32,34 @@ def cargar_habilidades() -> dict[str, dict]:
     }
 
 
-def cargar_misiones() -> dict[str, dict]:
-    return json.loads((DATOS / "misiones.json").read_text(encoding="utf-8"))
+def cargar_subproblemas() -> dict[str, dict]:
+    return {clave: {"id": clave, **s} for clave, s in _leer_json("subproblemas.json").items()}
+
+
+def cargar_cifras() -> dict[str, dict]:
+    return _leer_json("cifras.json")
+
+
+def cargar_frases() -> list[dict]:
+    return _leer_csv("frases_subproblemas.csv")
+
+
+def cargar_casos() -> list[dict]:
+    return _leer_json("casos_prueba.json")
 
 
 def cargar_guias() -> dict[str, dict]:
-    return json.loads((DATOS / "guias.json").read_text(encoding="utf-8"))
+    """Una guía por área, para encontrarla rápido."""
+    return {area: guia for guia in _leer_json("guias.json").values() for area in guia["areas"]}
+
+
+def cargar_validadores() -> dict[str, dict]:
+    return _leer_json("validadores.json")
 
 
 def cargar_pyme() -> dict:
-    return json.loads((DATOS / "pyme.json").read_text(encoding="utf-8"))
+    return _leer_json("pyme.json")
 
 
-def cargar_frases(nombre: str = "frases_entrenamiento.csv") -> list[dict]:
-    return _leer_csv(nombre)
-
-
-def cargar_movimientos(origen=None) -> pd.DataFrame:
-    return pd.read_csv(origen or DATOS / "movimientos.csv")
+def cargar_movimientos() -> pd.DataFrame:
+    return pd.read_csv(DATOS / "movimientos.csv")
