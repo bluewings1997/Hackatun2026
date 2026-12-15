@@ -126,7 +126,8 @@ def revisar_limites(estado: Estado, modelo, catalogo) -> None:
 
 
 def separar_ideas(estado: Estado, modelo, catalogo) -> None:
-    estado.pendientes = _partes(estado.texto, CORTE_FUERTE) or [estado.texto.strip()]
+    # dict.fromkeys quita las frases repetidas sin cambiar el orden
+    estado.pendientes = list(dict.fromkeys(_partes(estado.texto, CORTE_FUERTE))) or [estado.texto.strip()]
     cantidad = len(estado.pendientes)
     estado.traza.append(f"Separé lo que contaste en {cantidad} {'idea' if cantidad == 1 else 'ideas'}.")
 
