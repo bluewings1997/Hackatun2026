@@ -1,0 +1,95 @@
+{
+  "marta": {
+    "nombre": "Marta",
+    "edad": 27,
+    "especialidad": "Contabilidad",
+    "misiones": 9,
+    "habilidades": 7,
+    "acompanadas": 4,
+    "evaluacion": 4.7,
+    "historia": [
+      {
+        "nivel": "Aprendiz",
+        "misiones": 0,
+        "hito": "Llegó con su título técnico y sin referencias. Su primer entregable volvió dos veces con comentarios."
+      },
+      {
+        "nivel": "Junior",
+        "misiones": 1,
+        "hito": "Terminó su primera misión: ordenar las facturas de una ferretería."
+      },
+      {
+        "nivel": "Referente",
+        "misiones": 4,
+        "hito": "Lideró el flujo de caja de una cafetería y empezó a apoyar a quienes llegaban."
+      },
+      {
+        "nivel": "Guía",
+        "misiones": 6,
+        "hito": "Acompañó dos misiones junto a otra guía y fue bien evaluada por los equipos."
+      }
+    ]
+  },
+  "daniela": {
+    "nombre": "Daniela",
+    "edad": 28,
+    "especialidad": "Derecho",
+    "misiones": 7,
+    "habilidades": 6,
+    "acompanadas": 3,
+    "evaluacion": 4.5,
+    "historia": [
+      {
+        "nivel": "Aprendiz",
+        "misiones": 0,
+        "hito": "Estudiaba Derecho y nunca había trabajado con una empresa."
+      },
+      {
+        "nivel": "Junior",
+        "misiones": 1,
+        "hito": "Hizo su primer mapa de datos para una consulta dental."
+      },
+      {
+        "nivel": "Referente",
+        "misiones": 4,
+        "hito": "Lideró el orden de contratos de una imprenta."
+      },
+      {
+        "nivel": "Guía",
+        "misiones": 6,
+        "hito": "Acompañó dos equipos y hoy revisa sus entregables."
+      }
+    ]
+  },
+  "felipe": {
+    "nombre": "Felipe",
+    "edad": 25,
+    "especialidad": "Marketing",
+    "misiones": 8,
+    "habilidades": 6,
+    "acompanadas": 2,
+    "evaluacion": 4.6,
+    "historia": [
+      {
+        "nivel": "Aprendiz",
+        "misiones": 0,
+        "hito": "Aprendió por su cuenta y no tenía portafolio."
+      },
+      {
+        "nivel": "Junior",
+        "misiones": 1,
+        "hito": "Armó su primera campaña para una florería."
+      },
+      {
+        "nivel": "Referente",
+        "misiones": 4,
+        "hito": "Lideró la medición de resultados de tres negocios."
+      },
+      {
+        "nivel": "Guía",
+        "misiones": 6,
+        "hito": "Acompañó dos equipos de principio a fin."
+      }
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "financiamiento": {
+    "titulo": "Prepárate para pedir financiamiento",
+    "area": "finanzas",
+    "resumen": "Ordenar los antecedentes del negocio y proyectar la caja para llegar mejor preparada a una solicitud de crédito.",
+    "habilidades": [
+      "facturas",
+      "carpeta",
+      "flujo_caja",
+      "planillas",
+      "analisis_fin"
+    ],
+    "criticas": [
+      "carpeta",
+      "flujo_caja"
+    ],
+    "especialidades": [
+      "Contabilidad",
+      "Finanzas"
+    ],
+    "guia": "marta",
+    "validador": {
+      "nombre": "Ricardo",
+      "profesion": "Contador titulado, 20 años de experiencia"
+    },
+    "pago": 150000,
+    "plazo_dias": 14,
+    "limites": [
+      "No garantiza que el crédito sea aprobado.",
+      "La pyme genera su carpeta tributaria con su propia clave y nunca la comparte.",
+      "Una persona contadora aprueba todo antes de entregarlo."
+    ],
+    "entregables": [
+      {
+        "id": "F1",
+        "titulo": "Antecedentes ordenados",
+        "detalle": "Revisión de respaldos y lista de documentos para la carpeta tributaria.",
+        "habilidades": [
+          "facturas",
+          "carpeta"
+        ],
+        "mejoras": [
+          "facturas_ordenadas"
+        ]
+      },
+      {
+        "id": "F2",
+        "titulo": "Flujo de caja a 6 meses",
+        "detalle": "Proyección de ingresos, gastos y caja en dos escenarios.",
+        "habilidades": [
+          "flujo_caja",
+          "planillas"
+        ],
+        "mejoras": [
+          "caja_proyectada"
+        ]
+      },
+      {
+        "id": "F3",
+        "titulo": "Lista de brechas",
+        "detalle": "Qué falta resolver antes de volver a pedir el crédito.",
+        "habilidades": [
+          "analisis_fin"
+        ],
+        "mejoras": [
+          "brechas_conocidas"
+        ]
+      }
+    ]
+  },
+  "datos_personales": {
+    "titulo": "Ordena los datos de tus clientes",
+    "area": "legal",
+    "resumen": "Saber qué datos personales guarda el negocio, quién los ve y qué hay que corregir.",
+    "habilidades": [
+      "datos_personales",
+      "contratos",
+      "seguridad",
+      "planillas",
+      "documentacion"
+    ],
+    "criticas": [
+      "datos_personales",
+      "seguridad"
+    ],
+    "especialidades": [
+      "Derecho",
+      "Informática"
+    ],
+    "guia": "daniela",
+    "validador": {
+      "nombre": "Andrés",
+      "profesion": "Abogado titulado, 15 años de experiencia"
+    },
+    "pago": 150000,
+    "plazo_dias": 14,
+    "limites": [
+      "No incluye representación en juicio ni ante autoridades.",
+      "No certifica el cumplimiento de la ley.",
+      "Una persona abogada aprueba todo antes de entregarlo."
+    ],
+    "entregables": [
+      {
+        "id": "D1",
+        "titulo": "Mapa de datos",
+        "detalle": "Qué datos se guardan, dónde y para qué.",
+        "habilidades": [
+          "datos_personales",
+          "documentacion"
+        ],
+        "mejoras": [
+          "datos_mapeados"
+        ]
+      },
+      {
+        "id": "D2",
+        "titulo": "Accesos ordenados",
+        "detalle": "Quién puede ver cada archivo y cómo se protege.",
+        "habilidades": [
+          "seguridad",
+          "planillas"
+        ],
+        "mejoras": [
+          "accesos_ordenados"
+        ]
+      },
+      {
+        "id": "D3",
+        "titulo": "Plan de mejoras",
+        "detalle": "Borradores y acciones por prioridad.",
+        "habilidades": [
+          "contratos"
+        ],
+        "mejoras": [
+          "privacidad_informada"
+        ]
+      }
+    ]
+  },
+  "ventas": {
+    "titulo": "Prueba un canal para llegar a más clientes",
+    "area": "ventas",
+    "resumen": "Elegir un canal, crear el material y medir si trae clientes.",
+    "habilidades": [
+      "contenido",
+      "diseno",
+      "medicion",
+      "planillas",
+      "atencion"
+    ],
+    "criticas": [
+      "contenido",
+      "medicion"
+    ],
+    "especialidades": [
+      "Marketing",
+      "Diseño",
+      "Datos"
+    ],
+    "guia": "felipe",
+    "validador": {
+      "nombre": "Paula",
+      "profesion": "Publicista, 12 años de experiencia"
+    },
+    "pago": 150000,
+    "plazo_dias": 21,
+    "limites": [
+      "No garantiza un aumento de ventas.",
+      "El presupuesto de publicidad lo define y paga la pyme.",
+      "Una persona experta aprueba el material antes de publicarlo."
+    ],
+    "entregables": [
+      {
+        "id": "V1",
+        "titulo": "Plan de prueba",
+        "detalle": "Canal, público, meta y presupuesto.",
+        "habilidades": [
+          "medicion",
+          "atencion"
+        ],
+        "mejoras": [
+          "canal_digital"
+        ]
+      },
+      {
+        "id": "V2",
+        "titulo": "Material de campaña",
+        "detalle": "Piezas y textos listos para publicar.",
+        "habilidades": [
+          "contenido",
+          "diseno"
+        ],
+        "mejoras": [
+          "contenido_regular"
+        ]
+      },
+      {
+        "id": "V3",
+        "titulo": "Informe de resultados",
+        "detalle": "Qué funcionó y qué conviene repetir.",
+        "habilidades": [
+          "medicion",
+          "planillas"
+        ],
+        "mejoras": [
+          "mide_resultados"
+        ]
+      }
+    ]
+  }
+}

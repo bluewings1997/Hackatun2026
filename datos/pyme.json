@@ -1,0 +1,68 @@
+{
+  "id": "P01",
+  "nombre": "Dulces Rosa",
+  "persona": "Rosa",
+  "rubro": "Pastelería",
+  "caja_actual": 620000,
+  "cumple": [
+    "gastos_separados",
+    "contratos_escritos",
+    "clientes_recurrentes",
+    "inventario_registrado",
+    "proveedores_comparados",
+    "contratos_trabajo",
+    "roles_definidos"
+  ],
+  "areas": {
+    "finanzas": {
+      "nombre": "Finanzas e impuestos",
+      "revisiones": {
+        "gastos_separados": "Separa los gastos del negocio y de la casa",
+        "facturas_ordenadas": "Tiene facturas y boletas ordenadas",
+        "caja_proyectada": "Sabe cuánta caja tendrá en los próximos meses",
+        "brechas_conocidas": "Sabe qué le falta para pedir un crédito",
+        "margen_conocido": "Conoce el margen de sus productos"
+      }
+    },
+    "legal": {
+      "nombre": "Legal y datos",
+      "revisiones": {
+        "contratos_escritos": "Tiene contratos por escrito",
+        "contratos_revisados": "Una persona abogada revisó sus contratos",
+        "datos_mapeados": "Sabe qué datos personales guarda",
+        "accesos_ordenados": "Controla quién ve la información",
+        "privacidad_informada": "Informa cómo usa los datos"
+      }
+    },
+    "ventas": {
+      "nombre": "Ventas",
+      "revisiones": {
+        "clientes_recurrentes": "Tiene clientes que vuelven",
+        "canal_digital": "Usa al menos un canal digital",
+        "contenido_regular": "Publica de forma regular",
+        "mide_resultados": "Mide qué canal trae ventas",
+        "oferta_clara": "Tiene un catálogo actualizado"
+      }
+    },
+    "operacion": {
+      "nombre": "Operación",
+      "revisiones": {
+        "inventario_registrado": "Registra su inventario",
+        "proveedores_comparados": "Compara a sus proveedores",
+        "procesos_escritos": "Tiene sus procesos por escrito",
+        "respaldo_informacion": "Respalda su información",
+        "alertas_reposicion": "Sabe cuándo reponer"
+      }
+    },
+    "personas": {
+      "nombre": "Personas",
+      "revisiones": {
+        "contratos_trabajo": "Su personal tiene contrato",
+        "roles_definidos": "Cada persona conoce su rol",
+        "induccion": "Tiene un plan de inducción",
+        "capacitacion": "Ofrece capacitación",
+        "primer_empleo": "Ha dado un primer empleo a un joven"
+      }
+    }
+  }
+}
