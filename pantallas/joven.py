@@ -5,7 +5,7 @@ from html import escape
 
 import streamlit as st
 
-from pantallas.comun import (S, area, cita, clausulas, constancia, dato, datos, ejemplo, etiquetas, habilidad, ir, md, nombres,
+from pantallas.comun import (S, area, cita, clausulas, completar_demo, constancia, dato, datos, ejemplo, etiquetas, habilidad, ir, md, nombres,
                              persona, pesos, titulo, tomar)
 from pantallas.negocio import html_pedido
 from primer_paso import acuerdo, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, graficos, pago, pedidos, reglas, word
@@ -253,39 +253,79 @@ def trabajo() -> None:
 
 
 # ---------------------------------------------------------------- CV
+def ver_ejemplo() -> None:
+    """Para quien prueba la app: muestra el CV con trabajos terminados, sin recorrer cada paso."""
+    d = datos()
+    if not S.ops:
+        sirven = [t for t, s in d["subproblemas"].items() if not s["necesita"]
+                  and equipos.armar_equipos(d["jovenes"], s, d["habilidades"], con=S.joven_id)]
+        for tema in sirven[:2]:
+            pedido = pedidos.redactar(d["subproblemas"][tema], "")
+            pedido.update(tiene_insumos=True, presencial=False)
+            S.ops[tema] = reglas.publicar(pedido)
+            S.ops[tema]["reservado"] = True
+            acuerdo.aceptar(S.ops[tema], "pyme")
+    completar_demo()
+    S.cv_ejemplo = True
+    ir("joven", pestana_joven="cv")
+
+
+def que_cambio(nuevo: dict, inicial: dict) -> None:
+    """Lo que se agregó al CV desde la primera versión, en una lista corta."""
+    logros = lambda c: [l["texto"] for e in c["experiencia"] for l in e["logros"]]
+    sumados = [t.split(" (comprobante ")[0] for t in logros(nuevo) if " (comprobante " in t]
+    antes = {h["texto"] for h in inicial["demostradas"]}
+    habilidades = [h["texto"] for h in nuevo["demostradas"] if h["texto"] not in antes]
+    st.subheader("Qué cambió en tu CV")
+    st.markdown("\n".join(f"- {md(t)}." for t in sumados))
+    if habilidades:
+        st.markdown("**Habilidades que ahora puedes demostrar**")
+        etiquetas(*((h, "verde") for h in habilidades))
+
+
 def mi_cv() -> None:
     d, joven, trabajos = datos(), yo(), mis_trabajos()
     crear = lambda n: cv.crear(joven, trabajos[:n], d["habilidades"], d["pyme"]["rubro"], d["guias"], d["validadores"])
     titulo("Tu CV crece contigo", "Cada trabajo aprobado se agrega solo. Nada se inventa: todo lo revisó una guía.")
 
+    if not trabajos:
+        with st.container(key="tarjeta-azul_ejemplo_cv"):
+            st.subheader("Mira cómo cambiaría tu CV")
+            st.write("Termina tu primer trabajo y cambiará solo. Si estás probando la app, puedes ver el resultado ahora.")
+            st.button("Ver cómo quedaría", on_click=ver_ejemplo, icon=":material/auto_awesome:", key="ver_ejemplo_cv")
+
     versiones = list(range(len(trabajos) + 1))
     etiqueta = lambda n: "Primera versión" if n == 0 else f"Con {n} trabajo" + ("s" if n > 1 else "")
     elegida = versiones[-1]
     if trabajos:
+        if S.get("cv_ejemplo"):
+            st.caption("Es un ejemplo con trabajos ficticios.")
         elegida = st.segmented_control("Versiones", versiones, default=versiones[-1], required=True, format_func=etiqueta,
                                        key=f"version_{S.joven_id}_{len(trabajos)}", label_visibility="collapsed")
-    actual, base = crear(elegida), cv.indicadores(crear(0))
+    actual, inicial = crear(elegida), crear(0)
+    base = cv.indicadores(inicial)
     with st.container(key="tarjeta_indicadores"):
         for columna, (nombre, valor) in zip(st.columns(3), cv.indicadores(actual).items()):
             with columna:
                 dato(f"{base[nombre]} → {valor}" if valor != base[nombre] else valor, nombre)
+        if elegida:
+            que_cambio(actual, inicial)
+        with st.container(horizontal=True):
+            st.download_button("Descargar mi CV en Word", data=cv.a_word(actual), icon=":material/download:", type="primary",
+                               file_name=f"CV_{joven['nombre']}_{joven['apellido']}.docx", mime=word.TIPO, key="descargar_cv")
+            if trabajos:
+                st.button("Ver lo que ve quien contrata", on_click=ir, args=("comprobar",), icon=":material/visibility:",
+                          kwargs={"codigo": trabajos[-1]["codigo"], "volver_a": "joven"}, key="ver_comprobar")
 
-    izquierda, derecha = st.columns([2, 3], gap="medium")
-    with izquierda:
-        st.subheader("Así llegaste")
-        st.html(cv.html_inicial(joven))
-        st.markdown("**Qué le jugaba en contra**\n" + "\n".join(f"- **{q}:** {d}" for q, d in cv.PROBLEMAS_INICIALES))
-    with derecha:
-        st.subheader("Formato Harvard")
-        st.html(cv.a_html(actual))
-        st.download_button("Descargar en Word", data=cv.a_word(actual), icon=":material/download:", type="primary",
-                           file_name=f"CV_{joven['nombre']}_{joven['apellido']}.docx",
-                           mime=word.TIPO)
-        if trabajos:
-            st.button("Ver lo que ve quien contrata", on_click=ir, args=("comprobar",), icon=":material/visibility:",
-                      kwargs={"codigo": trabajos[-1]["codigo"], "volver_a": "joven"}, key="ver_comprobar")
-    if not trabajos:
-        st.info("Termina tu primer trabajo y verás aquí cómo cambia tu CV.")
+    with st.container(key="comparar_cv"):
+        izquierda, derecha = st.columns([2, 3], gap="medium")
+        with izquierda:
+            st.subheader("Antes")
+            st.html(cv.html_inicial(joven))
+            st.markdown("**Qué le jugaba en contra**\n" + "\n".join(f"- **{q}:** {d}" for q, d in cv.PROBLEMAS_INICIALES))
+        with derecha:
+            st.subheader("Ahora, en formato Harvard")
+            st.html(cv.a_html(actual))
 
 
 # ---------------------------------------------------------------- Evolución

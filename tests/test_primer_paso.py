@@ -676,3 +676,13 @@ def test_si_un_modelo_de_gemini_no_contesta_responde_el_otro(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "clave-de-prueba")
     monkeypatch.setattr(gemini.requests, "post", post)
     assert gemini.consultar("hola", {}) == {"a": 1} and usados == list(gemini.MODELOS)
+
+
+@pytest.mark.parametrize("joven", list(JOVENES))
+def test_quien_prueba_la_app_ve_cambiar_el_cv_al_instante(joven):
+    app = abrir()
+    app.session_state["joven_id"] = joven
+    tocar(app, "demo_cv")
+    tocar(app, "ver_ejemplo_cv")
+    assert not app.exception
+    assert any("Qué cambió en tu CV" in s.value for s in app.subheader)

@@ -139,23 +139,27 @@ def barra() -> None:
 
 
 def recorrido() -> None:
-    """Guía para quien prueba la app: la historia en cuatro pasos, con el que sigue destacado."""
+    """Guía para quien prueba la app: la historia en cinco pasos, con el que sigue destacado."""
     estados = {op["estado"] for op in S.ops.values()}
     hechos = [bool(S.ops), bool(estados - {reglas.PUBLICADA}), bool(estados & {reglas.REVISADA, reglas.APROBADA, reglas.CERRADA})]
-    sigue = hechos.index(False) if False in hechos else 3
+    hechos.append(reglas.CERRADA in estados)
+    sigue = hechos.index(False) if False in hechos else 4
+    en_curso = bool(estados - {reglas.PUBLICADA, reglas.CERRADA})  # si ya tomó un trabajo, vuelve a él
     joven_demo = datos()["jovenes"][S.joven_id]["nombre"]
     pasos = (("demo_negocio", "Rosa pide ayuda", "Cuenta su problema y elige qué resolver", "negocio"),
              ("demo_joven", f"{joven_demo} toma un trabajo", "Ve cuánto recibirá y lo entrega", "joven"),
              ("demo_guia", "Marta lo revisa", "Aprueba el trabajo o pide cambios", "guia"),
+             ("demo_cv", f"{joven_demo} recibe su nuevo CV", "Mira el antes y el después, y descárgalo", "cv"),
              ("demo_comprobar", "Una empresa comprueba el CV", "Revisa si la experiencia es real", "comprobar"))
-    st.markdown("### Prueba la app en 4 pasos")
+    st.markdown("### Prueba la app en 5 pasos")
     st.caption("Ponte en el lugar de cada persona. Son personajes ficticios.")
     with st.container(key="recorrido", gap="small"):
         for n, (clave, nombre, detalle, vista) in enumerate(pasos):
             listo = n < 3 and hechos[n]
+            extra = {"comprobar": {"volver_a": "inicio"}, "cv": {"pestana_joven": "cv"}, "joven": {"pestana_joven": "trabajo" if en_curso else "oportunidades"}}
             st.button(f"**{nombre}** {detalle}", key=clave, width="stretch", type="primary" if n == sigue else "secondary",
-                      icon=":material/check_circle:" if listo else f":material/counter_{n + 1}:", on_click=ir, args=(vista,),
-                      kwargs={"volver_a": "inicio"} if vista == "comprobar" else None)
+                      icon=":material/check_circle:" if listo else f":material/counter_{n + 1}:", on_click=ir,
+                      args=("joven" if vista == "cv" else vista,), kwargs=extra.get(vista))
     with st.container(key="recorrido_pie", horizontal=True, gap="small"):
         st.button("Inicio", on_click=ir, args=("inicio",), icon=":material/home:", key="demo_inicio")
         st.button("Empezar de nuevo", on_click=reiniciar, icon=":material/restart_alt:", key="demo_reiniciar")

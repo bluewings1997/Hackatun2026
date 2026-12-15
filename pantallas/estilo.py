@@ -123,6 +123,7 @@ label p { font-size:1rem !important; }
   [data-testid="stPopoverBody"] { width:100%; max-width:100%; max-height:calc(100dvh - 5.5rem); overflow-y:auto; }
   h1 { font-size:1.8rem !important; } .dolores > div { grid-template-columns:1fr; } .dolores .ayuda { margin-top:.3rem; } .cv { padding:1rem; } .ruta { flex-wrap:wrap; } .ruta div { flex:1 1 40%; }
   .st-key-navegacion { border-radius:26px; }
+  .st-key-comparar_cv [data-testid="stHorizontalBlock"] { flex-direction:column-reverse; } /* primero el CV nuevo */
   .st-key-navegacion [data-testid="stHorizontalBlock"] { flex-wrap:nowrap !important; gap:.2rem !important; }
   .st-key-navegacion [data-testid="stColumn"] { flex:1 1 0 !important; min-width:0 !important; width:auto !important; }
   .st-key-navegacion .stButton button { padding:.35rem .1rem; border-radius:20px; } .st-key-navegacion .stButton button * { font-size:.88rem !important; }
