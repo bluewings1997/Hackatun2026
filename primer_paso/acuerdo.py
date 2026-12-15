@@ -42,7 +42,7 @@ CLAUSULAS = {
         ("Aviso si algo sale mal", "Si pierdo un archivo o lo envío a otra persona, lo digo el mismo día.", ["contrato", "datos"]),
     ],
     "pyme": [
-        ("Pago lo acordado", "Cuando el trabajo esté aprobado, sin cambiar el precio.", ["contrato"]),
+        ("Pago lo acordado", "Reservo el dinero antes de empezar y lo libero cuando el trabajo esté aprobado.", ["contrato"]),
         ("Entrego solo lo necesario", "Nunca pido ni comparto claves del banco, del SII ni ClaveÚnica.", ["contrato", "datos"]),
         ("Cuido los datos de mis clientes", "Los comparto solo si puedo hacerlo. Si no, borro los nombres.", ["datos"]),
         ("Respeto al equipo", "Cuido sus datos y no le pido nada fuera del pedido.", ["contrato", "datos"]),

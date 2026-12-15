@@ -7,11 +7,18 @@ import streamlit as st
 from pantallas.comun import (S, area, clausulas, constancia, dato, datos, ejemplo, etiquetas, habilidad, ir, md, nombres,
                              persona, pesos, titulo, tomar)
 from pantallas.negocio import html_pedido
-from primer_paso import acuerdo, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, graficos, pedidos, reglas, word
+from primer_paso import acuerdo, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, graficos, pago, pedidos, reglas, word
 
 PESTANAS = {
     "oportunidades": ("Trabajos", ":material/search:"), "trabajo": ("En curso", ":material/task_alt:"),
     "cv": ("Mi CV", ":material/description:"), "evolucion": ("Mi avance", ":material/trending_up:"),
+}
+
+
+PUERTA = {
+    "Otro trabajo": "Se paga con boleta, igual que este.",
+    "Una práctica": "Pide a tu institución el convenio antes de partir.",
+    "Un contrato": "Revisa que incluya cotizaciones, horario y sueldo.",
 }
 
 
@@ -107,16 +114,18 @@ def oportunidades() -> None:
             etiquetas((area(pedido["area"]), ""), (f"Pyme de {d['pyme']['rubro'].lower()}", "gris"),
                       (d["pyme"]["verificada"], "verde"))
             st.subheader(pedido["titulo"])
-            pago = cifras.liquido(reglas.repartir_pago(pedido)["por_persona"], pedido["horas"] / 2)
+            cuenta = cifras.liquido(reglas.repartir_pago(pedido)["por_persona"], pedido["horas"] / 2)
             a, b, c = st.columns(3)
             with a:
-                dato(pesos(pago["liquido"]), "llegan a tu cuenta")
+                dato(pesos(cuenta["liquido"]), "llegan a tu cuenta")
             with b:
                 dato(f"{pedido['horas'] / 2:g}".replace(".", ",") + " horas", "de trabajo")
             with c:
                 dato(f"{pedidos.plazo(pedido)} días", "de plazo")
-            lineas = [f"**Las cuentas:** ganas {md(pesos(pago['bruto']))} y se descuentan {md(pesos(pago['retencion']))} "
-                      f"({porcentaje(pago['tasa'])}) por tu boleta de honorarios. Participar no te cuesta nada.",
+            lineas = [f"**Las cuentas:** ganas {md(pesos(cuenta['bruto']))} y se descuentan {md(pesos(cuenta['retencion']))} "
+                      f"({porcentaje(cuenta['tasa'])}) por tu boleta de honorarios. La pyme ya reservó el pago.",
+                      f"**Dónde:** en el negocio. Te devuelven el pasaje aparte, hasta {md(pesos(pago.TOPE_PASAJE))}."
+                      if pedido.get("presencial") else "**Dónde:** desde tu casa y a tu ritmo, sin horario fijo.",
                       f"**Ya sabes:** {nombres(sabe)}."]
             if aprende:
                 lineas.append(f"**Vas a aprender:** {nombres(aprende)}.")
@@ -301,12 +310,18 @@ def mi_avance() -> None:
                  f"({porcentaje(pagos[0]['tasa'])}) por tus boletas de honorarios.")
         st.write(f"Además, ayudaste a que una pyme deje de perder cerca de {md(pesos(recuperado))} al mes. Es una estimación.")
 
+        with st.expander("¿Cómo hago mi boleta?"):
+            st.markdown("- La emites en el sitio del SII, con tu propia clave. Nadie más debe usarla.\n"
+                        "- Si todavía no inicias actividades, quien paga puede emitir una **boleta de terceros**.\n"
+                        "- Si un negocio te exige horario y te da órdenes cada día, pide un contrato y avísale a tu guía.")
+
     ofertas = [t for t in trabajos if t["siguiente"]]
     if ofertas:
         with st.container(key="tarjeta-azul_ofertas"):
             st.subheader("Se te abrió una puerta")
             for t in ofertas:
-                st.write(f"Por tu trabajo en «{t['pedido']['titulo']}», la pyme quiere ofrecerte {t['siguiente'].lower()}.")
+                st.write(f"Por tu trabajo en «{t['pedido']['titulo']}», la pyme quiere ofrecerte {t['siguiente'].lower()}. "
+                         f"{PUERTA[t['siguiente']]}")
 
     with st.container(key="tarjeta_logros"):
         st.subheader("Reconocimientos")

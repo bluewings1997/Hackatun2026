@@ -35,7 +35,7 @@ def modelo():
 INICIALES = {
     "vista": "inicio", "paso_negocio": "contar", "pestana_joven": "oportunidades", "joven_id": "J01",
     "texto": "", "analisis": None, "pedidos": [], "pedido_n": 0, "ops": {}, "cerradas": 0,
-    "trato": 5, "verificacion": {}, "por_tomar": None, "cifras": {}, "acepta_pyme": False, "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
+    "trato": 5, "verificacion": {}, "por_tomar": None, "cifras": {}, "acepta_pyme": False, "modalidad": None, "presenciales": [], "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
 }
 
 
@@ -43,7 +43,7 @@ def iniciar() -> None:
     for clave, valor in INICIALES.items():
         if clave not in S:
             S[clave] = valor.copy() if isinstance(valor, (dict, list)) else valor
-    S.texto = S.texto  # Streamlit olvida los campos que no se muestran; así se conserva
+    S.texto, S.modalidad = S.texto, S.modalidad  # Streamlit olvida los campos que no se muestran; así se conserva
 
 
 def reiniciar() -> None:

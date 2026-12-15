@@ -138,7 +138,8 @@ Otros ingresos posibles: instituciones de educación que buscan prácticas con c
 
 ## 8. Reglas que protegen a ambas partes
 
-- **Sin trabajo gratis:** toda misión tiene pago, alcance y plazo.
+- **Sin trabajo gratis:** todo trabajo tiene pago, alcance y plazo. El dinero se reserva antes de empezar.
+- **Boleta o contrato:** si hay horario fijo, corresponde contrato. El viático solo devuelve gastos. El detalle está en [PRODUCT-BRIEF.md](PRODUCT-BRIEF.md).
 - **Sin claves:** nadie pide la clave del SII ni claves bancarias.
 - **Con revisión:** lo legal, tributario y contable no se entrega sin aprobación profesional.
 - **Sin representación judicial:** la Ley 18.120 permite a estudiantes desde tercer año y egresados comparecer solo en ciertos casos, y sanciona el ejercicio ilegal [11]. La plataforma se limita a ordenar, diagnosticar y preparar borradores.
@@ -146,11 +147,11 @@ Otros ingresos posibles: instituciones de educación que buscan prácticas con c
 - **Identidad:** se confirma antes del primer trabajo. No se usa ClaveÚnica, porque exige una habilitación legal que no tenemos [13].
 - **Evaluación mutua:** cada joven también evalúa a la pyme.
 
-**Tensión por resolver:** 82% de los jóvenes encuestados prefiere un contrato indefinido, aunque gane menos que en un trabajo informal [3]. Por eso la misión es un **puente hacia el empleo**, no el destino. Antes de un piloto hay que definir con asesoría laboral si corresponde contrato u honorarios, y revisar la ley sobre trabajadores de plataformas digitales.
+**Tensión por resolver:** 82% de los jóvenes encuestados prefiere un contrato indefinido, aunque gane menos que en un trabajo informal [3]. Por eso la misión es un **puente hacia el empleo**, no el destino. Al terminar, la pyme puede ofrecer una práctica o un contrato. Antes de un piloto, una persona de derecho laboral debe revisar la forma de pago.
 
 ## 9. Historias de usuario
 
-Las HU1 a HU10 están en el prototipo.
+Las HU1 a HU10 y la HU14 están en el prototipo.
 
 ### Pyme
 
@@ -212,6 +213,13 @@ Como joven que partió sin experiencia, quiero ver qué mejoré y con qué área
 - Distingue lo que ya sabía y ahora demuestro de lo que aprendí trabajando.
 - Para ser guía necesito 6 trabajos, 6 habilidades demostradas, 2 equipos acompañados y una evaluación de 4 o más sobre 5.
 
+**HU14. Recibir un pago justo y claro**
+Como joven que trabaja por primera vez, quiero saber cómo y cuándo me pagan, para no llevarme sorpresas.
+- El trabajo no parte si la pyme no reservó el dinero.
+- Veo cuánto gano, cuánto se descuenta y cuánto llega a mi cuenta.
+- Si debo ir al negocio, me devuelven el pasaje aparte.
+- Si la pyme necesita horario fijo, la app le indica que corresponde un contrato.
+
 ### Persona con poca costumbre de usar tecnología
 
 **HU11. Usar la app sin ayuda** (por validar con personas reales)
@@ -255,5 +263,10 @@ Rosa toca "No me prestan plata" → el agente divide el problema en cuatro → R
 14. [Ministerio de Hacienda: correcto uso de ClaveÚnica, agosto 2025](https://www.hacienda.cl/noticias-y-eventos/noticias/gobierno-digital-entrega-recomendaciones-para-un-correcto-uso-de-claveunica)
 15. [SII: retención de boletas de honorarios](https://www.sii.cl/destacados/boletas_honorarios/index.html). 15,25% en 2026, 16% en 2027 y 17% en 2028
 16. Textos leídos en Ley Chile: [Código Civil](https://www.bcn.cl/leychile/navegar?idNorma=172986), [Código Penal](https://www.bcn.cl/leychile/navegar?idNorma=1984), [Ley 19.628](https://www.bcn.cl/leychile/navegar?idNorma=141599), [Ley 19.799](https://www.bcn.cl/leychile/navegar?idNorma=196640), [Ley 21.719](https://www.bcn.cl/leychile/navegar?idNorma=1209272) y [Ley de Propiedad Industrial](https://www.bcn.cl/leychile/navegar?idNorma=1179684)
+17. Flexit: [condiciones para trabajadores](https://flexit.cl/cl/trabajar) y [origen en el grupo Falabella](https://flexit.cl/nosotros)
+18. [SII: oficio ordinario 377 de 2011, viáticos y honorarios](https://www.sii.cl/documentos/normativa_ddrr/2011/centro/ordinario377_6441.pdf)
+19. [ChileAtiende: boleta de prestación de servicios de terceros](https://www.chileatiende.gob.cl/fichas/12101-boleta-de-prestacion-de-servicios-de-terceros-electronica-bte)
+20. [Dirección del Trabajo: dictamen 594/37, 1 de diciembre de 2026](https://www.dt.gob.cl/legislacion/1624/w3-article-129983.html)
+21. [24horas: sueldo mínimo vigente, octubre 2026](https://www.24horas.cl/actualidad/economia/sueldo-minimo-salario-monto-reajuste). Falta confirmarlo en la Ley 21.830
 
 *Consultada solo a través de los resultados del buscador.

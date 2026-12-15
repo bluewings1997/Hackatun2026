@@ -10,8 +10,8 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from primer_paso import (acuerdo, agente, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, pedidos,
-                         reglas, viabilidad)
+from primer_paso import (acuerdo, agente, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, pago,
+                         pedidos, reglas, viabilidad)
 
 JOVENES, HABILIDADES = carga.cargar_jovenes(), carga.cargar_habilidades()
 SUB, GUIAS, PYME = carga.cargar_subproblemas(), carga.cargar_guias(), carga.cargar_pyme()
@@ -156,6 +156,23 @@ def test_el_pago_siempre_suma_el_total(clave):
     assert (p["validador"] > 0) is SUB[clave]["firma"]
 
 
+@pytest.mark.parametrize("clave", list(SUB))
+def test_todos_los_trabajos_superan_el_minimo_por_hora(clave):
+    assert pago.cumple_minimo(reglas.repartir_pago(SUB[clave])["por_persona"], SUB[clave]["horas"] / 2)
+
+
+def test_un_pago_bajo_no_se_publica():
+    assert pago.MINIMO_HORA == 3818
+    with pytest.raises(reglas.ReglaIncumplida, match="mínimo"):
+        reglas.publicar(pedido_claro(pago=30_000))
+
+
+def test_el_pasaje_se_paga_aparte():
+    pedido = pedido_claro(presencial=True)
+    assert pago.costo(pedido) == pedido["pago"] + 6_000
+    assert reglas.repartir_pago(pedido) == reglas.repartir_pago(pedido_claro()), "el pasaje no reemplaza ni cambia el pago"
+
+
 def test_sin_revision_ni_firma_ni_pago_no_se_avanza():
     op = reglas.publicar(pedido_claro())
     with pytest.raises(reglas.ReglaIncumplida, match="equipo"):
@@ -164,11 +181,16 @@ def test_sin_revision_ni_firma_ni_pago_no_se_avanza():
     with pytest.raises(reglas.ReglaIncumplida, match="identidad"):
         reglas.avanzar(op, reglas.EN_CURSO)
     op["verificadas"] = {"J01", "J03"}
+    op["reservado"] = True
     for quien in ("pyme", "J01", "J03", "guia"):
         acuerdo.aceptar(op, quien)
     with pytest.raises(reglas.ReglaIncumplida, match="acuerdo"):
         reglas.avanzar(op, reglas.EN_CURSO)  # falta el profesional que firma
     acuerdo.aceptar(op, "profesional")
+    op["reservado"] = False
+    with pytest.raises(reglas.ReglaIncumplida, match="reserve el pago"):
+        reglas.avanzar(op, reglas.EN_CURSO)
+    op["reservado"] = True
     for estado in (reglas.EN_CURSO, reglas.EN_REVISION):
         reglas.avanzar(op, estado)
     with pytest.raises(reglas.ReglaIncumplida):
@@ -371,6 +393,11 @@ def publicar_pedidos(app, texto=PROBLEMA, rechazar=()):
         tocar(app, f"pedido_listo_{t}")
     assert app.button(key="publicar").disabled, "primero acepta el acuerdo de reserva"
     app.checkbox(key="acepta_pyme").check().run()
+    app.session_state["modalidad"] = pago.HORARIO
+    app.run()
+    assert app.button(key="publicar").disabled, "con horario fijo corresponde un contrato"
+    app.session_state["modalidad"] = pago.RESULTADO
+    app.run()
     tocar(app, "publicar")
 
 
@@ -432,6 +459,24 @@ def test_terminar_todo_sirve_como_plan_b():
     tocar(app, "demo_joven")
     for pestana in ("trabajo", "cv", "evolucion", "oportunidades"):
         tocar(app, f"nav_{pestana}")
+
+
+def test_quien_necesita_horario_puede_preparar_un_contrato():
+    app = abrir()
+    tocar(app, "demo_negocio")
+    app.text_area(key="texto").set_value("Mi logo se ve antiguo")
+    tocar(app, "continuar_contar")
+    app.session_state["decide_imagen"] = "Sí, lo necesito"
+    app.run()
+    tocar(app, "confirmar_temas")
+    app.session_state["insumos_imagen"] = "Sí, lo tengo"
+    app.run()
+    tocar(app, "pedido_listo_imagen")
+    app.session_state["modalidad"] = pago.HORARIO
+    app.run()
+    tocar(app, "agregar_contratar")
+    assert [p["id"] for p in app.session_state["pedidos"]] == ["imagen", "contratar"]
+    assert "trabajador nuevo" in app.title[0].value
 
 
 @pytest.mark.parametrize("texto", ["Me demandaron por una deuda", "asdf qwer zxcv", "Necesito un electricista", "hola"])

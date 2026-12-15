@@ -6,7 +6,7 @@ import streamlit as st
 
 from pantallas.comun import (S, area, clausulas, con_signo, constancia, dato, datos, ejemplo, etiquetas, ir, md, modelo, pagar,
                              pasos, persona, pesos, titulo)
-from primer_paso import acuerdo, agente, cifras, evolucion, pedidos, reglas
+from primer_paso import acuerdo, agente, cifras, evolucion, pago, pedidos, reglas
 
 EJEMPLOS = {
     "No me prestan plata": "El banco me rechazó el crédito y tengo las facturas desordenadas. "
@@ -249,7 +249,9 @@ def aclarar() -> None:
 # ---------------------------------------------------------------- Resumen y publicación
 def publicar() -> None:
     for pedido in S.pedidos:
+        pedido["presencial"] = pedido["id"] in S.presenciales
         S.ops[pedido["id"]] = reglas.publicar(pedido)
+        S.ops[pedido["id"]]["reservado"] = True  # en la demo, el pago se reserva al publicar
         acuerdo.aceptar(S.ops[pedido["id"]], "pyme")
     S.pedidos = []
     ir("negocio", paso_negocio="avance")
@@ -276,7 +278,7 @@ def cuentas(claves: list[str], total: int) -> None:
         st.markdown("**Después de pagar, en un año te quedaría:**")
         for columna, (nombre, mejora) in zip(st.columns(3), cifras.ESCENARIOS.items()):
             with columna:
-                dato(con_signo(sum(cifras.resultado(e, sub[c]["pago"], mejora) for c, e in lista.items())), nombre.lower())
+                dato(con_signo(sum(cifras.resultado(e, 0, mejora) for e in lista.values()) - total), nombre.lower())
         mes = cifras.meses_para_recuperar(list(lista.values()), total)
         st.write("Si mejora la mitad, recuperas lo que pagaste en " + (f"{mes} {'mes' if mes == 1 else 'meses'}." if mes else "más de un año."))
         with st.expander("Cambiar estos números por los míos", icon=":material/edit:"):
@@ -291,9 +293,38 @@ def cuentas(claves: list[str], total: int) -> None:
         st.caption(nota)
 
 
+def forma_de_pago() -> bool:
+    """Una pregunta basta para saber si es un trabajo puntual o un empleo. Devuelve si se puede publicar."""
+    with st.container(key="tarjeta_pago"):
+        st.subheader("¿Cómo se paga?")
+        st.segmented_control("¿Necesitas que trabajen en un horario?", [pago.RESULTADO, pago.HORARIO], key="modalidad")
+        if S.modalidad == pago.HORARIO:
+            st.warning("**Eso es un empleo y necesita un contrato.** Con horario fijo y tus órdenes, una boleta no basta. "
+                       "Aquí solo publicamos trabajos por resultado.")
+            if "contratar" not in S.ops and all(p["id"] != "contratar" for p in S.pedidos):
+                st.button("Ayúdenme a preparar ese contrato", on_click=agregar_contratar, key="agregar_contratar",
+                          icon=":material/add:")
+        elif S.modalidad == pago.RESULTADO:
+            st.markdown("- **Pagas antes de empezar** y el dinero queda reservado.\n"
+                        "- **El equipo lo recibe** cuando la guía aprueba y tú recibes el trabajo.\n"
+                        "- **Cada joven entrega su boleta de honorarios.**")
+            st.pills("¿Deben ir a tu negocio en alguno? (opcional)", [p["id"] for p in S.pedidos], selection_mode="multi",
+                     key="presenciales", format_func=lambda c: datos()["subproblemas"][c]["titulo"])
+            st.caption(f"Si van, les devuelves el pasaje: hasta {md(pesos(pago.TOPE_PASAJE))} por persona, aparte de su pago.")
+    return S.modalidad == pago.RESULTADO
+
+
+def agregar_contratar() -> None:
+    """Quien necesita horario puede pedir ayuda para hacer bien ese contrato."""
+    S.pedidos.append(pedidos.redactar(datos()["subproblemas"]["contratar"], ""))
+    S.pedido_n, S.modalidad = len(S.pedidos) - 1, None
+    ir("negocio", paso_negocio="pedidos")
+
+
 def resumen() -> None:
     cantidad = len(S.pedidos)
-    total = sum(p["pago"] for p in S.pedidos)
+    pasajes = sum(2 * pago.TOPE_PASAJE for p in S.pedidos if p["id"] in S.presenciales)
+    total = sum(p["pago"] for p in S.pedidos) + pasajes
     titulo("Revisa antes de publicar", "Cada pedido será una oportunidad para dos jóvenes, con una guía que revisa su trabajo.")
     with st.container(key="tarjeta_resumen"):
         for pedido in S.pedidos:
@@ -301,11 +332,16 @@ def resumen() -> None:
             a.markdown(f"**{pedido['titulo']}**  \n{pedidos.plazo(pedido)} días de trabajo"
                        + (" · con firma profesional" if pedido["firma"] else ""))
             b.markdown(f"**{md(pesos(pedido['pago']))}**")
+        if pasajes:
+            a, b = st.columns([4, 1], vertical_alignment="center")
+            a.markdown("**Pasajes del equipo**  \nComo máximo, con comprobante")
+            b.markdown(f"**{md(pesos(pasajes))}**")
         st.divider()
         a, b = st.columns([4, 1], vertical_alignment="center")
         a.markdown("**Total**")
         b.markdown(f"**{md(pesos(total))}**")
     cuentas([p["id"] for p in S.pedidos], total)
+    por_resultado = forma_de_pago()
     with st.container(key="tarjeta_acuerdo"):
         st.subheader("Tu acuerdo de reserva")
         st.write("El equipo promete cuidar tu información. Tú también prometes algunas cosas:")
@@ -313,8 +349,8 @@ def resumen() -> None:
         acepta = st.checkbox("Leí el acuerdo y lo acepto", key="acepta_pyme")
     with st.container(horizontal=True):
         st.button(f"Publicar {cantidad} pedidos" if cantidad > 1 else "Publicar mi pedido", type="primary",
-                  on_click=publicar, icon=":material/check:", key="publicar", disabled=not acepta,
-                  help=None if acepta else "Primero acepta el acuerdo de reserva")
+                  on_click=publicar, icon=":material/check:", key="publicar", disabled=not (acepta and por_resultado),
+                  help=None if acepta and por_resultado else "Primero di cómo se trabaja y acepta el acuerdo de reserva")
         st.button("Volver", on_click=ir, args=("negocio",), kwargs={"paso_negocio": "pedidos"})
 
 
@@ -324,9 +360,6 @@ ESTADO_SIMPLE = {
     reglas.EN_REVISION: ("En revisión", ""), reglas.REVISADA: ("Falta la firma", ""),
     reglas.APROBADA: ("Listo para recibir", "verde"), reglas.CERRADA: ("Terminado", "verde"),
 }
-
-
-SIGUIENTE = ["Otro trabajo", "Una práctica", "Un contrato"]
 
 
 def guardar_siguiente(clave: str) -> None:
@@ -350,11 +383,11 @@ def cuentas_reales() -> None:
         st.subheader("Tus cuentas")
         a, b, c = st.columns(3)
         with a:
-            dato(pesos(sum(o["pedido"]["pago"] for o in cerradas.values())), "pagaste")
+            dato(pesos(sum(pago.costo(o["pedido"]) for o in cerradas.values())), "pagaste")
         with b:
             dato(pesos(sum(cifras.perdida_mensual(ejemplo(k)) * parte(o) for k, o in cerradas.items())), "dejas de perder al mes")
         with c:
-            dato(con_signo(sum(cifras.resultado(ejemplo(k), o["pedido"]["pago"], parte(o)) for k, o in cerradas.items())),
+            dato(con_signo(sum(cifras.resultado(ejemplo(k), pago.costo(o["pedido"]), parte(o)) for k, o in cerradas.items())),
                  "te quedaría en un año")
         st.caption("Estimamos que mejoró la mitad. Más abajo puedes decirnos cuánto mejoró de verdad." if sin_responder == len(cerradas)
                    else "Calculado con lo que nos contaste" + (" y una estimación para el resto." if sin_responder else "."))
@@ -417,7 +450,7 @@ def avance() -> None:
                     st.caption("Empieza cuando termine: " + ", ".join(S.ops[p]["pedido"]["titulo"].lower() for p in previos) + ".")
             with b:
                 if op["estado"] == reglas.APROBADA:
-                    st.button(f"Recibir y pagar {md(pesos(pedido['pago']))}", type="primary", key=f"pagar_{clave}",
+                    st.button(f"Recibir y liberar {md(pesos(pedido['pago']))}", type="primary", key=f"pagar_{clave}",
                               on_click=pagar, args=(clave,), help="Pago simulado")
                 else:
                     etiquetas(ESTADO_SIMPLE[op["estado"]])
@@ -426,7 +459,9 @@ def avance() -> None:
             if op["estado"] == reglas.CERRADA:
                 st.pills("¿Cuánto mejoró esto?", list(MEJORAS), key=f"mejora_{clave}", on_change=guardar_mejora, args=(clave,),
                          default=next((n for n, v in MEJORAS.items() if v == op["mejora"]), None))
-                st.pills("¿Quieres seguir con este equipo?", SIGUIENTE, key=f"siguiente_{clave}", default=op["siguiente"],
+                st.pills("¿Quieres seguir con este equipo?", list(pago.SIGUIENTE), key=f"siguiente_{clave}", default=op["siguiente"],
                          on_change=guardar_siguiente, args=(clave,))
+                if op["siguiente"]:
+                    st.caption(pago.SIGUIENTE[op["siguiente"]])
     st.button("Contar otro problema", on_click=ir, args=("negocio",),
               kwargs={"paso_negocio": "contar", "texto": ""}, icon=":material/add:")

@@ -20,7 +20,7 @@ Prototipo para el Desafío Hackathon Samsung 2026, línea 2: "Pymes que generan 
 2. **Un agente lo divide** en partes simples. Si duda, pregunta.
 3. **Rosa valida** cada parte y aclara su pedido con seis preguntas.
 4. **Ve sus cuentas:** cuánto pierde hoy, cuánto paga y qué le queda si mejora nada, la mitad o todo.
-5. **Cada pedido se vuelve un trabajo pagado** para dos jóvenes. Ambas partes aceptan un acuerdo de reserva.
+5. **Cada pedido se vuelve un trabajo pagado** para dos jóvenes. Rosa reserva el pago y ambas partes aceptan un acuerdo de reserva.
 6. **Una guía revisa.** Si el tema es legal, tributario o laboral, firma un profesional titulado.
 7. **Ambos evolucionan:** Camila suma habilidades y su CV Harvard crece. El negocio de Rosa queda más ordenado.
 
@@ -61,6 +61,7 @@ Pruebas y medición del agente:
 | Equipos | `primer_paso/equipos.py` | Evalúa todas las duplas: 60% crecimiento joven y 40% cobertura. No usa edad, nombre ni comuna |
 | Finanzas | `primer_paso/finanzas.py` | Gastos sin respaldo, flujo mensual y caja a 6 meses en dos escenarios |
 | Cuentas | `primer_paso/cifras.py` | Pérdida mensual, resultado a un año y pago líquido de cada joven |
+| Forma de pago | `primer_paso/pago.py` | Reglas, no IA: boleta si importa el resultado, contrato si hay horario, pasaje aparte y pago mínimo por hora |
 | Simulación | `primer_paso/viabilidad.py` | Proyecta 24 meses de formación de guías |
 
 **Resultado del agente**, con 382 frases ficticias y validación cruzada:

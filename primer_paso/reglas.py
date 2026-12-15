@@ -1,6 +1,6 @@
 """Reglas del producto: cómo avanza una oportunidad desde que se publica hasta que se paga."""
 
-from primer_paso import acuerdo, pedidos
+from primer_paso import acuerdo, pago, pedidos
 
 # La guía partió como aprendiz en la plataforma: enseña y revisa.
 # El validador es un profesional titulado: firma lo tributario y lo legal.
@@ -28,9 +28,12 @@ def publicar(pedido: dict) -> dict:
     """Un pedido claro se transforma en una oportunidad para un equipo joven."""
     if not pedidos.esta_claro(pedido):
         raise ReglaIncumplida("El pedido todavía no está claro")
+    if not pago.cumple_minimo(repartir_pago(pedido)["por_persona"], pedido["horas"] / 2):
+        raise ReglaIncumplida("El pago por hora es menor que el mínimo")
     return {"pedido": pedido, "estado": PUBLICADA, "lidera": None, "apoya": None,
             "demostradas": {}, "comentario": "", "corregido": False, "firmado": False,
-            "verificadas": set(), "acuerdos": {}, "fecha": "", "siguiente": None, "mejora": None}
+            "verificadas": set(), "acuerdos": {}, "fecha": "", "siguiente": None, "mejora": None,
+            "reservado": False}
 
 
 def avanzar(oportunidad: dict, nuevo: str, *, pagado: bool = False) -> None:
@@ -42,6 +45,8 @@ def avanzar(oportunidad: dict, nuevo: str, *, pagado: bool = False) -> None:
         raise ReglaIncumplida("Falta el equipo")
     if nuevo == EN_CURSO and not {oportunidad["lidera"], oportunidad["apoya"]} <= oportunidad["verificadas"]:
         raise ReglaIncumplida("Falta confirmar la identidad de una persona del equipo")
+    if nuevo == EN_CURSO and not oportunidad["reservado"]:
+        raise ReglaIncumplida("Falta que la pyme reserve el pago")
     if nuevo == EN_CURSO and acuerdo.faltan(oportunidad):
         raise ReglaIncumplida("Falta aceptar el acuerdo de reserva")
     if nuevo == APROBADA and oportunidad["pedido"]["firma"] and not oportunidad["firmado"]:

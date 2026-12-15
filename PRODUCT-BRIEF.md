@@ -108,6 +108,8 @@ Todas las metas son propuestas por calibrar.
 6. El CV no muestra el nombre ni las cifras de la pyme, y cada joven decide con quién lo comparte.
 7. Nadie ve información de la pyme sin identidad confirmada y acuerdo de reserva aceptado.
 8. Toda cuenta de ganancia muestra también el caso en que se pierde lo pagado.
+9. Ningún trabajo parte sin el pago reservado ni paga menos de $3.818 por hora.
+10. Si la pyme necesita horario fijo, no se publica: corresponde un contrato.
 
 **Estados de un trabajo:**
 
@@ -148,21 +150,46 @@ La identidad no prueba antecedentes ni capacidades. Para eso están la guía, la
 - Si el trabajo corresponde a honorarios o contrato, y si se aplica la ley de trabajadores de plataformas digitales.
 - Si conviene firma electrónica avanzada en los trabajos con información sensible, porque prueba más que un clic.
 
-## 7. Riesgos
+## 7. Cómo se paga
+
+**La regla:** boleta para trabajos por resultado, contrato si hay horario, y viático solo para devolver gastos.
+
+| Caso | Forma de pago | En la app |
+|---|---|---|
+| Trabajo puntual, sin horario ni jefatura | Boleta de honorarios. Retención de 15,25% en 2026 [15] | Camino principal |
+| Horario fijo, órdenes o continuidad | Contrato de trabajo, por días o jornada parcial | No se publica. Ofrece ayuda para preparar el contrato |
+| Práctica exigida por la carrera | Convenio. La pyme da colación y movilización, o un monto equivalente | Opción al terminar |
+| Deben ir al negocio | Boleta más devolución del pasaje, hasta $3.000 por persona | Se suma aparte |
+
+**Flexit**, la app del grupo Falabella, ofrece contrato, cotizaciones y pago semanal [17]. Calza con turnos que tienen horario. Nosotros entregamos un resultado, por eso partimos con boleta y pasamos a contrato cuando la pyme quiere continuidad.
+
+**Por qué el viático no reemplaza el pago:** cubre traslado, comida o alojamiento, no trabajo. En un oficio sobre honorarios en el Estado, el SII lo trató como un "honorario adicional" [18].
+
+**Recorrido del dinero:** Rosa reserva el pago → la guía aprueba → el profesional firma → Rosa recibe el trabajo → se paga a cada persona contra su boleta. Quien no ha iniciado actividades puede usar una boleta de terceros, que emite quien paga [19].
+
+**Pago mínimo por hora:** $553.553 ÷ 174 + 20% = $3.818. Es la fórmula que rige para las plataformas digitales [20], con el sueldo mínimo informado por la prensa [21]. Nuestros trabajos pagan entre $5.688 y $6.562 por hora, antes del descuento.
+
+**Lo que falta resolver:**
+- La ley presume un contrato si en los hechos hay subordinación, aunque exista boleta (Código del Trabajo, arts. 7 y 8).
+- El dictamen 594/37 del 1-12-2026 reinterpretó la ley de plataformas digitales. No aclara si alcanza a trabajos profesionales a distancia.
+- Para guardar dinero de terceros conviene usar un proveedor de pagos autorizado. No lo hemos investigado.
+
+## 8. Riesgos
 
 | Riesgo | Probabilidad | Impacto | Qué hacer |
 |---|---|---|---|
 | La pyme no paga | Alta | Alto | Preguntar precio hoy. Alternativa: primera misión financiada por una institución |
-| No hay suficientes guías | Media | Alto | Formarlos desde adentro (ver sección 9) y partir con unos 4 externos |
+| No hay suficientes guías | Media | Alto | Formarlos desde adentro (ver sección 10) y partir con unos 4 externos |
 | No hay profesionales que firmen | Alta | Alto | Acuerdos con instituciones de educación. Formar guías no resuelve este punto |
 | Se usa como trabajo barato | Media | Alto | Pago mínimo, alcance cerrado y evaluación a la pyme |
 | Error legal o tributario | Media | Alto | Revisión profesional obligatoria y límites claros |
 | El CV comprobable no pesa al contratar | Media | Alto | Mostrarlo hoy a alguien que contrate |
 | "Esto ya existe" | Alta | Medio | Mostrar cómo se divide el problema y explicar la diferencia con JobPlace |
 | Las cuentas se leen como promesa | Media | Alto | Mostrar siempre el caso en que se pierde lo pagado |
+| Una boleta esconde un empleo | Media | Alto | Pregunta por el horario antes de publicar y revisión laboral |
 | Se filtra información de la pyme | Media | Alto | Acuerdo, datos mínimos y sin nombres de clientes |
 
-## 8. Validación rápida
+## 9. Validación rápida
 
 | Preguntar a | Pregunta | Señal para seguir |
 |---|---|---|
@@ -172,7 +199,7 @@ La identidad no prueba antecedentes ni capacidades. Para eso están la guía, la
 
 Son muy pocas respuestas para probar el modelo, pero sirven para detectar un problema grave y para contar en el pitch qué aprendieron.
 
-## 9. Viabilidad de la gamificación
+## 10. Viabilidad de la gamificación
 
 **Veredicto: viable, si la ruta termina en un rol pagado.** Los puntos por sí solos no sostienen el modelo. Que alguien sin experiencia pueda llegar a enseñar, sí le da sentido.
 
@@ -196,4 +223,4 @@ Son muy pocas respuestas para probar el modelo, pero sirven para detectar un pro
 - Crecer demasiado rápido lo rompe: con 10% de aumento mensual, no se sostiene en 24 meses.
 - **Punto débil:** con pedidos de $60.000 a $80.000, la guía y el profesional reciben entre $6.000 y $8.000 cada uno por trabajo. Es probable que no alcance. Opciones: subir el precio, agrupar pedidos o que una institución aporte esas horas.
 
-Son supuestos, no predicciones. Se pueden cambiar en el menú Demo, "¿Se sostiene el modelo?". Las fuentes [13] y [14] están en [conceptualizacion_e_historias.md](conceptualizacion_e_historias.md).
+Son supuestos, no predicciones. Se pueden cambiar en el menú Demo, "¿Se sostiene el modelo?". Las fuentes [13] a [21] están en [conceptualizacion_e_historias.md](conceptualizacion_e_historias.md).
