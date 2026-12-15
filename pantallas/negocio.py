@@ -66,7 +66,8 @@ def contar() -> None:
         if S.aviso:
             st.warning(S.aviso)
         st.button("Continuar", type="primary", on_click=analizar, icon=":material/arrow_forward:", key="continuar_contar")
-    st.caption("Si prefieres hablar, en Windows presiona las teclas Windows y H: el computador escribirá por ti.")
+    st.caption("Si prefieres hablar, toca el micrófono de tu teclado en el celular. En Windows, presiona las teclas Windows y H.")
+    st.caption("Esta es una demostración: no escribas nombres, RUT, teléfonos ni claves.")
 
     with st.expander("Prefiero elegir de una lista"):
         sub = datos()["subproblemas"]

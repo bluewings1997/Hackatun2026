@@ -112,7 +112,14 @@ label p { font-size:1rem !important; }
 .cuentas b { color:#000; font-weight:600; } .cuentas td:last-child { text-align:right; white-space:nowrap; padding-left:1rem; color:#000; }
 @media (prefers-reduced-motion:reduce) { [class*="st-key-tarjeta_entrada"] { transition:none; } }
 @media (max-width:640px) { h1 { font-size:1.8rem !important; } .dolores > div { grid-template-columns:1fr; } .dolores .ayuda { margin-top:.3rem; } .cv { padding:1rem; } .ruta { flex-wrap:wrap; } .ruta div { flex:1 1 40%; }
-  .st-key-navegacion { border-radius:26px; } }
+  .st-key-navegacion { border-radius:26px; }
+  /* En el celular, el menú cabe en una línea: el texto queda solo para lectores de pantalla */
+  [data-testid="stMainBlockContainer"] { padding:.6rem 1rem 3rem; } [class*="st-key-tarjeta"] { padding:1.2rem 1.2rem; border-radius:22px; }
+  .st-key-barra { flex-wrap:nowrap !important; gap:0 !important; padding-bottom:.2rem; margin-bottom:.3rem; }
+  .st-key-barra > div:first-child { flex:1 1 auto !important; min-width:0; }
+  .st-key-barra :is(.stButton,.stPopover) button { width:3rem; min-width:3rem; min-height:3rem; padding:0; }
+  .st-key-barra button [data-testid="stMarkdownContainer"] { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .st-key-barra [data-testid="stPopoverButton"] > div > div:last-child { display:none; } }
 </style>
 """
 
