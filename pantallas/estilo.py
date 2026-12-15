@@ -62,6 +62,12 @@ label p { font-size:1rem !important; }
 .st-key-procesando > :not(:has([data-testid="stSpinner"])) { display:none !important; } .st-key-procesando [data-testid="stSpinner"] i, .st-key-procesando [data-testid="stSpinnerIcon"] { border-color:#ffffff55 !important; border-top-color:#fff !important; }
 .st-key-procesando p { font-size:1.1rem; }
 .reparto { display:flex; gap:3px; margin:.4rem 0 1rem; } .reparto i { height:1.1rem; border-radius:6px; background:#c9d1ee; } .reparto i.propia { background:var(--azul); }
+.ficha { display:grid; grid-template-columns:13rem 1fr; gap:1.4rem; background:linear-gradient(150deg,#1428a0,#0a1550); color:#fff; border-radius:22px; padding:1.4rem; }
+.ficha-total { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:.2rem; border-right:1px solid #ffffff33; padding-right:1.2rem; }
+.ficha-total b { font-size:4.4rem; line-height:1; } .ficha-total strong { font-size:1.3rem; margin-top:.5rem; } .ficha-total em { font-style:normal; background:#fff; color:#1428a0; font-weight:700; border-radius:999px; padding:.2rem .8rem; margin-top:.6rem; font-size:.9rem; }
+.ficha-datos { display:grid; grid-template-columns:1fr 1fr; gap:1rem 1.4rem; } .ficha-datos div { display:grid; grid-template-columns:1fr auto; align-items:baseline; }
+.ficha-datos b { font-size:1.5rem; } .ficha-datos i { grid-column:1/-1; height:.5rem; border-radius:9px; background:#ffffff33; overflow:hidden; } .ficha-datos u { display:block; height:100%; background:#7ee2b0; border-radius:9px; } .ficha-datos small { grid-column:1/-1; opacity:.85; font-size:.85rem; }
+@media (max-width:640px) { .ficha { grid-template-columns:minmax(0,1fr); padding:1.1rem; } .ficha-total { border-right:0; border-bottom:1px solid #ffffff33; padding:0 0 1rem; } .ficha-datos { grid-template-columns:minmax(0,1fr); gap:.8rem; } }
 .marca { font-size:1.35rem; font-weight:800; letter-spacing:-.02em; color:var(--azul); line-height:2.5rem; white-space:nowrap; }
 .st-key-navegacion { max-width:760px; margin:0 auto; background:#fff; border-radius:999px; padding:.35rem; box-shadow:0 2px 14px rgba(0,0,0,.12); }
 .st-key-navegacion .stButton button { border:none; min-height:3rem; padding:.2rem .4rem; background:transparent; }

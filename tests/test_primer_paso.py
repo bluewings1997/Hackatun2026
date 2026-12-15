@@ -11,7 +11,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from primer_paso import (acuerdo, agente, asistente_ia, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, gemini, pago,
-                         pedidos, presupuesto, reglas, viabilidad, voz)
+                         metas, pedidos, presupuesto, reglas, viabilidad, voz)
 
 JOVENES, HABILIDADES = carga.cargar_jovenes(), carga.cargar_habilidades()
 SUB, GUIAS, PYME = carga.cargar_subproblemas(), carga.cargar_guias(), carga.cargar_pyme()
@@ -683,7 +683,6 @@ def test_quien_prueba_la_app_ve_cambiar_el_cv_al_instante(joven):
     app = abrir()
     app.session_state["joven_id"] = joven
     tocar(app, "demo_cv")
-    tocar(app, "ver_ejemplo_cv")
     assert not app.exception
     assert any("Qué cambió en tu CV" in s.value for s in app.subheader)
 
@@ -699,3 +698,34 @@ def test_la_portada_explica_como_gana_dinero():
     assert any("¿Cómo gana dinero" in s.value for s in app.subheader)
     r = reglas.repartir_pago({"pago": 100_000, "firma": True})
     assert r["plataforma"] == 15_000 and r["por_persona"] * 2 + r["guia"] + r["validador"] + r["plataforma"] == 100_000
+
+
+@pytest.mark.parametrize("joven", list(JOVENES))
+def test_ninguna_pantalla_se_ve_vacia(joven):
+    app = abrir()
+    app.session_state["joven_id"] = joven
+    tocar(app, "demo_comprobar")
+    tocar(app, "codigo_ejemplo_0")
+    assert not app.error
+    for vista in ("demo_guia", "demo_joven", "nav_trabajo", "nav_evolucion"):
+        tocar(app, vista)
+    assert any("ficha-total" in h.proto.body for h in app.get("html"))
+
+
+def test_los_ejemplos_desaparecen_al_publicar_un_pedido_propio():
+    app = abrir()
+    tocar(app, "demo_joven")
+    assert app.session_state["con_ejemplos"] == "J01"
+    publicar_pedidos(app)
+    assert not app.session_state["con_ejemplos"]
+    assert {o["estado"] for o in app.session_state["ops"].values()} == {reglas.PUBLICADA}
+
+
+def test_ficha_y_metas():
+    camila, pide = JOVENES["J01"], ["facturas", "planillas", "flujo_caja"]
+    t = {"habilidades": {"facturas"}, "rol": "Lidera", "recomendacion": "Bien"}
+    antes, ahora = metas.ficha(camila, [], pide), metas.ficha(camila, [t], pide)
+    assert antes["tecnicas"] == {"facturas": 40, "planillas": 40, "flujo_caja": 0}
+    assert ahora["tecnicas"]["facturas"] == 70 and antes["total"] < ahora["total"] <= metas.ficha(camila, [t] * 9, pide)["total"] <= 99
+    r = metas.crecer(1_500_000, 8_000, 2, 12)
+    assert r["meta"] == 3_000_000 and r["compras_dia"] == 7 and round(r["por_mes"], 3) == 0.059

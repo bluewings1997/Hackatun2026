@@ -6,7 +6,7 @@ from html import escape
 
 import streamlit as st
 
-from primer_paso import acuerdo, agente, asistente_ia, carga, cifras, confianza, equipos, finanzas, reglas, word
+from primer_paso import acuerdo, agente, asistente_ia, carga, cifras, confianza, equipos, finanzas, pedidos, reglas, word
 
 S = st.session_state
 
@@ -60,7 +60,7 @@ INICIALES = {
     "vista": "inicio", "paso_negocio": "contar", "pestana_joven": "oportunidades", "joven_id": "J01",
     "texto": "", "analisis": None, "pedidos": [], "pedido_n": 0, "ops": {}, "cerradas": 0,
     "trato": 5, "verificacion": {}, "por_tomar": None, "cifras": {}, "topes": {}, "acepta_pyme": False,
-    "modalidad": None, "charla": [], "linea": "", "turno_voz": 0, "presenciales": [], "volver_a": "inicio", "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
+    "modalidad": None, "charla": [], "linea": "", "con_ejemplos": "", "turno_voz": 0, "presenciales": [], "volver_a": "inicio", "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
 }
 
 
@@ -270,3 +270,39 @@ def completar_demo() -> None:
                 confianza.recomendar(op, confianza.FRASES[:2], "", d["pyme"])
     S.cambios += 1
     S.menu_demo = False
+
+
+def cargar_ejemplos() -> None:
+    """Para que nada se vea vacío: trabajos terminados, en curso, en revisión y publicados. Se borran al publicar uno propio."""
+    d, yo = datos(), S.joven_id
+    S.ops, S.con_ejemplos = {}, yo
+    S.verificacion.setdefault(yo, confianza.confirmar())
+    libres = [t for t, s in d["subproblemas"].items() if not s["necesita"]]
+    armar = lambda t, **con: equipos.armar_equipos(d["jovenes"], d["subproblemas"][t], d["habilidades"], **con)
+    mios = [t for t in libres if armar(t, con=yo)]
+    listos, en_curso = mios[:max(1, min(2, len(mios) - 1))], mios[2:3] if len(mios) > 2 else mios[1:2]
+    otros = [t for t in libres if t not in listos + en_curso]
+    for n, tema in enumerate([*listos, *en_curso, *otros[:4]]):
+        pedido = pedidos.redactar(d["subproblemas"][tema], "")
+        pedido.update(tiene_insumos=True, presencial=False)
+        op = S.ops[tema] = reglas.publicar(pedido)
+        op["reservado"] = True
+        acuerdo.aceptar(op, "pyme")
+        if tema in otros[1:]:
+            continue  # queda publicado, para postular
+        propio = tema not in otros
+        if propio:
+            acuerdo.aceptar(op, yo)
+        equipo = armar(tema, con=yo) if propio else [e for e in armar(tema) if yo not in (e["lidera"], e["apoya"])]
+        if not equipo:
+            continue
+        tomar(tema, equipo[0])
+        if tema in en_curso:
+            continue
+        reglas.avanzar(op, reglas.EN_REVISION)
+        if tema in listos:
+            aprobar(tema, demostradas_sugeridas(op))
+            if op["estado"] == reglas.REVISADA:
+                firmar(tema)
+            pagar(tema)
+            confianza.recomendar(op, confianza.FRASES[:2], "", d["pyme"])

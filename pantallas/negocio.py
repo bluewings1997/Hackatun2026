@@ -6,7 +6,7 @@ import streamlit as st
 
 from pantallas.comun import (S, area, clausulas, con_signo, constancia, dato, datos, ejemplo, etiquetas, ir, md, modelo, pagar,
                              dividir, pasos, persona, pesos, titulo)
-from primer_paso import (acuerdo, agente, asistente_ia, cifras, confianza, evolucion, pago, pedidos, presupuesto,
+from primer_paso import (acuerdo, agente, asistente_ia, cifras, confianza, evolucion, metas, pago, pedidos, presupuesto,
                          reglas, voz)
 
 EJEMPLOS = {
@@ -213,6 +213,8 @@ def pedir_presupuesto(tema: str) -> None:
 
 
 def confirmar() -> None:
+    if S.con_ejemplos:  # lo que publica la persona reemplaza a los ejemplos
+        S.ops, S.con_ejemplos = {}, ""
     S.pedidos = [redactar(t) for t in S.analisis.temas if S.get(f"decide_{t}") == SI and t not in S.ops]
     S.pedido_n = 0
     ir("negocio", paso_negocio="pedidos" if S.pedidos else "avance")
@@ -546,6 +548,36 @@ def barra_area(nombre: str, antes: int, ahora: int) -> str:
             f'<b style="width:{ahora}%"></b>' + (f'<i style="width:{antes}%"></i>' if ahora != antes else "") + "</div></div>")
 
 
+def meta_negocio(salud: dict[str, int]) -> None:
+    """Qué quiere lograr el negocio, qué significa en el día a día y qué ordenar primero."""
+    d = datos()
+    with st.container(key="tarjeta_meta"):
+        st.subheader("¿Cuál es tu meta?")
+        meta = st.pills("Meta", list(metas.METAS_PYME), default="Duplicar mis ventas", required=True, key="meta_pyme",
+                        label_visibility="collapsed")
+        veces, claves = metas.METAS_PYME[meta]
+        if veces:
+            a, b, c = st.columns(3)
+            ventas = a.number_input("Vendes al mes ($)", 100_000, 100_000_000, 1_500_000, 100_000, key="meta_ventas")
+            compra = b.number_input("Compra promedio ($)", 500, 5_000_000, 8_000, 500, key="meta_compra")
+            meses = c.number_input("Plazo en meses", 3, 36, 12, key="meta_meses")
+            r = metas.crecer(ventas, compra, veces, meses)
+            a, b, c = st.columns(3)
+            with a:
+                dato(pesos(r["meta"]), "al mes es tu meta")
+            with b:
+                dato(f"+{r['compras_dia']}", "ventas más cada día")
+            with c:
+                dato(f"{r['por_mes']:.1%}".replace(".", ","), "de crecimiento cada mes")
+        st.markdown("**Qué conviene ordenar para llegar**")
+        st.html("".join(barra_area(d["pyme"]["areas"][c]["nombre"], salud[c], salud[c]) for c in claves))
+        peor = min(claves, key=salud.get)
+        ayudan = [s["titulo"] for t, s in d["subproblemas"].items() if s["area"] == peor and t not in S.ops][:2]
+        if ayudan:
+            st.markdown(f"**Parte por {area(peor).lower()}:** {' o '.join(x.lower() for x in ayudan)}.")
+        st.caption("Es una guía para decidir, no una promesa de ventas.")
+
+
 def avance() -> None:
     d = datos()
     pyme = d["pyme"]
@@ -579,6 +611,8 @@ def avance() -> None:
             st.markdown(f"**Etapa:** {r['nivel_ahora']}{cambio}")
             st.caption("Mide qué tan ordenado está tu negocio, no cuánto vende.")
         cuentas_reales()
+
+    meta_negocio(r["salud_ahora"])
 
     st.header("Tus pedidos")
     for clave, op in S.ops.items():

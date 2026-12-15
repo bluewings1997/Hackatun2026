@@ -8,7 +8,7 @@ import streamlit as st
 from pantallas.comun import (S, area, cita, clausulas, completar_demo, constancia, dato, datos, ejemplo, etiquetas, habilidad, ir, md, nombres,
                              persona, pesos, titulo, tomar)
 from pantallas.negocio import html_pedido
-from primer_paso import acuerdo, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, graficos, pago, pedidos, reglas, word
+from primer_paso import acuerdo, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, graficos, metas, pago, pedidos, reglas, word
 
 PESTANAS = {
     "oportunidades": ("Trabajos", ":material/search:"), "trabajo": ("En curso", ":material/task_alt:"),
@@ -329,6 +329,37 @@ def mi_cv() -> None:
 
 
 # ---------------------------------------------------------------- Evolución
+def ficha_puesto(joven: dict, trabajos: list[dict]) -> None:
+    """Ficha de 0 a 99 para el puesto al que aspira: cómo llegó, cómo está y qué le falta."""
+    d = datos()
+    opciones = metas.puestos(d["equivalencias"], d["subproblemas"])
+    nombres_puestos = list(opciones)
+    with st.container(key="tarjeta_puesto"):
+        st.subheader("Tu ficha para el puesto que quieres")
+        meta = st.selectbox("¿A qué puesto aspiras?", nombres_puestos, key=f"puesto_{S.joven_id}",
+                            index=nombres_puestos.index(metas.puesto_sugerido(joven, opciones)))
+        antes, ahora = metas.ficha(joven, [], opciones[meta]), metas.ficha(joven, trabajos, opciones[meta])
+        pares = [(habilidad(h), antes["tecnicas"][h], v) for h, v in ahora["tecnicas"].items()]
+        pares += [(n, antes["otras"][n], v) for n, v in ahora["otras"].items()]
+        subio = ahora["total"] - antes["total"]
+        st.html(f'<div class="ficha"><div class="ficha-total"><b>{ahora["total"]}</b><span>de 99</span>'
+                f'<strong>{escape(joven["nombre"])}</strong><span>{escape(meta)}</span>'
+                + (f'<em>+{subio} desde que llegó</em>' if subio else "") + '</div><div class="ficha-datos">'
+                + "".join(f'<div><span>{escape(n)}</span><b>{v}</b><i><u style="width:{v}%"></u></i>'
+                          f'<small>{f"antes {a}" if a != v else "sin cambios"}</small></div>' for n, a, v in pares) + "</div></div>")
+        if ahora["falta"]:
+            falta = ahora["falta"][0]
+            ayuda = next((s["titulo"] for t, s in d["subproblemas"].items() if falta in s["habilidades"]), "")
+            st.markdown(f"**Tu próximo paso:** demostrar «{habilidad(falta).lower()}». Te sirve un trabajo como «{ayuda}».")
+            st.button("Ver trabajos", on_click=ir, args=("joven",), kwargs={"pestana_joven": "oportunidades"}, key="ver_trabajos_meta")
+        else:
+            st.markdown("**Ya demostraste las habilidades de este puesto.** Descarga tu CV y sigue sumando experiencia y liderazgo.")
+        with st.expander("¿Cómo se calcula?"):
+            st.write("Solo suma lo que tiene respaldo: conocer una habilidad vale 40, demostrarla 70 y cada trabajo más, 15. "
+                     "Las habilidades del puesto pesan 70%. Experiencia, liderazgo y recomendaciones pesan 30%.")
+            st.caption("Mide evidencia, no a la persona. Solo la ves tú. Los pesos son una propuesta que falta validar.")
+
+
 def mi_avance() -> None:
     d, joven, trabajos = datos(), yo(), mis_trabajos()
     r = evolucion.avance_joven(joven, trabajos)
@@ -345,7 +376,8 @@ def mi_avance() -> None:
         f'<div class="{"actual" if i == actual else "pasado" if i < actual else ""}">{n}'
         f'<small>{"Estás aquí" if i == actual else "Superado" if i < actual else "Más adelante"}</small></div>'
         for i, n in enumerate(orden)) + "</div>")
-    st.caption(r["siguiente"])
+    st.caption(r["siguiente"].replace("misión", "trabajo").replace("misiones", "trabajos"))
+    ficha_puesto(joven, trabajos)
     if not trabajos:
         return
 

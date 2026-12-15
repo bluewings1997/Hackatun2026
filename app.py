@@ -120,13 +120,16 @@ def dolores() -> None:
 
 def comprobar() -> None:
     """Para quien contrata: si el trabajo es real, a qué se parece en su empresa y qué falta por ver."""
-    titulo("¿Es real lo que dice este CV?", "Escribe el código que aparece junto a cada trabajo.")
+    titulo("¿Es real lo que dice este CV?", "Escribe el código que aparece junto a cada trabajo del CV.")
     with st.container(key="tarjeta_comprobar"):
         texto = st.text_input("Código", key="codigo", placeholder="PP-XXXX-XXXX")
-        terminado = next((op for op in S.ops.values() if op["estado"] == reglas.CERRADA), None)
-        if not texto and terminado:
-            st.button("Usar un código de ejemplo", on_click=ir, args=("comprobar",), key="codigo_ejemplo",
-                      kwargs={"codigo": confianza.codigo(terminado, terminado["lidera"])})
+        terminados = [op for op in S.ops.values() if op["estado"] == reglas.CERRADA]
+        if not texto and terminados:
+            st.markdown("**¿No tienes un código? Prueba con uno de estos trabajos:**")
+            for n, op in enumerate(terminados[:3]):
+                quien = S.joven_id if S.joven_id in (op["lidera"], op["apoya"]) else op["lidera"]
+                st.button(f"{persona(quien)} · {op['pedido']['titulo']}", on_click=ir, args=("comprobar",),
+                          key=f"codigo_ejemplo_{n}", icon=":material/verified:", kwargs={"codigo": confianza.codigo(op, quien)})
     encontrado = confianza.buscar(texto, S.ops) if texto else None
     if encontrado:
         trabajo_comprobado(*encontrado)
@@ -173,8 +176,9 @@ def barra() -> None:
 
 def recorrido() -> None:
     """Guía para quien prueba la app: la historia en cinco pasos, con el que sigue destacado."""
-    estados = {op["estado"] for op in S.ops.values()}
-    hechos = [bool(S.ops), bool(estados - {reglas.PUBLICADA}), bool(estados & {reglas.REVISADA, reglas.APROBADA, reglas.CERRADA})]
+    propios = {} if S.con_ejemplos else S.ops  # los ejemplos no cuentan como avance
+    estados = {op["estado"] for op in propios.values()}
+    hechos = [bool(propios), bool(estados - {reglas.PUBLICADA}), bool(estados & {reglas.REVISADA, reglas.APROBADA, reglas.CERRADA})]
     hechos.append(reglas.CERRADA in estados)
     sigue = hechos.index(False) if False in hechos else 4
     en_curso = bool(estados - {reglas.PUBLICADA, reglas.CERRADA})  # si ya tomó un trabajo, vuelve a él
@@ -212,6 +216,10 @@ comun.iniciar()
 estilo.aplicar(S.letra_grande)
 barra()
 leer_secrets()
+if S.vista in ("joven", "guia", "comprobar") and (not S.ops or S.con_ejemplos not in ("", S.joven_id)):
+    comun.cargar_ejemplos()
+if S.con_ejemplos and S.vista in ("joven", "guia", "comprobar"):
+    st.caption("Estás viendo trabajos de ejemplo, con datos ficticios. Se borran cuando publicas un pedido como negocio.")
 {"inicio": inicio, "negocio": negocio.pantalla, "joven": joven.pantalla, "guia": guia.pantalla,
  "viabilidad": guia.modelo_sostenible, "comprobar": comprobar}[S.vista]()
 if S.vista == "joven":
