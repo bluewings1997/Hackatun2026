@@ -297,6 +297,10 @@ def cargar_ejemplos() -> None:
         if not equipo:
             continue
         tomar(tema, equipo[0])
+        op["mensajes"] = [
+            {"quien": op["lidera"], "texto": "Hola, ya partimos con tu pedido. ¿Nos mandas lo que tengas hasta ahora?"},
+            {"quien": "pyme", "texto": "Claro, les dejo las fotos. Perdonen el desorden."},
+            {"quien": "guia", "texto": "Partan por lo más reciente. Reviso el primer avance el jueves."}]
         if tema in en_curso:
             continue
         reglas.avanzar(op, reglas.EN_REVISION)
@@ -306,3 +310,35 @@ def cargar_ejemplos() -> None:
                 firmar(tema)
             pagar(tema)
             confianza.recomendar(op, confianza.FRASES[:2], "", d["pyme"])
+
+
+# ---------------------------------------------------------------- Conversación
+def participantes(op: dict) -> dict[str, str]:
+    d = datos()
+    return {"pyme": f"{d['pyme']['persona']} (negocio)", op["lidera"]: f"{persona(op['lidera'])} (lidera)",
+            op["apoya"]: f"{persona(op['apoya'])} (apoya)", "guia": f"{d['guias'][op['pedido']['area']]['nombre']} (guía)"}
+
+
+def mandar(clave: str, quien: str, campo: str) -> None:
+    """Guarda el mensaje sin correos, teléfonos ni RUT: todo el trato queda dentro de la app."""
+    texto = asistente_ia.limpiar(S.get(campo) or "")
+    if texto:
+        S.ops[clave].setdefault("mensajes", []).append({"quien": quien, "texto": texto[:300]})
+        S[campo] = ""
+
+
+def conversacion(clave: str, quien: str) -> None:
+    """Un solo chat por trabajo, que comparten el negocio, los dos jóvenes y la guía."""
+    op = S.ops[clave]
+    if not op["lidera"]:
+        return
+    gente, mensajes = participantes(op), op.get("mensajes", [])
+    with st.expander(f"Conversar con el equipo ({len(mensajes)})", icon=":material/forum:", expanded=bool(mensajes) and quien != "guia"):
+        st.caption("Participan " + ", ".join(gente.values()) + ".")
+        st.html('<div class="chat">' + "".join(
+            f'<p class="{"mio" if m["quien"] == quien else ""}"><small>{"Tú" if m["quien"] == quien else escape(gente[m["quien"]])}</small>'
+            f'{escape(m["texto"])}</p>' for m in mensajes) + "</div>" if mensajes else "<p>Todavía no hay mensajes. Saluda al equipo.</p>")
+        campo = f"mensaje_{quien}_{clave}"
+        st.text_input("Escribe un mensaje", key=campo, max_chars=300, placeholder="Por ejemplo: ¿me puedes mandar las facturas de junio?")
+        st.button("Enviar mensaje", key=f"manda_{quien}_{clave}", on_click=mandar, args=(clave, quien, campo), icon=":material/send:")
+        st.caption("Nadie ve tu teléfono ni tu correo: los borramos si los escribes.")

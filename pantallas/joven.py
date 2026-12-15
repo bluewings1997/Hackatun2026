@@ -5,7 +5,7 @@ from html import escape
 
 import streamlit as st
 
-from pantallas.comun import (S, area, cita, clausulas, completar_demo, constancia, dato, datos, ejemplo, etiquetas, habilidad, ir, md, nombres,
+from pantallas.comun import (S, area, cita, clausulas, completar_demo, constancia, conversacion, dato, datos, ejemplo, etiquetas, habilidad, ir, md, nombres,
                              persona, pesos, titulo, tomar)
 from pantallas.negocio import html_pedido
 from primer_paso import acuerdo, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, graficos, metas, pago, pedidos, reglas, word
@@ -241,6 +241,7 @@ def trabajo() -> None:
             if op["comentario"]:
                 st.warning(f"**{guia} te comentó:** {md(op['comentario'])} Corregir también es aprender.")
             contenido(clave)
+            conversacion(clave, S.joven_id)
             constancia(clave)
             if op["estado"] == reglas.EN_CURSO:
                 st.markdown("**Está listo cuando:**")

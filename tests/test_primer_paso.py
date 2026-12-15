@@ -11,7 +11,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from primer_paso import (acuerdo, agente, asistente_ia, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, gemini, pago,
-                         metas, pedidos, presupuesto, reglas, viabilidad, voz)
+                         costos, metas, pedidos, presupuesto, reglas, viabilidad, voz)
 
 JOVENES, HABILIDADES = carga.cargar_jovenes(), carga.cargar_habilidades()
 SUB, GUIAS, PYME = carga.cargar_subproblemas(), carga.cargar_guias(), carga.cargar_pyme()
@@ -729,3 +729,20 @@ def test_ficha_y_metas():
     assert ahora["tecnicas"]["facturas"] == 70 and antes["total"] < ahora["total"] <= metas.ficha(camila, [t] * 9, pide)["total"] <= 99
     r = metas.crecer(1_500_000, 8_000, 2, 12)
     assert r["meta"] == 3_000_000 and r["compras_dia"] == 7 and round(r["por_mes"], 3) == 0.059
+
+
+def test_el_mensaje_llega_a_la_guia_sin_datos_de_contacto():
+    app = abrir()
+    tocar(app, "demo_joven")
+    tocar(app, "nav_trabajo")
+    clave = next(c for c, o in app.session_state["ops"].items() if o["estado"] == reglas.EN_CURSO)
+    app.text_input(key=f"mensaje_J01_{clave}").set_value("Llámame al +56 9 1234 5678, ya terminé")
+    tocar(app, f"manda_J01_{clave}")
+    ultimo = app.session_state["ops"][clave]["mensajes"][-1]
+    assert ultimo["quien"] == "J01" and "1234" not in ultimo["texto"] and "ya terminé" in ultimo["texto"]
+
+
+def test_los_costos_tienen_fuente_o_dicen_que_son_supuestos():
+    partidas = costos.piloto()
+    assert all(p["monto"] > 0 and (not p["fuente"] or costos.FUENTES[p["fuente"]].startswith("https://")) for p in partidas)
+    assert 0 < costos.queda_por_proyecto(70_000, 10_500) < 10_500

@@ -4,7 +4,7 @@ from html import escape
 
 import streamlit as st
 
-from pantallas.comun import (S, area, clausulas, con_signo, constancia, dato, datos, ejemplo, etiquetas, ir, md, modelo, pagar,
+from pantallas.comun import (S, area, clausulas, con_signo, constancia, conversacion, dato, datos, ejemplo, etiquetas, ir, md, modelo, pagar,
                              dividir, pasos, persona, pesos, titulo)
 from primer_paso import (acuerdo, agente, asistente_ia, cifras, confianza, evolucion, metas, pago, pedidos, presupuesto,
                          reglas, voz)
@@ -635,6 +635,8 @@ def avance() -> None:
                 else:
                     etiquetas(ESTADO_SIMPLE[op["estado"]])
             if op["lidera"]:
+                if op["estado"] != reglas.CERRADA:
+                    conversacion(clave, "pyme")
                 constancia(clave)
             if op["estado"] == reglas.CERRADA:
                 st.pills("¿Cuánto mejoró esto?", list(MEJORAS), key=f"mejora_{clave}", on_change=guardar_mejora, args=(clave,),

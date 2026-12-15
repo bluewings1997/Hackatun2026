@@ -7,6 +7,7 @@ y la lógica en primer_paso/.
 
 import os
 from html import escape
+from math import ceil
 
 import streamlit as st
 
@@ -15,7 +16,7 @@ st.set_page_config(page_title="Primer Paso", page_icon=":material/trending_up:",
 
 from pantallas import comun, estilo, guia, joven, negocio  # noqa: E402
 from pantallas.comun import S, completar_demo, dato, datos, etiquetas, ir, md, nombres, persona, pesos, reiniciar, titulo  # noqa: E402
-from primer_paso import confianza, pedidos, reglas  # noqa: E402
+from primer_paso import confianza, costos, pedidos, reglas  # noqa: E402
 
 ENLACE = "https://hackatun2026-whnpgzbeg5cwzu9gao4uwm.streamlit.app/"  # si cambia, hay que crear de nuevo assets/qr.svg
 
@@ -58,6 +59,7 @@ def inicio() -> None:
         st.button("Soy guía", on_click=ir, args=("guia",), icon=":material/rate_review:")
     en_tu_celular()
     como_ganamos()
+    cuanto_cuesta()
     dolores()
 
 
@@ -103,6 +105,31 @@ def como_ganamos() -> None:
             dato(pesos(comision), "al mes para Primer Paso, antes de pagar sus costos")
             st.caption("Es un ejemplo, no una proyección de ventas. Falta validar cuántos proyectos se harían.")
         st.write("Los jóvenes no pagan por entrar, postular ni descargar su CV.")
+
+
+def cuanto_cuesta() -> None:
+    """Costo de un piloto de tres meses, con la fuente de cada precio."""
+    partidas = costos.piloto()
+    total = sum(p["monto"] for p in partidas)
+    queda = costos.queda_por_proyecto(70_000, reglas.repartir_pago({"pago": 70_000, "firma": True})["plataforma"])
+    with st.container(key="tarjeta_costos"):
+        st.subheader("¿Cuánto cuesta implementarlo?")
+        a, b, c = st.columns(3)
+        with a:
+            dato(pesos(total), f"un piloto de {costos.MESES} meses")
+        with b:
+            dato(pesos(costos.tecnologia_mes()), "al mes en servidor e IA")
+        with c:
+            dato(ceil(costos.tecnologia_mes() / queda), "proyectos al mes pagan la tecnología")
+        st.html('<div class="costos">' + "".join(
+            f'<div><span><b>{escape(p["que"])}</b><small>{escape(p["detalle"])}. '
+            + (f'Fuente: <a href="{escape(costos.FUENTES[p["fuente"]])}">{escape(p["fuente"])}</a>' if p["fuente"] else "Supuesto nuestro, falta cotizar")
+            + f'</small></span><strong>{pesos(p["monto"])}</strong></div>' for p in partidas) + "</div>")
+        st.markdown(md(f"**De cada proyecto de $70.000 nos quedan {pesos(queda)}:** la comisión menos el cobro con tarjeta, "
+                       "de 2,89% + IVA") + f" ([Flow]({costos.FUENTES['Flow']})).")
+        st.caption(f"Recuperar el piloto tomaría cerca de {ceil(total / queda / 100) * 100:,} proyectos".replace(",", ".")
+                   + ", sin contar los sueldos de operar después. Por eso partiríamos con un fondo o una empresa aliada. "
+                     f"Precios consultados el 15-12-2026. Usamos un dólar de ${costos.DOLAR}, como supuesto.".replace("$", "\\$"))
 
 
 def dolores() -> None:

@@ -68,6 +68,8 @@ label p { font-size:1rem !important; }
 .ficha-datos { display:grid; grid-template-columns:1fr 1fr; gap:1rem 1.4rem; } .ficha-datos div { display:grid; grid-template-columns:1fr auto; align-items:baseline; }
 .ficha-datos b { font-size:1.5rem; } .ficha-datos i { grid-column:1/-1; height:.5rem; border-radius:9px; background:#ffffff33; overflow:hidden; } .ficha-datos u { display:block; height:100%; background:#7ee2b0; border-radius:9px; } .ficha-datos small { grid-column:1/-1; opacity:.85; font-size:.85rem; }
 @media (max-width:640px) { .ficha { grid-template-columns:minmax(0,1fr); padding:1.1rem; } .ficha-total { border-right:0; border-bottom:1px solid #ffffff33; padding:0 0 1rem; } .ficha-datos { grid-template-columns:minmax(0,1fr); gap:.8rem; } }
+.costos > div { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.7rem 0; border-top:1px solid var(--linea); } .costos small { display:block; font-size:.9rem; color:#555; } .costos strong { white-space:nowrap; }
+.chat { display:flex; flex-direction:column; gap:.5rem; } .chat p { margin:0; max-width:85%; align-self:flex-start; background:#eceffa; border-radius:18px 18px 18px 4px; padding:.6rem 1rem; } .chat p.mio { align-self:flex-end; background:var(--azul); color:#fff; border-radius:18px 18px 4px 18px; } .chat small { display:block; font-weight:700; font-size:.82rem; }
 .marca { font-size:1.35rem; font-weight:800; letter-spacing:-.02em; color:var(--azul); line-height:2.5rem; white-space:nowrap; }
 .st-key-navegacion { max-width:760px; margin:0 auto; background:#fff; border-radius:999px; padding:.35rem; box-shadow:0 2px 14px rgba(0,0,0,.12); }
 .st-key-navegacion .stButton button { border:none; min-height:3rem; padding:.2rem .4rem; background:transparent; }

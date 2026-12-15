@@ -4,7 +4,7 @@ from math import ceil, floor
 
 import streamlit as st
 
-from pantallas.comun import (S, aprobar, datos, demostradas_sugeridas, etiquetas, firmar, habilidad, md, persona,
+from pantallas.comun import (S, aprobar, conversacion, datos, demostradas_sugeridas, etiquetas, firmar, habilidad, md, persona,
                              pesos, titulo)
 from pantallas.joven import analisis_financiero
 from primer_paso import finanzas, gamificacion, graficos, pedidos, reglas, viabilidad
@@ -54,6 +54,7 @@ def pantalla() -> None:
             st.subheader(pedido["titulo"])
             st.markdown(f"**Entregaron:** {md(resumen_trabajo(clave))}")
             st.markdown("**La pyme pidió que:**\n" + "\n".join(f"- {md(c)}" for c in pedidos.criterios(pedido)))
+            conversacion(clave, "guia")
             st.markdown("**¿Qué demostró cada persona?**")
             for columna, joven in zip(st.columns(2), (op["lidera"], op["apoya"])):
                 rol = "lideró" if joven == op["lidera"] else "apoyó"
