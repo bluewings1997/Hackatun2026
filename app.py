@@ -16,6 +16,8 @@ from pantallas import comun, estilo, guia, joven, negocio  # noqa: E402
 from pantallas.comun import S, completar_demo, datos, etiquetas, ir, md, nombres, persona, reiniciar, titulo  # noqa: E402
 from primer_paso import confianza, pedidos, reglas  # noqa: E402
 
+ENLACE = "https://hackatun2026-whnpgzbeg5cwzu9gao4uwm.streamlit.app/"  # si cambia, hay que crear de nuevo assets/qr.svg
+
 
 def inicio() -> None:
     with st.container(key="tarjeta-azul_inicio"):
@@ -40,7 +42,20 @@ def inicio() -> None:
         st.button("Recibí un CV", on_click=ir, args=("comprobar",), kwargs={"volver_a": "inicio"}, icon=":material/verified:",
                   key="ir_comprobar")
         st.button("Soy guía", on_click=ir, args=("guia",), icon=":material/rate_review:")
+    en_tu_celular()
     dolores()
+
+
+def en_tu_celular() -> None:
+    """Código QR para que el público abra la app sin instalar nada."""
+    with st.container(key="tarjeta_qr"):
+        codigo, texto = st.columns([1, 2], gap="large", vertical_alignment="center")
+        codigo.image("assets/qr.svg", width=260)
+        with texto:
+            st.subheader("Pruébala en tu celular")
+            st.write("Abre la cámara, apunta al código y toca el enlace. No tienes que instalar nada ni crear una cuenta.")
+            st.caption("Es una demostración: no escribas ni digas datos personales.")
+            st.link_button("Abrir el enlace", ENLACE, icon=":material/open_in_new:")
 
 
 def dolores() -> None:
