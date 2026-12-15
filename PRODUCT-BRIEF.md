@@ -129,7 +129,7 @@ Todas las metas son propuestas por calibrar.
 
 Desde *En revisión* puede volver a *En curso* con comentarios. Para partir exige identidad y acuerdo. Para aprobar exige la firma, si corresponde. Para cerrar exige el pago.
 
-**¿Modelo propio o IA generalista?** Un modelo propio para reconocer el problema, porque se mide, se repite igual y no envía datos de la pyme a otros. Una IA generalista podría sumarse después, solo para mejorar la redacción y sin nombres ni cifras. **La IA no elige personas ni decide pagos o temas legales:** eso lo hacen reglas a la vista y personas.
+**¿Modelo propio o IA generalista?** Un modelo propio para reconocer el problema, porque se mide, se repite igual y no envía datos de la pyme a otros. Desde el 15-12-2026 se puede sumar una IA generalista (Gemini) para conversar por voz con quienes no escriben cómodamente y dividir el caso. Solo elige tareas de nuestro catálogo, con aviso en pantalla, y el modelo propio queda de respaldo. **La IA no elige personas ni decide pagos o temas legales:** eso lo hacen reglas a la vista y personas.
 
 **Agente:** modelo propio que funciona sin internet. Acierta 71% a la primera y tiene el tema correcto entre sus tres opciones 90% de las veces, con 382 frases ficticias. Si duda, pregunta. La dueña siempre decide.
 

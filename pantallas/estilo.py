@@ -51,7 +51,7 @@ label p { font-size:1rem !important; }
 /* Barra superior y navegación inferior */
 .st-key-barra { border-bottom:1px solid var(--linea); padding-bottom:.6rem; margin-bottom:.8rem; }
 .st-key-barra .stButton button, .st-key-barra .stPopover button { min-height:2.5rem; border:none; background:transparent; padding:.2rem .8rem; }
-.marca { font-size:1.35rem; font-weight:800; letter-spacing:-.02em; color:var(--azul); line-height:2.5rem; }
+.marca { font-size:1.35rem; font-weight:800; letter-spacing:-.02em; color:var(--azul); line-height:2.5rem; white-space:nowrap; }
 .st-key-navegacion { max-width:760px; margin:0 auto; background:#fff; border-radius:999px; padding:.35rem; box-shadow:0 2px 14px rgba(0,0,0,.12); }
 .st-key-navegacion .stButton button { border:none; min-height:3rem; padding:.2rem .4rem; background:transparent; }
 .st-key-navegacion .stButton button[kind="primary"] { background:var(--azul); }

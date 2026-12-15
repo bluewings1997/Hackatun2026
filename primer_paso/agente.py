@@ -12,7 +12,8 @@ Para entender cada idea usa un modelo entrenado con frases ficticias:
 2. Una regresión logística calcula la probabilidad de cada subproblema.
 3. Si la idea no comparte ninguna palabra importante con los ejemplos de ese
    subproblema, el agente no confía en la respuesta y pregunta.
-Funciona sin internet y ningún texto sale del computador.
+Este modelo funciona sin internet y no envía el texto a nadie. Si hay una clave en .env, la
+división la hace antes una IA externa (asistente_ia.py), con este mismo formato.
 """
 
 import re
@@ -103,6 +104,7 @@ class Estado:
     fuera: list[str] = field(default_factory=list)  # ideas que no son para un equipo joven
     ordenado: bool = False
     traza: list[str] = field(default_factory=list)  # qué hizo y por qué, en palabras simples
+    origen: str = "propio"                          # o "externa", si dividió la IA de asistente_ia.py
 
 
 def _partes(texto: str, corte: re.Pattern) -> list[str]:
@@ -111,10 +113,14 @@ def _partes(texto: str, corte: re.Pattern) -> list[str]:
     return [t for t in trozos if len(t.split()) >= 2]
 
 
+def es_judicial(texto: str) -> bool:
+    return bool(ALERTA_JUDICIAL.search(normalizar(texto)))
+
+
 # ---------------------------------------------------------------- Herramientas
 def revisar_limites(estado: Estado, modelo, catalogo) -> None:
     estado.limites_revisados = True
-    estado.derivar = bool(ALERTA_JUDICIAL.search(normalizar(estado.texto)))
+    estado.derivar = es_judicial(estado.texto)
     estado.traza.append("Es un asunto judicial: se deriva a un profesional." if estado.derivar
                         else "Revisé que no fuera un asunto judicial.")
 

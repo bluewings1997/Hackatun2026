@@ -10,8 +10,8 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from primer_paso import (acuerdo, agente, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, pago,
-                         pedidos, reglas, viabilidad)
+from primer_paso import (acuerdo, agente, asistente_ia, carga, cifras, confianza, cv, equipos, evolucion, finanzas, gamificacion, gemini, pago,
+                         pedidos, presupuesto, reglas, viabilidad, voz)
 
 JOVENES, HABILIDADES = carga.cargar_jovenes(), carga.cargar_habilidades()
 SUB, GUIAS, PYME = carga.cargar_subproblemas(), carga.cargar_guias(), carga.cargar_pyme()
@@ -19,6 +19,13 @@ VALIDADORES = carga.cargar_validadores()
 MODELO = agente.entrenar(carga.cargar_frases())
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 PROBLEMA = "El banco me rechazó el crédito y tengo las facturas desordenadas. Además casi no llegan clientes nuevos."
+
+
+@pytest.fixture(autouse=True)
+def sin_internet(monkeypatch):
+    """Las pruebas nunca usan la clave real ni gastan saldo."""
+    monkeypatch.setattr(asistente_ia, "activa", lambda: False)
+    monkeypatch.setattr(gemini, "activa", lambda: False)
 
 
 def analizar(texto):
@@ -527,3 +534,122 @@ def test_vistas_restantes_y_reinicio():
     for clave in ("demo_guia", "demo_viabilidad", "demo_joven", "letra", "escuchar", "demo_reiniciar"):
         tocar(app, clave)
     assert app.session_state["vista"] == "inicio" and app.session_state["letra_grande"]
+
+
+# --- Presupuesto, proyección e IA externa
+def test_el_presupuesto_nunca_baja_del_minimo_por_hora():
+    for s in SUB.values():
+        for horas in (s["horas"] // 2, s["horas"], s["horas"] * 2):
+            e = presupuesto.estimar(s, horas)
+            assert e["minimo"] <= e["sugerido"], s["id"]
+            assert not presupuesto.revisar(e, e["minimo"] - 1_000)["alcanza"]
+            pedido = presupuesto.aplicar(pedido_claro(s["id"]), e, e["minimo"])
+            assert pedido["horas"] == horas and pedido["pago"] == e["minimo"]
+            reglas.publicar(pedido)
+
+
+def test_un_presupuesto_alto_no_sube_el_pago():
+    e = presupuesto.estimar(SUB["respaldos"])
+    assert presupuesto.revisar(e, 500_000)["pago"] == e["sugerido"] == 70_000
+
+
+def test_la_proyeccion_usa_la_retencion_de_cada_anio():
+    from datetime import date
+    filas = cifras.proyectar(100_000, 2, date(2026, 11, 15), 3)
+    assert [(f["anio"], f["mes"]) for f in filas] == [(2026, 12), (2027, 1), (2027, 2)]
+    assert [f["liquido"] for f in filas] == [169_500, 168_000, 168_000]
+    assert filas[-1]["acumulado"] == 505_500
+
+
+RESPUESTA = {"tareas": [{"id": "respaldos", "motivo": "tengo las facturas desordenadas", "recibiras": "Una planilla con tus facturas en orden", "horas": 99},
+                        {"id": "inventada", "motivo": "x", "recibiras": "x", "horas": 1},
+                        {"id": "credito", "motivo": "algo que no dijo", "recibiras": "Llama al 9 1234 5678 ahora", "horas": 8}],
+             "fuera": []}
+
+
+def test_la_ia_externa_entrega_el_mismo_formato_y_se_revisa():
+    estado = asistente_ia.a_estado(PROBLEMA, RESPUESTA, MODELO, SUB)
+    assert isinstance(estado, agente.Estado) and "inventada" not in estado.temas
+    assert estado.temas["respaldos"]["horas"] == SUB["respaldos"]["horas"] * 2
+    assert estado.temas["credito"]["motivo"] == PROBLEMA
+    assert estado.temas["credito"]["recibiras"] == SUB["credito"]["recibiras"]
+    assert estado.temas["flujo"]["origen"] == "sugerido"
+    for info in estado.temas.values():
+        assert {"origen", "motivo", "parecidas"} <= set(info)
+
+
+def test_no_salen_datos_personales():
+    limpio = asistente_ia.limpiar("Soy de Almacén Sol, rosa@sol.cl, +56 9 1234 5678, 12.345.678-9", ("Almacén Sol",))
+    assert not any(x in limpio for x in ("Sol", "@", "1234", "345"))
+
+
+def test_recorrido_con_ia_externa_y_presupuesto(monkeypatch):
+    monkeypatch.setattr(asistente_ia, "activa", lambda: True)
+    monkeypatch.setattr(asistente_ia, "pedir", lambda texto, catalogo: RESPUESTA)
+    app = abrir()
+    tocar(app, "demo_negocio")
+    app.text_area(key="texto").set_value(PROBLEMA)
+    tocar(app, "continuar_contar")
+    assert app.session_state["analisis"].origen == "externa"
+    for t in app.session_state["analisis"].temas:
+        app.session_state[f"decide_{t}"] = "Sí, lo necesito" if t == "respaldos" else "No es esto"
+    app.run()
+    app.number_input(key="tope_respaldos").set_value(10_000).run()
+    assert app.button(key="confirmar_temas").disabled
+    app.number_input(key="tope_respaldos").set_value(200_000).run()
+    tocar(app, "confirmar_temas")
+    pedido = app.session_state["pedidos"][0]
+    assert pedido["horas"] == 16 and pedido["pago"] == 140_000
+
+
+def test_si_la_ia_externa_falla_sigue_el_modelo_propio(monkeypatch):
+    def falla(texto, catalogo):
+        raise asistente_ia.NoDisponible("No hubo conexión con la API.")
+    monkeypatch.setattr(asistente_ia, "activa", lambda: True)
+    monkeypatch.setattr(asistente_ia, "pedir", falla)
+    app = abrir()
+    tocar(app, "demo_negocio")
+    app.text_area(key="texto").set_value(PROBLEMA + " Otra cosa.")
+    tocar(app, "continuar_contar")
+    estado = app.session_state["analisis"]
+    assert estado.origen == "propio" and "respaldos" in estado.temas and "No hubo conexión" in estado.traza[0]
+
+
+# --- Voz
+class Falsa:
+    def __init__(self, contenido, codigo=200):
+        self.status_code, self.ok, self.contenido = codigo, codigo == 200, contenido
+
+    def json(self):
+        return {"steps": [{"type": "thought", "content": [{"type": "text", "text": "no mostrar"}]},
+                          {"type": "model_output", "content": [{"type": "text", "text": self.contenido}]}]}
+
+
+def test_gemini_recibe_el_audio_y_responde_con_formato(monkeypatch):
+    enviado = {}
+    monkeypatch.setenv("GEMINI_API_KEY", "clave-de-prueba")
+    monkeypatch.setattr(gemini.requests, "post", lambda url, **k: enviado.update(k) or Falsa(
+        '{"transcripcion": "no me alcanza la plata", "respuesta": "Te entiendo.", "listo": true}'))
+    r = voz.escuchar(b"RIFF", [])
+    assert r["listo"] and r["respuesta"] == "Te entiendo."
+    assert [e["type"] for e in enviado["json"]["input"]] == ["text", "audio"]
+
+
+def test_la_conversacion_no_se_alarga(monkeypatch):
+    monkeypatch.setattr(gemini, "consultar", lambda *a: {"transcripcion": "eh", "respuesta": "¿Qué pasa?", "listo": False})
+    assert not voz.escuchar(b"", [])["listo"]
+    assert voz.escuchar(b"", [{"quien": "Persona", "texto": "a"}] * 2)["listo"]
+
+
+@pytest.mark.parametrize("codigo", [403, 429, 500])
+def test_si_gemini_falla_se_explica(monkeypatch, codigo):
+    monkeypatch.setenv("GEMINI_API_KEY", "clave-de-prueba")
+    monkeypatch.setattr(gemini.requests, "post", lambda url, **k: Falsa("", codigo))
+    with pytest.raises(asistente_ia.NoDisponible):
+        voz.escuchar(b"", [])
+
+
+def test_la_voz_solo_decide_sobre_tareas_propuestas(monkeypatch):
+    monkeypatch.setattr(gemini, "consultar", lambda *a: {"transcripcion": "sí", "respuesta": "Bien", "decisiones": [
+        {"id": "respaldos", "acepta": True, "maximo": 0}, {"id": "otra", "acepta": True, "maximo": 0}]})
+    assert [d["id"] for d in voz.decidir(b"", {"respaldos": "Ordenar"})["decisiones"]] == ["respaldos"]

@@ -7,6 +7,7 @@ dueña los cambia por los suyos. Siempre se muestra también el caso en que nada
     resultado      = pérdida al mes × meses que dura la mejora × parte que mejora − pago
 """
 
+from datetime import date
 from math import ceil
 
 IVA = 0.19
@@ -51,3 +52,15 @@ def liquido(bruto: int, horas: float, anio: int = 2026) -> dict:
     retencion = ceil(bruto * tasa)
     return {"bruto": bruto, "tasa": tasa, "retencion": retencion, "liquido": bruto - retencion,
             "por_hora": round(bruto / horas)}
+
+
+def proyectar(bruto: int, al_mes: int, desde: date, meses: int = 6) -> list[dict]:
+    """Lo que recibiría cada mes si mantiene el ritmo, desde el mes siguiente y con la retención de cada año."""
+    filas, acumulado = [], 0
+    for n in range(1, meses + 1):
+        anio, mes = divmod(desde.year * 12 + desde.month - 1 + n, 12)
+        cuenta = liquido(bruto, 1, anio)
+        acumulado += cuenta["liquido"] * al_mes
+        filas.append({"anio": anio, "mes": mes + 1, "tasa": cuenta["tasa"], "bruto": bruto * al_mes,
+                      "retencion": cuenta["retencion"] * al_mes, "liquido": cuenta["liquido"] * al_mes, "acumulado": acumulado})
+    return filas

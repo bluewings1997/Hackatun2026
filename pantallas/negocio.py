@@ -5,8 +5,9 @@ from html import escape
 import streamlit as st
 
 from pantallas.comun import (S, area, clausulas, con_signo, constancia, dato, datos, ejemplo, etiquetas, ir, md, modelo, pagar,
-                             pasos, persona, pesos, titulo)
-from primer_paso import acuerdo, agente, cifras, confianza, evolucion, pago, pedidos, reglas
+                             dividir, pasos, persona, pesos, titulo)
+from primer_paso import (acuerdo, agente, asistente_ia, cifras, confianza, evolucion, pago, pedidos, presupuesto,
+                         reglas, voz)
 
 EJEMPLOS = {
     "No me prestan plata": "El banco me rechazó el crédito y tengo las facturas desordenadas. "
@@ -34,7 +35,7 @@ def analizar() -> None:
         return
     S.aviso = ""
     olvidar_respuestas()
-    S.analisis = agente.analizar(S.texto, modelo(), datos()["subproblemas"])
+    S.analisis = dividir(S.texto)
     ir("negocio", paso_negocio="validar")
 
 
@@ -51,23 +52,83 @@ def elegir_de_lista() -> None:
 
 
 def olvidar_respuestas() -> None:
-    for clave in [k for k in S.keys() if str(k).startswith(("decide_", "pregunta_", "cambia_"))]:
+    S.topes = {}
+    for clave in [k for k in S.keys() if str(k).startswith(("decide_", "pregunta_", "cambia_", "tope_"))]:
         del S[clave]
+
+
+def hablar(escuchado) -> None:
+    """Recibe el audio, lo entiende con Gemini y deja lista la respuesta para decirla en voz alta."""
+    audio = S.get(f"voz_{S.turno_voz}")
+    if not audio:
+        return
+    S.turno_voz += 1  # limpia el micrófono para el siguiente mensaje
+    try:
+        with st.spinner("Te estoy escuchando…"):
+            escuchado(audio.getvalue())
+    except asistente_ia.NoDisponible as error:
+        S.leer = S.aviso = f"{error} También puedes escribir."
+
+
+def anotar(dicho: str, respuesta: str) -> None:
+    S.aviso, S.leer = "", respuesta
+    S.charla = [*S.charla, {"quien": "Persona", "texto": dicho}, {"quien": "Primer Paso", "texto": respuesta}]
+
+
+def contar_hablando(audio: bytes) -> None:
+    r = voz.escuchar(audio, S.charla)
+    dicho = asistente_ia.limpiar(r["transcripcion"], (datos()["pyme"]["nombre"],))
+    anotar(dicho, r["respuesta"])
+    S.texto = f"{S.texto.strip()} {dicho}".strip()[-1000:]
+    if r["listo"]:
+        analizar()
+        if S.paso_negocio == "validar" and S.analisis.temas:
+            sub = datos()["subproblemas"]
+            partes = ". ".join(f"{n}, {sub[t]['titulo']}" for n, t in enumerate(S.analisis.temas, 1))
+            S.leer = f"{r['respuesta']} Esto es lo que podemos hacer. {partes}. ¿Te parece bien? Toca el micrófono y dime."
+
+
+def decidir_hablando(audio: bytes) -> None:
+    sub = datos()["subproblemas"]
+    r = voz.decidir(audio, {t: sub[t]["titulo"] for t in S.analisis.temas})
+    for d in r["decisiones"]:
+        S[f"decide_{d['id']}"] = SI if d["acepta"] else NO
+        if d["acepta"] and d["maximo"] > 0:
+            S.topes[d["id"]] = S[f"tope_{d['id']}"] = min(d["maximo"], 5_000_000)
+    anotar(asistente_ia.limpiar(r["transcripcion"], (datos()["pyme"]["nombre"],)), r["respuesta"])
+
+
+def microfono(etiqueta: str, escuchado) -> None:
+    """Micrófono grande y lo último que se dijeron, también por escrito."""
+    with st.container(key="tarjeta-azul_voz"):
+        st.subheader(etiqueta)
+        for turno in S.charla[-2:]:
+            st.markdown(f"**{'Tú' if turno['quien'] == 'Persona' else 'Primer Paso'}:** {md(turno['texto'])}")
+        st.audio_input("Toca el micrófono, habla y vuelve a tocar para terminar", key=f"voz_{S.turno_voz}",
+                       on_change=hablar, args=(escuchado,))
+        st.caption("Tu voz se envía a Gemini, de Google, para entenderte. La app no la guarda. No digas nombres, RUT ni claves.")
 
 
 def contar() -> None:
     pasos(1, 3)
     titulo("¿Qué te preocupa de tu negocio?",
+           "Cuéntalo como si hablaras con alguien de confianza." if voz.activa() else
            "Escribe como si hablaras con alguien de confianza. No importan las faltas de ortografía.")
+    if voz.activa():
+        microfono("Cuéntamelo con tu voz", contar_hablando)
+        st.markdown("**O escríbelo aquí**")
     with st.container(key="tarjeta_contar"):
-        st.text_area("Tu problema", key="texto", height=150, label_visibility="collapsed",
+        st.text_area("Tu problema", key="texto", height=150, label_visibility="collapsed", max_chars=1000,
                      placeholder="Por ejemplo: vendo harto, pero a fin de mes no me queda plata")
         st.pills("¿No sabes cómo empezar? Toca un ejemplo", list(EJEMPLOS), key="ejemplo", on_change=usar_ejemplo)
         if S.aviso:
             st.warning(S.aviso)
         st.button("Continuar", type="primary", on_click=analizar, icon=":material/arrow_forward:", key="continuar_contar")
-    st.caption("Si prefieres hablar, toca el micrófono de tu teclado en el celular. En Windows, presiona las teclas Windows y H.")
-    st.caption("Esta es una demostración: no escribas nombres, RUT, teléfonos ni claves.")
+    if not voz.activa():
+        st.caption("Si prefieres hablar, toca el micrófono de tu teclado en el celular. En Windows, presiona Windows y H.")
+    st.caption("Esta es una demostración: no escribas nombres, RUT, teléfonos ni claves."
+               + (f" Una IA externa ({asistente_ia.proveedor()}) leerá tu texto para dividirlo. Antes quitamos correos, teléfonos y RUT."
+                  if asistente_ia.activa() else ""))
 
     with st.expander("Prefiero elegir de una lista"):
         sub = datos()["subproblemas"]
@@ -97,10 +158,49 @@ def aceptar_todo() -> None:
         S[f"decide_{tema}"] = SI
 
 
+def estimacion(tema: str) -> dict:
+    """Horas y valores del proyecto. Las horas las estima el agente; si no, son las del catálogo."""
+    return presupuesto.estimar(datos()["subproblemas"][tema], S.analisis.temas[tema].get("horas"))
+
+
+def tope(tema: str) -> int:
+    return S.topes.get(tema, estimacion(tema)["sugerido"])
+
+
+def guardar_tope(tema: str) -> None:
+    S.topes[tema] = int(S[f"tope_{tema}"] or 0)
+
+
+def redactar(tema: str) -> dict:
+    """El pedido, con lo que adaptó el agente y el presupuesto que puso la persona dueña."""
+    info = S.analisis.temas[tema]
+    pedido = pedidos.redactar(datos()["subproblemas"][tema], info["motivo"] if info["origen"] == "dicho" else "")
+    pedido["recibiras"] = info.get("recibiras", pedido["recibiras"])
+    return presupuesto.aplicar(pedido, estimacion(tema), tope(tema))
+
+
+def pedir_presupuesto(tema: str) -> None:
+    """Cuánto está dispuesta a pagar, con las horas estimadas y lo que recibiría cada joven a la vista."""
+    e, maximo = estimacion(tema), tope(tema)
+    izquierda, derecha = st.columns([2, 3], gap="medium", vertical_alignment="center")
+    S.setdefault(f"tope_{tema}", maximo)
+    izquierda.number_input("Tu presupuesto máximo ($)", 0, 5_000_000, step=5_000, key=f"tope_{tema}",
+                           on_change=guardar_tope, args=(tema,))
+    r = presupuesto.revisar(e, maximo)
+    derecha.markdown(f"**Estimamos {e['horas']} horas de trabajo.**  \nValor sugerido: {md(pesos(e['sugerido']))}.")
+    if not r["alcanza"]:
+        alcance = f" Con {pesos(maximo)} alcanza para unas {r['horas_posibles']} horas." if r["horas_posibles"] >= 2 else ""
+        st.warning(md(f"Para {e['horas']} horas se necesitan al menos {pesos(e['minimo'])}, para pagar el mínimo a cada joven."
+                      f"{alcance} Sube el monto o deja esta parte para después."))
+        return
+    pedido = {**datos()["subproblemas"][tema], "pago": r["pago"]}
+    cuenta = cifras.liquido(reglas.repartir_pago(pedido)["por_persona"], e["horas"] / 2)
+    st.caption(md(f"Pagarías {pesos(r['pago'])}" + (", porque es el valor sugerido" if maximo > e["sugerido"] else "")
+                  + f". Cada joven recibiría {pesos(cuenta['liquido'])}, con la boleta ya descontada."))
+
+
 def confirmar() -> None:
-    sub = datos()["subproblemas"]
-    S.pedidos = [pedidos.redactar(sub[t], info["motivo"] if info["origen"] == "dicho" else "")
-                 for t, info in S.analisis.temas.items() if S.get(f"decide_{t}") == SI and t not in S.ops]
+    S.pedidos = [redactar(t) for t in S.analisis.temas if S.get(f"decide_{t}") == SI and t not in S.ops]
     S.pedido_n = 0
     ir("negocio", paso_negocio="pedidos" if S.pedidos else "avance")
 
@@ -121,6 +221,10 @@ def validar() -> None:
                "Dinos si está bien. Tú decides qué se hace y qué no.")
     else:
         titulo("Ayúdanos a entender mejor", "No queremos adivinar, así que te preguntamos.")
+    if voz.activa() and cantidad:
+        microfono("¿Qué te parece? Dímelo", decidir_hablando)
+        if S.aviso:
+            st.warning(S.aviso)
 
     for n, pregunta in enumerate(estado.preguntas):
         with st.container(key=f"tarjeta_pregunta_{n}"):
@@ -141,11 +245,14 @@ def validar() -> None:
                     st.write(f"Porque dijiste: «{md(info['motivo'])}»")
                 elif info["origen"] == "sugerido":
                     st.write(f"No lo mencionaste, pero ayuda a «{md(info['motivo'])}».")
-                st.caption(f"Recibirías: {s['recibiras'][0].lower()}{s['recibiras'][1:]}.")
+                recibiras = info.get("recibiras", s["recibiras"])
+                st.caption(md(f"Recibirías: {recibiras[0].lower()}{recibiras[1:]}."))
             with derecha:
                 st.segmented_control(s["titulo"], [SI, NO], key=f"decide_{tema}", label_visibility="collapsed",
                                      format_func=lambda o, sugerido=info["origen"] == "sugerido":
                                      "Por ahora no" if sugerido and o == NO else o)
+            if decision == SI:
+                pedir_presupuesto(tema)
             if decision == NO and info["parecidas"]:
                 st.pills("¿Era alguna de estas?", info["parecidas"], key=f"cambia_{tema}",
                          format_func=lambda t: sub[t]["titulo"], on_change=cambiar_tema, args=(tema,))
@@ -156,10 +263,16 @@ def validar() -> None:
             st.write(f"«{md(idea)}» necesita a alguien de ese oficio. Aquí no podemos ayudarte con eso.")
 
     faltan = sum(S.get(f"decide_{t}") is None for t in estado.temas) + len(estado.preguntas)
-    aceptados = sum(S.get(f"decide_{t}") == SI for t in estado.temas)
+    si = [t for t in estado.temas if S.get(f"decide_{t}") == SI]
+    aceptados, revisados = len(si), {t: presupuesto.revisar(estimacion(t), tope(t)) for t in si}
+    sin_alcanzar = any(not r["alcanza"] for r in revisados.values())
+    if si and not sin_alcanzar:
+        st.markdown(md(f"Pagarías como máximo {pesos(sum(r['pago'] for r in revisados.values()))} por "
+                       f"{aceptados} {'proyecto' if aceptados == 1 else 'proyectos'}."))
     with st.container(horizontal=True):
-        st.button("Confirmar" if not faltan else f"Te faltan {faltan} respuestas" if faltan > 1 else "Te falta 1 respuesta",
-                  type="primary", disabled=bool(faltan) or not aceptados, on_click=confirmar, key="confirmar_temas",
+        st.button("Revisa tu presupuesto" if sin_alcanzar and not faltan else "Confirmar" if not faltan
+                  else f"Te faltan {faltan} respuestas" if faltan > 1 else "Te falta 1 respuesta",
+                  type="primary", disabled=bool(faltan) or not aceptados or sin_alcanzar, on_click=confirmar, key="confirmar_temas",
                   icon=":material/check:" if not faltan else None)
         if estado.temas and aceptados < cantidad:
             st.button("Sí a todo", on_click=aceptar_todo)

@@ -42,7 +42,7 @@ python -m venv .venv
 .venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Se abre en http://localhost:8501. Después de instalarlo, funciona sin internet y sin claves de API.
+Se abre en http://localhost:8501. Después de instalarlo, funciona sin internet y sin claves de API. La conversación por voz sí necesita ambas.
 
 **Para la demo:** el menú "Demo" cambia entre Rosa, Camila y Marta. "Terminar todos los trabajos" muestra el resultado final sin recorrer cada paso.
 
@@ -61,6 +61,9 @@ Pruebas y medición del agente:
 |---|---|---|
 | Agente | `primer_paso/agente.py` | Revisa límites, separa ideas, reconoce cada una, agrega pasos previos y ordena. Guarda sus pasos y los muestra |
 | Reconocimiento de temas | `primer_paso/agente.py` | Modelo propio (TF-IDF y regresión logística) con 14 temas. No usa un modelo generativo: no inventa texto |
+| Conversación por voz (opcional) | `primer_paso/voz.py`, `primer_paso/gemini.py` | Gemini escucha a la persona y la app le responde hablando. La voz propone y marca respuestas, pero no publica ni paga |
+| División con IA externa (opcional) | `primer_paso/asistente_ia.py` | Gemini o Claude eligen tareas de nuestro catálogo y estiman las horas, con el mismo formato del agente propio |
+| Presupuesto máximo | `primer_paso/presupuesto.py` | Valor sugerido y mínimo según las horas. No deja avanzar si no alcanza para el pago mínimo por hora |
 | Buen pedido | `primer_paso/pedidos.py` | Seis preguntas. Detecta frases vagas como "que quede bonito" y no deja publicar hasta aclararlas |
 | Equipos | `primer_paso/equipos.py` | Evalúa todas las duplas: 60% crecimiento joven y 40% cobertura. No usa edad, nombre ni comuna |
 | Finanzas | `primer_paso/finanzas.py` | Gastos sin respaldo, flujo mensual y caja a 6 meses en dos escenarios |
@@ -77,6 +80,17 @@ Pruebas y medición del agente:
 | Responde sin preguntar | 71% de las veces, con 84% de acierto |
 
 En 16 casos completos acertó todos los temas. Es una cifra optimista: los escribimos nosotros. Falta probarlo con pymes reales.
+
+## Claves de IA (opcionales)
+
+Sin claves, la app funciona completa con su modelo propio. Para activar la voz:
+
+1. Copia `.env.example` con el nombre `.env`.
+2. Pega tu clave en `GEMINI_API_KEY=` y vuelve a abrir la app.
+
+Con una clave, el texto o la voz se envían a Google (o a Anthropic, si usas Claude). Al texto se le quitan antes correos, teléfonos y RUT; al audio no se le puede quitar nada, y por eso la pantalla pide no decir datos personales. En el plan gratuito, Google puede usar ese contenido para mejorar sus productos. Si la API falla, la app sigue con el modelo propio.
+
+**Usarla desde el celular:** el micrófono solo funciona con `https`, así que hay que publicar la app. En [share.streamlit.io](https://share.streamlit.io), elige este repositorio, la rama `main` y el archivo `app.py`, y pega las claves en *Secrets* con este formato: `GEMINI_API_KEY = "tu-clave"`.
 
 ## Seguridad y bases legales
 

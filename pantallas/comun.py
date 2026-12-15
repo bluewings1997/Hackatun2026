@@ -6,7 +6,7 @@ from html import escape
 
 import streamlit as st
 
-from primer_paso import acuerdo, agente, carga, cifras, confianza, equipos, finanzas, reglas, word
+from primer_paso import acuerdo, agente, asistente_ia, carga, cifras, confianza, equipos, finanzas, reglas, word
 
 S = st.session_state
 
@@ -34,11 +34,33 @@ def modelo():
     return agente.entrenar(carga.cargar_frases())
 
 
+@st.cache_data(show_spinner=False, max_entries=200)
+def respuesta_externa(texto: str) -> dict:
+    """Guarda la respuesta: repetir el mismo caso no vuelve a gastar saldo."""
+    return asistente_ia.pedir(texto, datos()["subproblemas"])
+
+
+def dividir(texto: str) -> agente.Estado:
+    """Divide el caso con la IA externa si hay una clave; si no, o si falla, con el modelo propio."""
+    d, aviso = datos(), ""
+    if asistente_ia.activa() and not agente.es_judicial(texto):
+        limpio = asistente_ia.limpiar(texto, (d["pyme"]["nombre"],))
+        try:
+            with st.spinner("Estamos dividiendo tu problema…"):
+                return asistente_ia.a_estado(limpio, respuesta_externa(limpio), modelo(), d["subproblemas"])
+        except asistente_ia.NoDisponible as error:
+            aviso = f"{error} Usé el modelo propio."
+    estado = agente.analizar(texto, modelo(), d["subproblemas"])
+    if aviso:
+        estado.traza.insert(0, aviso)
+    return estado
+
+
 INICIALES = {
     "vista": "inicio", "paso_negocio": "contar", "pestana_joven": "oportunidades", "joven_id": "J01",
     "texto": "", "analisis": None, "pedidos": [], "pedido_n": 0, "ops": {}, "cerradas": 0,
-    "trato": 5, "verificacion": {}, "por_tomar": None, "cifras": {}, "acepta_pyme": False,
-    "modalidad": None, "presenciales": [], "volver_a": "inicio", "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
+    "trato": 5, "verificacion": {}, "por_tomar": None, "cifras": {}, "topes": {}, "acepta_pyme": False,
+    "modalidad": None, "charla": [], "turno_voz": 0, "presenciales": [], "volver_a": "inicio", "letra_grande": False, "cambios": 0, "leer": "", "aviso": "",
 }
 
 
@@ -176,11 +198,11 @@ def ejecutar_scripts() -> None:
     if S.leer:
         texto = json.dumps(S.leer).replace("<", "\\u003c")
         S.leer, S.lecturas = "", S.get("lecturas", 0) + 1
-        st.html(f"""<script>/* {S.lecturas} */
+        st.html(f"""<script>/* {S.lecturas} */ {{
             const frase = new SpeechSynthesisUtterance({texto});
             frase.lang = 'es-MX'; frase.rate = 0.95;
             frase.voice = speechSynthesis.getVoices().find(v => v.lang.startsWith('es')) || null;
-            speechSynthesis.cancel(); speechSynthesis.speak(frase);</script>""", unsafe_allow_javascript=True)
+            speechSynthesis.cancel(); speechSynthesis.speak(frase); }}</script>""", unsafe_allow_javascript=True)
 
 
 # ---------------------------------------------------------------- Acciones sobre oportunidades

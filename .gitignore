@@ -2,6 +2,10 @@
 __pycache__/
 .pytest_cache/
 .streamlit/secrets.toml
+
+# Clave de la API: nunca se publica
+.env
+
 .claude/
 
 # Fotos de las láminas: aparecen personas, no se publican
