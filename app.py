@@ -6,13 +6,23 @@ y la lógica en primer_paso/.
 """
 
 import os
+import sys
 from html import escape
 from math import ceil
+from pathlib import Path
 
 import streamlit as st
 
 st.set_page_config(page_title="Primer Paso", page_icon=":material/trending_up:", layout="wide",
                    initial_sidebar_state="collapsed")
+
+# Al publicar una versión nueva, el servidor puede seguir usando los archivos antiguos que tiene en memoria.
+# Si algún archivo cambió, se olvidan todos juntos para que se vuelvan a leer.
+version = max(f.stat().st_mtime for carpeta in ("pantallas", "primer_paso") for f in (Path(__file__).parent / carpeta).glob("*.py"))
+if getattr(sys, "version_primer_paso", None) != version:
+    for modulo in [m for m in sys.modules if m.split(".")[0] in ("pantallas", "primer_paso")]:
+        del sys.modules[modulo]
+    sys.version_primer_paso = version
 
 from pantallas import comun, estilo, guia, joven, negocio  # noqa: E402
 from pantallas.comun import S, completar_demo, dato, datos, etiquetas, ir, md, nombres, persona, pesos, reiniciar, titulo  # noqa: E402

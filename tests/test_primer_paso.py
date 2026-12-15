@@ -1,5 +1,6 @@
 """Pruebas de las reglas y del recorrido completo. Ejecutar: python -m pytest"""
 
+import sys
 import copy
 import io
 import zipfile
@@ -18,6 +19,7 @@ SUB, GUIAS, PYME = carga.cargar_subproblemas(), carga.cargar_guias(), carga.carg
 VALIDADORES = carga.cargar_validadores()
 MODELO = agente.entrenar(carga.cargar_frases())
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
+sys.version_primer_paso = max(f.stat().st_mtime for c in ("pantallas", "primer_paso") for f in (Path(APP).parent / c).glob("*.py"))
 PROBLEMA = "El banco me rechazó el crédito y tengo las facturas desordenadas. Además casi no llegan clientes nuevos."
 
 
