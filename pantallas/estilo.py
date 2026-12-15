@@ -113,6 +113,10 @@ label p { font-size:1rem !important; }
 @media (prefers-reduced-motion:reduce) { [class*="st-key-tarjeta_entrada"] { transition:none; } }
 @media (max-width:640px) { h1 { font-size:1.8rem !important; } .dolores > div { grid-template-columns:1fr; } .dolores .ayuda { margin-top:.3rem; } .cv { padding:1rem; } .ruta { flex-wrap:wrap; } .ruta div { flex:1 1 40%; }
   .st-key-navegacion { border-radius:26px; }
+  .st-key-navegacion [data-testid="stHorizontalBlock"] { flex-wrap:nowrap !important; gap:.2rem !important; }
+  .st-key-navegacion [data-testid="stColumn"] { flex:1 1 0 !important; min-width:0 !important; width:auto !important; }
+  .st-key-navegacion .stButton button { padding:.35rem .1rem; border-radius:20px; } .st-key-navegacion .stButton button * { font-size:.88rem !important; }
+  .st-key-navegacion .stButton button span:has(> [data-testid="stIconMaterial"]), .st-key-navegacion [data-testid="stIconMaterial"] { display:none; }
   /* En el celular, el menú cabe en una línea: el texto queda solo para lectores de pantalla */
   [data-testid="stMainBlockContainer"] { padding:.6rem 1rem 3rem; } [class*="st-key-tarjeta"] { padding:1.2rem 1.2rem; border-radius:22px; }
   .st-key-barra { flex-wrap:nowrap !important; gap:0 !important; padding-bottom:.2rem; margin-bottom:.3rem; }
