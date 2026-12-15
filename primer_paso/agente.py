@@ -72,7 +72,7 @@ def entrenar(frases: list[dict]) -> Modelo:
     clasificador = make_pipeline(
         TfidfVectorizer(preprocessor=normalizar, analyzer="char_wb",
                         ngram_range=(2, 5), sublinear_tf=True),
-        LogisticRegression(alpha=0.02, class_weight="balanced", max_iter=1000),
+        LogisticRegression(C=50, class_weight="balanced", max_iter=1000),
     )
     clasificador.fit([f["texto"] for f in frases], [f["subproblema"] for f in frases])
     palabras: dict[str, set[str]] = {}
